@@ -183,6 +183,214 @@ Bir sistem yöneticisi olarak, kütüphane sistemindeki verilerin yedeğini alma
 | FR-11 | Sistem, üyeye ödünç limitini en fazla 5 kitap şeklinde 14 gün rezerve süresince ve 1 kez de uzatma hakkı olacak şekilde sınırlamalıdır. |
 | FR-12 | Sistem, üyeye rezervasyon sırası gelen kitabı 3 gün süre içerisinde almasını bildiren bir uygulama içi bir bildirim ile bilgilendirilmelidir. |
 
+# FR-01
+
+**Başlık:** Üye Girişi
+
+**ID:** FR-01
+
+**Tanım:** Üyeler sisteme giriş yaparken üye numarası ve şifre bilgilerini girmelidir. Üyeliği bulunmayan kişiler kayıt olma sayfasına yönlendirilmelidir.
+
+**Rasyonellik:** Sistemin güvenli kullanılması ve üyelerin kendilerine ait işlemlere erişebilmesi için kimlik doğrulaması gereklidir.
+
+**Ölçülebilirlik:** Doğru bilgilerle giriş yapıldığında kullanıcı sisteme erişebilmelidir. Hatalı bilgilerde sistem uyarı vermelidir.
+
+**Kaynak:** Gizem Naz Karasu
+
+**Öncelik:** 1
+
+**Tarih:** 08.12.2026
+
+**Bağımlı Olduğu Gereksinimler:** Bulunmamaktadır.
+
+---
+
+# FR-02
+
+**Başlık:** Kitap Arama ve Filtreleme
+
+**ID:** FR-02
+
+**Tanım:** Sistem, üyelerin kitapları kitap adına, yazar adına veya kategoriye göre filtreleyerek aramasına olanak sağlamalıdır.
+
+**Rasyonellik:** Üyelerin aradıkları kitaplara daha hızlı ve kolay ulaşabilmesi amaçlanmaktadır.
+
+**Ölçülebilirlik:** Kullanıcı kitap adı, yazar adı veya kategori bilgisiyle arama yaptığında ilgili kitaplar listelenmelidir.
+
+**Kaynak:** Ümmügülsüm Kitapçıoğlu
+
+**Öncelik:** 5
+
+**Tarih:** 08.12.2026
+
+**Bağımlı Olduğu Gereksinimler:** FR-01
+
+---
+
+# FR-03
+
+**Başlık:** Kitap Ödünç Alma
+
+**ID:** FR-03
+
+**Tanım:** Sistem, üyelerin seçtikleri kitapları ödünç alma listesine eklemelerini sağlamalı ve kitabın uygunluk durumuna göre işlemi onaylamalıdır.
+
+**Rasyonellik:** Üyelerin kütüphanedeki kitaplardan yararlanabilmesi ve ödünç işlemlerinin takip edilebilmesi amaçlanmaktadır.
+
+**Ölçülebilirlik:** Uygun durumdaki kitaplar için ödünç alma işlemi tamamlanmalı, uygun olmayan kitaplar için kullanıcı bilgilendirilmelidir.
+
+**Kaynak:** Remziye Ersun
+
+**Öncelik:** 2
+
+**Tarih:** 08.12.2026
+
+**Bağımlı Olduğu Gereksinimler:** FR-01, FR-11
+
+---
+
+# FR-04
+
+**Başlık:** Kitap İade İşlemi
+
+**ID:** FR-04
+
+**Tanım:** Sistem, üyelerin ödünç aldıkları kitapların iade işlemlerini kaydetmeli ve kitapların iade durumlarını güncellemelidir.
+
+**Rasyonellik:** Kitapların kütüphane stoklarına yeniden kazandırılması ve ödünç işlemlerinin takip edilmesi gereklidir.
+
+**Ölçülebilirlik:** İade edilen her kitap için iade tarihi ve işlem durumu sistemde kaydedilmelidir.
+
+**Kaynak:** Gizem Naz Karasu
+
+**Öncelik:** 3
+
+**Tarih:** 08.12.2026
+
+**Bağımlı Olduğu Gereksinimler:** FR-03
+
+---
+
+# FR-05
+
+**Başlık:** Kitap Bekleme Listesi
+
+**ID:** FR-05
+
+**Tanım:** Sistem, ödünçte bulunan kitaplar için üyelerin bekleme sırasına katılmasına olanak sağlamalıdır.
+
+**Rasyonellik:** Kitapları almak isteyen üyelerin sıraya girebilmesi ve kitapların adil şekilde dağıtılması amaçlanmaktadır.
+
+**Ölçülebilirlik:** Bekleme listesine katılan üyenin bilgileri ve sıra numarası sistemde kaydedilmelidir.
+
+**Kaynak:** Ümmügülsüm Kitapçıoğlu
+
+**Öncelik:** 11
+
+**Tarih:** 08.12.2026
+
+**Bağımlı Olduğu Gereksinimler:** FR-03, FR-04
+
+---
+
+# FR-06
+
+**Başlık:** Gecikme Cezası Hesaplama
+
+**ID:** FR-06
+
+**Tanım:** Sistem, teslim tarihi geçmiş kitaplar için gecikme gününü ve uygulanacak ceza tutarını otomatik olarak hesaplamalıdır.
+
+**Rasyonellik:** Kitapların zamanında iade edilmesini teşvik etmek ve gecikme cezalarının doğru hesaplanmasını sağlamak amaçlanmaktadır.
+
+**Ölçülebilirlik:** Sistem, gecikme süresini hesaplamalı ve belirlenen günlük ücret üzerinden ceza tutarını oluşturmalıdır.
+
+**Kaynak:** Remziye Ersun
+
+**Öncelik:** 14
+
+**Tarih:** 08.12.2026
+
+**Bağımlı Olduğu Gereksinimler:** FR-04
+
+---
+
+# FR-07
+
+**Başlık:** Kitap Öneri Sistemi
+
+**ID:** FR-07
+
+**Tanım:** Sistem, üyelerin ilgi alanlarına, kitap kategorilerine veya geçmiş okuma kayıtlarına göre kişiselleştirilmiş kitap önerileri sunmalıdır.
+
+**Rasyonellik:** Üyelerin ilgi duyabilecekleri kitapları keşfetmelerini kolaylaştırmak amaçlanmaktadır.
+
+**Ölçülebilirlik:** Sistem, kullanıcının ilgi alanları veya okuma geçmişiyle ilişkili kitap önerileri oluşturabilmelidir.
+
+**Kaynak:** Gizem Naz Karasu
+
+**Öncelik:** 16
+
+**Tarih:** 08.12.2026
+
+**Bağımlı Olduğu Gereksinimler:** FR-13, FR-26
+
+---
+
+# FR-08
+
+**Başlık:** Yeni Kitap Kaydı
+
+**ID:** FR-08
+
+**Tanım:** Sistem, kütüphane görevlisinin yeni kitapların bilgilerini girerek sisteme kitap kaydı oluşturmasını sağlamalıdır.
+
+**Rasyonellik:** Kütüphaneye kazandırılan yeni kitapların sistemde kayıt altına alınması amaçlanmaktadır.
+
+**Ölçülebilirlik:** Görevli tarafından girilen geçerli kitap bilgileri kaydedildiğinde kitap sistemin kitap listesinde görüntülenmelidir.
+
+**Kaynak:** Ümmügülsüm Kitapçıoğlu
+
+**Öncelik:** 4
+
+**Tarih:** 08.12.2026
+
+**Bağımlı Olduğu Gereksinimler:** Bulunmamaktadır.
+
+---
+
+# FR-09
+
+**Başlık:** Üye Bilgilerini Yönetme
+
+**ID:** FR-09
+
+**Tanım:** Sistem, kütüphane görevlilerinin üyelerin kişisel ve üyelik bilgilerini görüntülemesini ve üye kayıtlarını yönetmesini sağlamalıdır.
+
+**Rasyonellik:** Üye bilgilerinin güncel tutulması ve üyelik kayıtlarının düzenli yönetilmesi amaçlanmaktadır.
+
+**Ölçülebilirlik:** Yetkili görevli, kayıtlı üyelerin bilgilerini görüntüleyebilmeli ve gerekli güncelleme işlemlerini gerçekleştirebilmelidir.
+
+**Kaynak:** Remziye Ersun
+
+**Öncelik:** 8
+
+**Tarih:** 08.12.2026
+
+**Bağımlı Olduğu Gereksinimler:** FR-10
+
+---
+
+# FR-10
+
+**Başlık:** Kullanıcı Hesaplarını Yönetme
+
+**ID:** FR-10
+
+**Tanım:** Sistem, sistem yöneticisinin kullanıcı hesaplarını oluşturmasını, güncellemesini ve devre dışı bırakmasını sağlamalıdır.
+
+**Rasyonellik:** Kullanıcı yetkilerinin kontrol edilmesi ve hesapların merkezi olarak yönetilmesi amaçlanmaktadır
+
 ### 4.2 Fonksiyonel Olmayan Gereksinimler
 
 | Kod | Gereksinim |
