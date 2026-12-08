@@ -433,7 +433,7 @@ Aşağıdaki diyagram, üye, kütüphane görevlisi ve sistem yöneticisinin sis
 kutuphane_use_case.png.jpg
 )
 
-##6. Matrisler
+## 6. Matrisler
 ## FR-FR Matrisi
 
 	FR-01	FR-02	FR-03	FR-04	FR-05	FR-06	FR-07	FR-08	FR-09	FR-10	FR-11	FR-12	FR-13	FR-14	FR-15	FR-16	FR-17	FR-18	FR-19	FR-20	FR-21	FR-22	FR-23	FR-24	FR-25	FR-26
