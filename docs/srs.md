@@ -395,345 +395,377 @@ Bir sistem yöneticisi olarak, kütüphane sistemindeki verilerin yedeğini alma
 
 ---
 
-FR-10
+# FR-10
 
-Başlık: Kullanıcı Hesaplarını Yönetme
+**Başlık:** Kullanıcı Hesaplarını Yönetme
 
-ID: FR-10
+**ID:** FR-10
 
-Tanım: Sistem, sistem yöneticisinin kullanıcı hesaplarını oluşturmasını, güncellemesini ve devre dışı bırakmasını sağlamalıdır.
+**Tanım:** Sistem, sistem yöneticisinin kullanıcı hesaplarını oluşturmasını, güncellemesini ve devre dışı bırakmasını sağlamalıdır.
 
-Rasyonellik: Kullanıcı yetkilerinin kontrol edilmesi ve hesapların merkezi olarak yönetilmesi amaçlanmaktadır.
+**Rasyonellik:** Kullanıcı yetkilerinin kontrol edilmesi ve hesapların merkezi olarak yönetilmesi amaçlanmaktadır.
 
-Ölçülebilirlik: Yönetici yeni hesap oluşturabilmeli, mevcut hesapları güncelleyebilmeli ve devre dışı bırakabilmelidir.
+**Ölçülebilirlik:** Yönetici yeni hesap oluşturabilmeli, mevcut hesapları güncelleyebilmeli ve devre dışı bırakabilmelidir.
 
-Kaynak: Gizem Naz Karasu
+**Kaynak:** Gizem Naz Karasu
 
-Öncelik: 6
+**Öncelik:** 6
 
-Tarih: 08.12.2026
+**Tarih:** 08.12.2026
 
-Bağımlı Olduğu Gereksinimler: FR-01
+**Bağımlı Olduğu Gereksinimler:** FR-01
 
-FR-11
+---
 
-Başlık: Ödünç Alma Limitleri
+# FR-11
 
-ID: FR-11
+**Başlık:** Ödünç Alma Limitleri
 
-Tanım: Sistem, üyelerin en fazla 5 kitap ödünç alabilmesini, ödünç alma süresinin 14 gün olmasını ve her kitap için bir kez uzatma hakkı bulunmasını sağlamalıdır.
+**ID:** FR-11
 
-Rasyonellik: Kitapların üyeler arasında dengeli dağıtılması ve ödünç alma sürelerinin kontrol altında tutulması amaçlanmaktadır.
+**Tanım:** Sistem, üyelerin en fazla 5 kitap ödünç alabilmesini, ödünç alma süresinin 14 gün olmasını ve her kitap için bir kez uzatma hakkı bulunmasını sağlamalıdır.
 
-Ölçülebilirlik: Sistem, 5 kitap sınırını aşan ödünç alma taleplerini engellemeli, 14 günlük süreyi uygulamalı ve yalnızca bir kez uzatmaya izin vermelidir.
+**Rasyonellik:** Kitapların üyeler arasında dengeli dağıtılması ve ödünç alma sürelerinin kontrol altında tutulması amaçlanmaktadır.
 
-Kaynak: Ümmügülsüm Kitapçıoğlu
+**Ölçülebilirlik:** Sistem, 5 kitap sınırını aşan ödünç alma taleplerini engellemeli, 14 günlük süreyi uygulamalı ve yalnızca bir kez uzatmaya izin vermelidir.
 
-Öncelik: 7
+**Kaynak:** Ümmügülsüm Kitapçıoğlu
 
-Tarih: 08.12.2026
+**Öncelik:** 7
 
-Bağımlı Olduğu Gereksinimler: FR-03
+**Tarih:** 08.12.2026
 
-FR-12
+**Bağımlı Olduğu Gereksinimler:** FR-03
 
-Başlık: Rezervasyon Bildirimi
+---
 
-ID: FR-12
+# FR-12
 
-Tanım: Sistem, bekleme sırası gelen üyeye rezervasyonu onaylanan kitabı 3 gün içerisinde teslim alması gerektiğini uygulama içi bildirim aracılığıyla iletmelidir.
+**Başlık:** Rezervasyon Bildirimi
 
-Rasyonellik: Üyelerin rezervasyon durumlarından haberdar edilmesi ve kitapların zamanında teslim alınması amaçlanmaktadır.
+**ID:** FR-12
 
-Ölçülebilirlik: Üyenin sırası geldiğinde sistem bildirim oluşturmalı ve bildirimde 3 günlük teslim alma süresini belirtmelidir.
+**Tanım:** Sistem, bekleme sırası gelen üyeye rezervasyonu onaylanan kitabı 3 gün içerisinde teslim alması gerektiğini uygulama içi bildirim aracılığıyla iletmelidir.
 
-Kaynak: Remziye Ersun
+**Rasyonellik:** Üyelerin rezervasyon durumlarından haberdar edilmesi ve kitapların zamanında teslim alınması amaçlanmaktadır.
 
-Öncelik: 13
+**Ölçülebilirlik:** Üyenin sırası geldiğinde sistem bildirim oluşturmalı ve bildirimde 3 günlük teslim alma süresini belirtmelidir.
 
-Tarih: 08.12.2026
+**Kaynak:** Remziye Ersun
 
-Bağımlı Olduğu Gereksinimler: FR-05
+**Öncelik:** 13
 
-FR-13
+**Tarih:** 08.12.2026
 
-Başlık: Ödünç Alma Geçmişi
+**Bağımlı Olduğu Gereksinimler:** FR-05
 
-ID: FR-13
+---
 
-Tanım: Sistem, üyelerin daha önce ödünç aldıkları kitapları görüntüleyebilecekleri bir ödünç alma geçmişi sunmalıdır.
+# FR-13
 
-Rasyonellik: Üyelerin geçmişte okudukları kitapları takip edebilmesi amaçlanmaktadır.
+**Başlık:** Ödünç Alma Geçmişi
 
-Ölçülebilirlik: Sistem, üyenin geçmiş ödünç alma kayıtlarını kitap adı ve ödünç alma tarihiyle birlikte listelemelidir.
+**ID:** FR-13
 
-Kaynak: Gizem Naz Karasu
+**Tanım:** Sistem, üyelerin daha önce ödünç aldıkları kitapları görüntüleyebilecekleri bir ödünç alma geçmişi sunmalıdır.
 
-Öncelik: 18
+**Rasyonellik:** Üyelerin geçmişte okudukları kitapları takip edebilmesi amaçlanmaktadır.
 
-Tarih: 08.12.2026
+**Ölçülebilirlik:** Sistem, üyenin geçmiş ödünç alma kayıtlarını kitap adı ve ödünç alma tarihiyle birlikte listelemelidir.
 
-Bağımlı Olduğu Gereksinimler: FR-03
+**Kaynak:** Gizem Naz Karasu
 
-FR-14
+**Öncelik:** 18
 
-Başlık: Kitap Puanlama ve Değerlendirme
+**Tarih:** 08.12.2026
 
-ID: FR-14
+**Bağımlı Olduğu Gereksinimler:** FR-03
 
-Tanım: Sistem, üyelerin okudukları kitaplara puan vermesine ve kitaplar hakkında değerlendirme yazmasına olanak sağlamalıdır.
+---
 
-Rasyonellik: Üyelerin kitaplar hakkındaki düşüncelerini paylaşabilmesi ve diğer üyelerin kitap seçimlerinde değerlendirmelerden yararlanabilmesi amaçlanmaktadır.
+# FR-14
 
-Ölçülebilirlik: Üye, bir kitaba belirlenen puan aralığında puan verebilmeli ve yazılı yorumunu sisteme kaydedebilmelidir.
+**Başlık:** Kitap Puanlama ve Değerlendirme
 
-Kaynak: Ümmügülsüm Kitapçıoğlu
+**ID:** FR-14
 
-Öncelik: 22
+**Tanım:** Sistem, üyelerin okudukları kitaplara puan vermesine ve kitaplar hakkında değerlendirme yazmasına olanak sağlamalıdır.
 
-Tarih: 08.12.2026
+**Rasyonellik:** Üyelerin kitaplar hakkındaki düşüncelerini paylaşabilmesi ve diğer üyelerin kitap seçimlerinde değerlendirmelerden yararlanabilmesi amaçlanmaktadır.
 
-Bağımlı Olduğu Gereksinimler: FR-03
+**Ölçülebilirlik:** Üye, bir kitaba belirlenen puan aralığında puan verebilmeli ve yazılı yorumunu sisteme kaydedebilmelidir.
 
-FR-15
+**Kaynak:** Ümmügülsüm Kitapçıoğlu
 
-Başlık: Favori Kitaplar
+**Öncelik:** 22
 
-ID: FR-15
+**Tarih:** 08.12.2026
 
-Tanım: Sistem, üyelerin beğendikleri kitapları favorilerine ekleyebilecekleri ve daha sonra görüntüleyebilecekleri kişisel bir favori kitaplar listesi oluşturmalıdır.
+**Bağımlı Olduğu Gereksinimler:** FR-03
 
-Rasyonellik: Üyelerin ilgilendikleri kitapları kaydedebilmesi ve bu kitaplara kolayca ulaşabilmesi amaçlanmaktadır.
+---
 
-Ölçülebilirlik: Üye, seçtiği kitabı favorilerine ekleyebilmeli ve favori kitaplar sayfasında görüntüleyebilmelidir.
+# FR-15
 
-Kaynak: Remziye Ersun
+**Başlık:** Favori Kitaplar
 
-Öncelik: 23
+**ID:** FR-15
 
-Tarih: 08.12.2026
+**Tanım:** Sistem, üyelerin beğendikleri kitapları favorilerine ekleyebilecekleri ve daha sonra görüntüleyebilecekleri kişisel bir favori kitaplar listesi oluşturmalıdır.
 
-Bağımlı Olduğu Gereksinimler: FR-02
+**Rasyonellik:** Üyelerin ilgilendikleri kitapları kaydedebilmesi ve bu kitaplara kolayca ulaşabilmesi amaçlanmaktadır.
 
-FR-16
+**Ölçülebilirlik:** Üye, seçtiği kitabı favorilerine ekleyebilmeli ve favori kitaplar sayfasında görüntüleyebilmelidir.
 
-Başlık: Kitap Sıralama
+**Kaynak:** Remziye Ersun
 
-ID: FR-16
+**Öncelik:** 23
 
-Tanım: Sistem, üyelerin kitapları yayın yılına ve alfabetik sıraya göre sıralamasını sağlamalıdır.
+**Tarih:** 08.12.2026
 
-Rasyonellik: Üyelerin kitap listelerini tercihlerine göre düzenleyebilmesi amaçlanmaktadır.
+**Bağımlı Olduğu Gereksinimler:** FR-02
 
-Ölçülebilirlik: Kullanıcı yayın yılına veya alfabetik sıralama seçeneğine tıkladığında kitap listesi seçilen kritere göre sıralanmalıdır.
+---
 
-Kaynak: Gizem Naz Karasu
+# FR-16
 
-Öncelik: 20
+**Başlık:** Kitap Sıralama
 
-Tarih: 08.12.2026
+**ID:** FR-16
 
-Bağımlı Olduğu Gereksinimler: FR-02
+**Tanım:** Sistem, üyelerin kitapları yayın yılına ve alfabetik sıraya göre sıralamasını sağlamalıdır.
 
-FR-17
+**Rasyonellik:** Üyelerin kitap listelerini tercihlerine göre düzenleyebilmesi amaçlanmaktadır.
 
-Başlık: Mevcut Ödünç İşlemlerini Görüntüleme
+**Ölçülebilirlik:** Kullanıcı yayın yılına veya alfabetik sıralama seçeneğine tıkladığında kitap listesi seçilen kritere göre sıralanmalıdır.
 
-ID: FR-17
+**Kaynak:** Gizem Naz Karasu
 
-Tanım: Sistem, üyelerin hâlihazırda ödünç aldıkları kitapları ve bu kitapların son teslim tarihlerini görüntülemesini sağlamalıdır.
+**Öncelik:** 20
 
-Rasyonellik: Üyelerin ödünç aldıkları kitapları takip edebilmesi ve iade tarihlerini kaçırmaması amaçlanmaktadır.
+**Tarih:** 08.12.2026
 
-Ölçülebilirlik: Üye, aktif ödünç işlemlerini kitap adı ve son teslim tarihiyle birlikte görüntüleyebilmelidir.
+**Bağımlı Olduğu Gereksinimler:** FR-02
 
-Kaynak: Ümmügülsüm Kitapçıoğlu
+---
 
-Öncelik: 9
+# FR-17
 
-Tarih: 08.12.2026
+**Başlık:** Mevcut Ödünç İşlemlerini Görüntüleme
 
-Bağımlı Olduğu Gereksinimler: FR-03
+**ID:** FR-17
 
-FR-18
+**Tanım:** Sistem, üyelerin hâlihazırda ödünç aldıkları kitapları ve bu kitapların son teslim tarihlerini görüntülemesini sağlamalıdır.
 
-Başlık: Ödünç Süresini Uzatma
+**Rasyonellik:** Üyelerin ödünç aldıkları kitapları takip edebilmesi ve iade tarihlerini kaçırmaması amaçlanmaktadır.
 
-ID: FR-18
+**Ölçülebilirlik:** Üye, aktif ödünç işlemlerini kitap adı ve son teslim tarihiyle birlikte görüntüleyebilmelidir.
 
-Tanım: Sistem, üyelerin ödünç aldıkları kitapların teslim süresi dolmadan ve gerekli uygunluk koşulları sağlandığında ödünç süresini uzatabilmesini sağlamalıdır.
+**Kaynak:** Ümmügülsüm Kitapçıoğlu
 
-Rasyonellik: Üyelerin kitapları okumak için ek süreye ihtiyaç duymaları durumunda süreyi uzatabilmeleri amaçlanmaktadır.
+**Öncelik:** 9
 
-Ölçülebilirlik: Sistem, uygunluk koşullarını sağlayan kitaplar için bir kez süre uzatma işlemine izin vermeli ve yeni teslim tarihini güncellemelidir.
+**Tarih:** 08.12.2026
 
-Kaynak: Remziye Ersun
+**Bağımlı Olduğu Gereksinimler:** FR-03
 
-Öncelik: 12
+---
 
-Tarih: 08.12.2026
+# FR-18
 
-Bağımlı Olduğu Gereksinimler: FR-11, FR-17
+**Başlık:** Ödünç Süresini Uzatma
 
-FR-19
+**ID:** FR-18
 
-Başlık: Bekleme Listesini Görüntüleme
+**Tanım:** Sistem, üyelerin ödünç aldıkları kitapların teslim süresi dolmadan ve gerekli uygunluk koşulları sağlandığında ödünç süresini uzatabilmesini sağlamalıdır.
 
-ID: FR-19
+**Rasyonellik:** Üyelerin kitapları okumak için ek süreye ihtiyaç duymaları durumunda süreyi uzatabilmeleri amaçlanmaktadır.
 
-Tanım: Sistem, üyelerin bekleme listesinde bulundukları kitapları ve ilgili rezervasyon sıralarını görüntülemesini sağlamalıdır.
+**Ölçülebilirlik:** Sistem, uygunluk koşullarını sağlayan kitaplar için bir kez süre uzatma işlemine izin vermeli ve yeni teslim tarihini güncellemelidir.
 
-Rasyonellik: Üyelerin bekledikleri kitapların durumunu ve sıradaki konumlarını takip edebilmesi amaçlanmaktadır.
+**Kaynak:** Remziye Ersun
 
-Ölçülebilirlik: Üye, bekleme listesine katıldığı kitapları ve her kitap için mevcut sıra bilgisini görüntüleyebilmelidir.
+**Öncelik:** 12
 
-Kaynak: Gizem Naz Karasu
+**Tarih:** 08.12.2026
 
-Öncelik: 15
+**Bağımlı Olduğu Gereksinimler:** FR-11, FR-17
 
-Tarih: 08.12.2026
+---
 
-Bağımlı Olduğu Gereksinimler: FR-05
+# FR-19
 
-FR-20
+**Başlık:** Bekleme Listesini Görüntüleme
 
-Başlık: Rezervasyon İptali
+**ID:** FR-19
 
-ID: FR-20
+**Tanım:** Sistem, üyelerin bekleme listesinde bulundukları kitapları ve ilgili rezervasyon sıralarını görüntülemesini sağlamalıdır.
 
-Tanım: Sistem, üyelerin bekleme listesinde bulunan kitaplar için oluşturdukları rezervasyonları iptal edebilmelerini sağlamalıdır.
+**Rasyonellik:** Üyelerin bekledikleri kitapların durumunu ve sıradaki konumlarını takip edebilmesi amaçlanmaktadır.
 
-Rasyonellik: Üyelerin artık almak istemedikleri kitaplar için bekleme sırasını iptal edebilmesi amaçlanmaktadır.
+**Ölçülebilirlik:** Üye, bekleme listesine katıldığı kitapları ve her kitap için mevcut sıra bilgisini görüntüleyebilmelidir.
 
-Ölçülebilirlik: Üye rezervasyonu iptal ettiğinde sistem ilgili kaydı güncellemeli ve üyeyi bekleme listesinden çıkarmalıdır.
+**Kaynak:** Gizem Naz Karasu
 
-Kaynak: Ümmügülsüm Kitapçıoğlu
+**Öncelik:** 15
 
-Öncelik: 17
+**Tarih:** 08.12.2026
 
-Tarih: 08.12.2026
+**Bağımlı Olduğu Gereksinimler:** FR-05
 
-Bağımlı Olduğu Gereksinimler: FR-19
+---
 
-FR-21
+# FR-20
 
-Başlık: Kitap Stok Yönetimi
+**Başlık:** Rezervasyon İptali
 
-ID: FR-21
+**ID:** FR-20
 
-Tanım: Sistem, kütüphane görevlisinin kitapların mevcut stok miktarlarını görüntülemesini ve güncellemesini sağlamalıdır.
+**Tanım:** Sistem, üyelerin bekleme listesinde bulunan kitaplar için oluşturdukları rezervasyonları iptal edebilmelerini sağlamalıdır.
 
-Rasyonellik: Kitapların mevcut sayılarının takip edilmesi ve ödünç verme işlemlerinde stok bilgilerinin doğru kullanılabilmesi amaçlanmaktadır.
+**Rasyonellik:** Üyelerin artık almak istemedikleri kitaplar için bekleme sırasını iptal edebilmesi amaçlanmaktadır.
 
-Ölçülebilirlik: Yetkili görevli, kitabın mevcut stok miktarını görüntüleyebilmeli ve yeni stok bilgisi girdiğinde sistem bu bilgiyi güncellemelidir.
+**Ölçülebilirlik:** Üye rezervasyonu iptal ettiğinde sistem ilgili kaydı güncellemeli ve üyeyi bekleme listesinden çıkarmalıdır.
 
-Kaynak: Remziye Ersun
+**Kaynak:** Ümmügülsüm Kitapçıoğlu
 
-Öncelik: 10
+**Öncelik:** 17
 
-Tarih: 08.12.2026
+**Tarih:** 08.12.2026
 
-Bağımlı Olduğu Gereksinimler: FR-08
+**Bağımlı Olduğu Gereksinimler:** FR-19
 
-FR-22
+---
 
-Başlık: Kayıp veya Hasarlı Kitap Kaydı
+# FR-21
 
-ID: FR-22
+**Başlık:** Kitap Stok Yönetimi
 
-Tanım: Sistem, kütüphane görevlisinin kaybolan veya hasar gören kitapları sistem üzerinde işaretlemesini sağlamalıdır.
+**ID:** FR-21
 
-Rasyonellik: Kitapların fiziksel durumlarının takip edilmesi ve kullanılamayacak durumdaki kitapların ödünç verme işlemlerinde değerlendirme dışı bırakılması amaçlanmaktadır.
+**Tanım:** Sistem, kütüphane görevlisinin kitapların mevcut stok miktarlarını görüntülemesini ve güncellemesini sağlamalıdır.
 
-Ölçülebilirlik: Görevli, ilgili kitabı kayıp veya hasarlı olarak işaretlediğinde sistem kitabın durum bilgisini güncellemelidir.
+**Rasyonellik:** Kitapların mevcut sayılarının takip edilmesi ve ödünç verme işlemlerinde stok bilgilerinin doğru kullanılabilmesi amaçlanmaktadır.
 
-Kaynak: Gizem Naz Karasu
+**Ölçülebilirlik:** Yetkili görevli, kitabın mevcut stok miktarını görüntüleyebilmeli ve yeni stok bilgisi girdiğinde sistem bu bilgiyi güncellemelidir.
 
-Öncelik: 19
+**Kaynak:** Remziye Ersun
 
-Tarih: 08.12.2026
+**Öncelik:** 10
 
-Bağımlı Olduğu Gereksinimler: FR-21
+**Tarih:** 08.12.2026
 
-FR-23
+**Bağımlı Olduğu Gereksinimler:** FR-08
 
-Başlık: Yönetici Raporlama
+---
 
-ID: FR-23
+# FR-22
 
-Tanım: Sistem, yöneticinin toplam kitap sayısı, kayıtlı üye sayısı, ödünç verilen kitaplar ve iade edilen kitaplar hakkında rapor oluşturmasını sağlamalıdır.
+**Başlık:** Kayıp veya Hasarlı Kitap Kaydı
 
-Rasyonellik: Kütüphane faaliyetlerinin takip edilmesi ve yöneticinin sistemin genel durumu hakkında bilgi sahibi olabilmesi amaçlanmaktadır.
+**ID:** FR-22
 
-Ölçülebilirlik: Yönetici, belirtilen dört veri türünü içeren raporu sistem üzerinden oluşturabilmeli ve görüntüleyebilmelidir.
+**Tanım:** Sistem, kütüphane görevlisinin kaybolan veya hasar gören kitapları sistem üzerinde işaretlemesini sağlamalıdır.
 
-Kaynak: Ümmügülsüm Kitapçıoğlu
+**Rasyonellik:** Kitapların fiziksel durumlarının takip edilmesi ve kullanılamayacak durumdaki kitapların ödünç verme işlemlerinde değerlendirme dışı bırakılması amaçlanmaktadır.
 
-Öncelik: 21
+**Ölçülebilirlik:** Görevli, ilgili kitabı kayıp veya hasarlı olarak işaretlediğinde sistem kitabın durum bilgisini güncellemelidir.
 
-Tarih: 08.12.2026
+**Kaynak:** Gizem Naz Karasu
 
-Bağımlı Olduğu Gereksinimler: FR-04, FR-08
+**Öncelik:** 19
 
-FR-24
+**Tarih:** 08.12.2026
 
-Başlık: Kitap Önerilerinin Açıklanması
+**Bağımlı Olduğu Gereksinimler:** FR-21
 
-ID: FR-24
+---
 
-Tanım: Sistem, üyeye sunduğu kitap önerilerinde ilgili kitabın neden önerildiğine ilişkin kısa açıklamalar göstermelidir.
+# FR-23
 
-Rasyonellik: Üyelerin öneri sisteminin çalışma mantığını anlayabilmesi ve önerilen kitapların ilgi alanlarıyla ilişkisini görebilmesi amaçlanmaktadır.
+**Başlık:** Yönetici Raporlama
 
-Ölçülebilirlik: Sistem, önerilen her kitabın yanında önerilme nedenini belirten kısa bir açıklama sunmalıdır.
+**ID:** FR-23
 
-Kaynak: Remziye Ersun
+**Tanım:** Sistem, yöneticinin toplam kitap sayısı, kayıtlı üye sayısı, ödünç verilen kitaplar ve iade edilen kitaplar hakkında rapor oluşturmasını sağlamalıdır.
 
-Öncelik: 24
+**Rasyonellik:** Kütüphane faaliyetlerinin takip edilmesi ve yöneticinin sistemin genel durumu hakkında bilgi sahibi olabilmesi amaçlanmaktadır.
 
-Tarih: 08.12.2026
+**Ölçülebilirlik:** Yönetici, belirtilen dört veri türünü içeren raporu sistem üzerinden oluşturabilmeli ve görüntüleyebilmelidir.
 
-Bağımlı Olduğu Gereksinimler: FR-07
+**Kaynak:** Ümmügülsüm Kitapçıoğlu
 
-FR-25
+**Öncelik:** 21
 
-Başlık: Ayın En Çok Ödünç Alınan Kitapları
+**Tarih:** 08.12.2026
 
-ID: FR-25
+**Bağımlı Olduğu Gereksinimler:** FR-04, FR-08
 
-Tanım: Sistem, ilgili ay içerisinde en çok ödünç alınan kitapları belirleyerek bu kitapları "Bu Ayın Enleri" başlığı altında listelemelidir.
+---
 
-Rasyonellik: Üyelerin popüler kitapları keşfedebilmesi ve kütüphanede en çok tercih edilen eserler hakkında bilgi sahibi olabilmesi amaçlanmaktadır.
+# FR-24
 
-Ölçülebilirlik: Sistem, ilgili ayın ödünç alma kayıtlarını inceleyerek kitapları ödünç alınma sayılarına göre azalan şekilde sıralamalıdır.
+**Başlık:** Kitap Önerilerinin Açıklanması
 
-Kaynak: Gizem Naz Karasu
+**ID:** FR-24
 
-Öncelik: 25
+**Tanım:** Sistem, üyeye sunduğu kitap önerilerinde ilgili kitabın neden önerildiğine ilişkin kısa açıklamalar göstermelidir.
 
-Tarih: 08.12.2026
+**Rasyonellik:** Üyelerin öneri sisteminin çalışma mantığını anlayabilmesi ve önerilen kitapların ilgi alanlarıyla ilişkisini görebilmesi amaçlanmaktadır.
 
-Bağımlı Olduğu Gereksinimler: FR-03, FR-04
+**Ölçülebilirlik:** Sistem, önerilen her kitabın yanında önerilme nedenini belirten kısa bir açıklama sunmalıdır.
 
-FR-26
+**Kaynak:** Remziye Ersun
 
-Başlık: İlgi Alanı Kategorileri
+**Öncelik:** 24
 
-ID: FR-26
+**Tarih:** 08.12.2026
 
-Tanım: Sistem, üyelerin ilgilendikleri kitap kategorilerini seçmelerine ve bu tercihleri kullanıcı hesaplarıyla ilişkilendirmelerine olanak sağlamalıdır.
+**Bağımlı Olduğu Gereksinimler:** FR-07
 
-Rasyonellik: Üyelerin kişisel okuma tercihlerinin belirlenmesi ve kitap önerilerinin bu tercihlere göre şekillendirilmesi amaçlanmaktadır.
+---
 
-Ölçülebilirlik: Üye, mevcut kategoriler arasından bir veya daha fazla kategori seçebilmeli ve seçtiği kategoriler sistemde kaydedilmelidir.
+# FR-25
 
-Kaynak: Ümmügülsüm Kitapçıoğlu
+**Başlık:** Ayın En Çok Ödünç Alınan Kitapları
 
-Öncelik: 26
+**ID:** FR-25
 
-Tarih: 08.12.2026
+**Tanım:** Sistem, ilgili ay içerisinde en çok ödünç alınan kitapları belirleyerek bu kitapları "Bu Ayın Enleri" başlığı altında listelemelidir.
 
-Bağımlı Olduğu Gereksinimler: FR-07
+**Rasyonellik:** Üyelerin popüler kitapları keşfedebilmesi ve kütüphanede en çok tercih edilen eserler hakkında bilgi sahibi olabilmesi amaçlanmaktadır.
+
+**Ölçülebilirlik:** Sistem, ilgili ayın ödünç alma kayıtlarını inceleyerek kitapları ödünç alınma sayılarına göre azalan şekilde sıralamalıdır.
+
+**Kaynak:** Gizem Naz Karasu
+
+**Öncelik:** 25
+
+**Tarih:** 08.12.2026
+
+**Bağımlı Olduğu Gereksinimler:** FR-03, FR-04
+
+---
+
+# FR-26
+
+**Başlık:** İlgi Alanı Kategorileri
+
+**ID:** FR-26
+
+**Tanım:** Sistem, üyelerin ilgilendikleri kitap kategorilerini seçmelerine ve bu tercihleri kullanıcı hesaplarıyla ilişkilendirmelerine olanak sağlamalıdır.
+
+**Rasyonellik:** Üyelerin kişisel okuma tercihlerinin belirlenmesi ve kitap önerilerinin bu tercihlere göre şekillendirilmesi amaçlanmaktadır.
+
+**Ölçülebilirlik:** Üye, mevcut kategoriler arasından bir veya daha fazla kategori seçebilmeli ve seçtiği kategoriler sistemde kaydedilmelidir.
+
+**Kaynak:** Ümmügülsüm Kitapçıoğlu
+
+**Öncelik:** 26
+
+**Tarih:** 08.12.2026
+
+**Bağımlı Olduğu Gereksinimler:** FR-07
 
 ### 4.2 Fonksiyonel Olmayan Gereksinimler
 
