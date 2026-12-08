@@ -776,6 +776,21 @@ Bir sistem yöneticisi olarak, kütüphane sistemindeki verilerin yedeğini alma
 | NFR-03 | Aynı kitabın ödünç verilebilir kopya sayısından fazlasını herhangi bir kullanıcıya rezerve etmemelidir. |
 | NFR-04 | Kayıt olunurken istenen kişisel bilgilerde eksik, hatalı veya geçersiz sembol kullanımı durumunda sistem ekrana hata mesajı vermelidir. |
 | NFR-05 | Sistem giriş yapan üyenin yapmak istediği işlemleri kolay ve hızlı bir şekilde gerçekleştirebilmesini sağlamalıdır. |
+| NFR-06 | Sistem, kullanıcıların kişisel bilgilerini yetkisiz erişimlere karşı korumalıdır. |
+| NFR-07 | Sistem, kullanıcı parolalarını güvenli bir şekilde saklamalıdır. |
+| NFR-08 | Sistem, farklı ekran boyutlarına sahip masaüstü, tablet ve mobil cihazlarda kullanılabilir olmalıdır. |
+| NFR-09 | Sistem, aynı anda birden fazla kullanıcının işlem yapmasına olanak sağlamalıdır. |
+| NFR-10 | Sistem, beklenmeyen hatalar karşısında kullanıcıya anlaşılır hata mesajları sunmalıdır. |
+| NFR-11 | Sistem, verilerin kaybolmasını önlemek amacıyla düzenli yedekleme mekanizmasına sahip olmalıdır. |
+| NFR-12 | Sistem, kullanıcı işlemlerini gerçekleştirebilmek için kolay anlaşılır ve tutarlı bir arayüz sunmalıdır. |
+| NFR-13 | Sistem, veri bütünlüğünü korumalı ve tutarsız kayıtların oluşmasını engellemelidir. |
+| NFR-14 | Sistem, yeni kitap kategorileri ve kullanıcı sayısı arttığında performansını sürdürebilmelidir. |
+| NFR-15 | Sistem, öneri motorunun kitap önerilerini kabul edilebilir süre içerisinde oluşturmasını sağlamalıdır. |
+| NFR-16 | Sistem, yetkisiz kullanıcıların yönetici ve kütüphane görevlisi işlemlerine erişmesini engellemelidir. |
+| NFR-17 | Sistem, tarayıcı üzerinden erişilebilir ve güncel web tarayıcılarıyla uyumlu olmalıdır. |
+| NFR-18 | Sistem, veritabanı işlemlerinde hata oluşması durumunda veri kaybını ve tutarsızlığı önlemelidir. |
+| NFR-19 | Sistem, kullanıcıların gerçekleştirdiği önemli işlemlerin kayıtlarını tutmalıdır. |
+| NFR-20 | Sistem, öneri motorunun çalışma mantığının ve yazılım bileşenlerinin gerektiğinde geliştirilebilir olmasını sağlamalıdır. |
 
 ### NFR-01
 
