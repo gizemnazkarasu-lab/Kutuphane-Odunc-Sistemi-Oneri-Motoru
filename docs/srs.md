@@ -168,20 +168,34 @@ Bir sistem yöneticisi olarak, kütüphane sistemindeki verilerin yedeğini alma
 
 ### 4.1 Fonksiyonel Gereksinimler
 
-| Kod | Gereksinim |
-|---|---|
-| FR-01 | Üyelerden sisteme girişte üye numarası ve şifre ister, üyeliği bulunmayan kişiler ise kayıt olma sayfasına yönlendirilir. |
-| FR-02 | Sistem, üyelerin kitapları kitap adına, yazar adına veya kategoriye göre filtrelemesini sağlamalıdır. |
-| FR-03 | Sistem seçili kitabı üyenin ödünç listesine eklemesini sağlamalı ve uygunluk durumunda onaylamalıdır. |
-| FR-04 | Sistem, ödünç alınan kitapların iade işlemlerini kaydetmelidir. |
-| FR-05 | Sistem ödünçte olan kitaplar için üyelerin bekleme sırasına katılmasını sağlamalıdır. |
-| FR-06 | Sistem gecikmiş kitaplar için gecikme gününü ve ceza tutarını hesaplamalıdır. |
-| FR-07 | Sistem üyelerin ilgi alanları, kitapların kategorileri veya okuma geçmişlerine göre kitap önerileri sunmalıdır. |
-| FR-08 | Sistem, kütüphane görevlisinin yeni kitap kaydı oluşturmasını sağlamalıdır. |
+| **Kod** | **Gereksinim** |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| FR-01 | Sistem, üyelerden giriş sırasında üye numarası ve şifre istemeli, üyeliği bulunmayan kişileri kayıt olma sayfasına yönlendirmelidir. |
+| FR-02 | Sistem, üyelerin kitapları kitap adına, yazar adına veya kategoriye göre aramasını ve filtrelemesini sağlamalıdır. |
+| FR-03 | Sistem, üyenin seçtiği kitabı ödünç alma listesine eklemesini sağlamalı ve kitabın uygunluk durumuna göre işlemi onaylamalıdır. |
+| FR-04 | Sistem, ödünç alınan kitapların iade işlemlerini kaydetmeli ve kitapların durumlarını güncellemelidir. |
+| FR-05 | Sistem, ödünçte bulunan kitaplar için üyelerin bekleme sırasına katılmasını sağlamalıdır. |
+| FR-06 | Sistem, teslim tarihi geçmiş kitaplar için gecikme gününü ve uygulanacak ceza tutarını hesaplamalıdır. |
+| FR-07 | Sistem, üyelerin ilgi alanlarına, kitap kategorilerine veya okuma geçmişlerine göre kişiselleştirilmiş kitap önerileri sunmalıdır. |
+| FR-08 | Sistem, kütüphane görevlisinin yeni kitap bilgilerini girerek kitap kaydı oluşturmasını sağlamalıdır. |
 | FR-09 | Sistem, kütüphane görevlilerinin üye bilgilerini görüntülemesini ve üye kayıtlarını yönetmesini sağlamalıdır. |
-| FR-10 | Sistem, sistem yöneticisinin kullanıcı hesaplarını oluşturmasını, güncellemesini ve devre dışı bırakmasını sağlamalıdır. |
-| FR-11 | Sistem, üyeye ödünç limitini en fazla 5 kitap şeklinde 14 gün rezerve süresince ve 1 kez de uzatma hakkı olacak şekilde sınırlamalıdır. |
-| FR-12 | Sistem, üyeye rezervasyon sırası gelen kitabı 3 gün süre içerisinde almasını bildiren bir uygulama içi bir bildirim ile bilgilendirilmelidir. |
+| FR-10 | Sistem, yöneticinin kullanıcı hesaplarını oluşturmasını, güncellemesini ve devre dışı bırakmasını sağlamalıdır. |
+| FR-11 | Sistem, üyelerin en fazla 5 kitap ödünç almasına, ödünç alma süresinin 14 gün olmasına ve her kitap için bir kez süre uzatma hakkı bulunmasına izin vermelidir. |
+| FR-12 | Sistem, bekleme sırası gelen üyeye rezervasyonu onaylanan kitabı 3 gün içerisinde teslim alması gerektiğini uygulama içi bildirimle iletmelidir. |
+| FR-13 | Sistem, üyelerin daha önce ödünç aldıkları kitapları ve ödünç alma tarihlerini görüntüleyebilecekleri bir geçmiş sunmalıdır. |
+| FR-14 | Sistem, üyelerin okudukları kitaplara puan vermesini ve kitaplar hakkında değerlendirme yazmasını sağlamalıdır. |
+| FR-15 | Sistem, üyelerin beğendikleri kitapları favorilerine eklemesini ve daha sonra favori listelerinde görüntülemesini sağlamalıdır. |
+| FR-16 | Sistem, üyelerin kitapları yayın yılına veya alfabetik sıraya göre sıralamasını sağlamalıdır. |
+| FR-17 | Sistem, üyelerin hâlihazırda ödünç aldıkları kitapları ve bu kitapların son teslim tarihlerini görüntülemesini sağlamalıdır. |
+| FR-18 | Sistem, üyelerin ödünç aldıkları kitapların teslim süresi dolmadan ve gerekli koşullar sağlandığında ödünç süresini bir kez uzatmasını sağlamalıdır. |
+| FR-19 | Sistem, üyelerin bekleme listesinde bulundukları kitapları ve bu kitaplar için mevcut sıra bilgilerini görüntülemesini sağlamalıdır. |
+| FR-20 | Sistem, üyelerin bekleme listesinde bulunan kitaplar için oluşturdukları rezervasyonları iptal etmesini sağlamalıdır. |
+| FR-21 | Sistem, kütüphane görevlisinin kitapların mevcut stok miktarlarını görüntülemesini ve güncellemesini sağlamalıdır. |
+| FR-22 | Sistem, kütüphane görevlisinin kaybolan veya hasar gören kitapları ilgili durum bilgisiyle işaretlemesini sağlamalıdır. |
+| FR-23 | Sistem, yöneticinin toplam kitap sayısı, kayıtlı üye sayısı, ödünç verilen kitaplar ve iade edilen kitaplar hakkında rapor oluşturmasını sağlamalıdır. |
+| FR-24 | Sistem, üyeye sunduğu kitap önerilerinde ilgili kitabın neden önerildiğine ilişkin kısa açıklamalar göstermelidir. |
+| FR-25 | Sistem, ilgili ay içerisinde en çok ödünç alınan kitapları belirleyerek "Bu Ayın Enleri" başlığı altında listelemelidir. |
+| FR-26 | Sistem, üyelerin ilgilendikleri kitap kategorilerini seçmesini ve bu tercihleri kullanıcı hesaplarıyla ilişkilendirmesini sağlamalıdır. |
 
 # FR-01
 
