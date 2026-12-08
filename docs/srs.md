@@ -415,6 +415,404 @@ Bir sistem yöneticisi olarak, kütüphane sistemindeki verilerin yedeğini alma
 | NFR-04 | Kayıt olunurken istenen kişisel bilgilerde eksik, hatalı veya geçersiz sembol kullanımı durumunda sistem ekrana hata mesajı vermelidir. |
 | NFR-05 | Sistem giriş yapan üyenin yapmak istediği işlemleri kolay ve hızlı bir şekilde gerçekleştirebilmesini sağlamalıdır. |
 
+### NFR-01
+
+**ID:** NFR1
+
+**Tag:** Güvenlik
+
+**Gist:** Giriş yapmamış kullanıcıların üyelere özel sayfalara erişimi engellenmelidir.
+
+**Scale:** Yetkisiz erişimi engelleme oranı
+
+**Meter:** Yüzde (%)
+
+**Must:** Sistem yetkisiz erişim girişimlerinin %95'ini engelleyebilmelidir.
+
+**Plan:** Sistem yetkisiz erişim girişimlerinin %98'ini engelleyebilmelidir.
+
+**Wish:** Sistem yetkisiz erişim girişimlerinin %100'ünü engelleyebilmelidir.
+
+---
+
+### NFR-02
+
+**ID:** NFR2
+
+**Tag:** Performans
+
+**Gist:** Kitap istekleri normal çalışma koşullarında hızlı bir şekilde tamamlanmalıdır.
+
+**Scale:** Kitap isteği yanıt süresi
+
+**Meter:** Saniye
+
+**Must:** Sistem kitap isteklerinin en az %60'ını 2 saniye içerisinde tamamlamalıdır.
+
+**Plan:** Sistem kitap isteklerinin en az %80'ini 1,5 saniye içerisinde tamamlamalıdır.
+
+**Wish:** Sistem kitap isteklerinin en az %95'ini 1 saniye içerisinde tamamlamalıdır.
+
+---
+
+### NFR-03
+
+**ID:** NFR3
+
+**Tag:** Veri Bütünlüğü
+
+**Gist:** Aynı kitabın ödünç verilebilir kopya sayısından fazla rezervasyon yapılması engellenmelidir.
+
+**Scale:** Rezervasyon doğruluk oranı
+
+**Meter:** Yüzde (%)
+
+**Must:** Sistem rezervasyon işlemlerinin %95'inde kopya sayısı kontrolünü doğru gerçekleştirmelidir.
+
+**Plan:** Sistem rezervasyon işlemlerinin %98'inde kopya sayısı kontrolünü doğru gerçekleştirmelidir.
+
+**Wish:** Sistem tüm rezervasyon işlemlerinde kopya sayısını %100 doğrulukla kontrol etmelidir.
+
+---
+
+### NFR-04
+
+**ID:** NFR4
+
+**Tag:** Kullanılabilirlik
+
+**Gist:** Kayıt sırasında eksik, hatalı veya geçersiz bilgi girildiğinde kullanıcıya hata mesajı gösterilmelidir.
+
+**Scale:** Hata mesajı gösterme süresi
+
+**Meter:** Saniye
+
+**Must:** Sistem hatalı girişlerin en az %90'ında 3 saniye içerisinde hata mesajı göstermelidir.
+
+**Plan:** Sistem hatalı girişlerin en az %95'inde 2 saniye içerisinde hata mesajı göstermelidir.
+
+**Wish:** Sistem hatalı girişlerin %100'ünde 1 saniye içerisinde hata mesajı göstermelidir.
+
+---
+
+### NFR-05
+
+**ID:** NFR5
+
+**Tag:** Kullanılabilirlik
+
+**Gist:** Üyeler, yapmak istedikleri işlemleri kolay ve hızlı bir şekilde gerçekleştirebilmelidir.
+
+**Scale:** İşlem tamamlama süresi
+
+**Meter:** Saniye
+
+**Must:** Üyeler temel işlemlerin en az %70'ini 30 saniye içerisinde tamamlayabilmelidir.
+
+**Plan:** Üyeler temel işlemlerin en az %85'ini 20 saniye içerisinde tamamlayabilmelidir.
+
+**Wish:** Üyeler temel işlemlerin en az %95'ini 10 saniye içerisinde tamamlayabilmelidir.
+
+---
+
+### NFR-06
+
+**ID:** NFR6
+
+**Tag:** Güvenlik
+
+**Gist:** Kullanıcıların kişisel bilgileri yetkisiz erişimlere karşı korunmalıdır.
+
+**Scale:** Kişisel bilgileri koruma oranı
+
+**Meter:** Yüzde (%)
+
+**Must:** Sistem kişisel verilere yönelik yetkisiz erişim girişimlerinin %95'ini engellemelidir.
+
+**Plan:** Sistem kişisel verilere yönelik yetkisiz erişim girişimlerinin %98'ini engellemelidir.
+
+**Wish:** Sistem kişisel verilere yönelik yetkisiz erişim girişimlerinin %100'ünü engellemelidir.
+
+---
+
+### NFR-07
+
+**ID:** NFR7
+
+**Tag:** Güvenlik
+
+**Gist:** Kullanıcı parolaları güvenli yöntemlerle saklanmalıdır.
+
+**Scale:** Parola güvenliği
+
+**Meter:** Yüzde (%)
+
+**Must:** Sistem kayıtlı parolaların %100'ünü düz metin yerine güvenli özetleme yöntemiyle saklamalıdır.
+
+**Plan:** Sistem parolaların %100'ünü güçlü bir parola özetleme algoritması ve salt kullanarak saklamalıdır.
+
+**Wish:** Sistem parolaların %100'ünü güncel güvenlik standartlarına uygun, yapılandırılabilir parola özetleme yöntemiyle saklamalıdır.
+
+---
+
+### NFR-08
+
+**ID:** NFR8
+
+**Tag:** Uyumluluk
+
+**Gist:** Sistem masaüstü, tablet ve mobil cihazların farklı ekran boyutlarına uyum sağlamalıdır.
+
+**Scale:** Cihaz uyumluluk oranı
+
+**Meter:** Yüzde (%)
+
+**Must:** Sistem desteklenen cihazların en az %80'inde düzgün görüntülenmelidir.
+
+**Plan:** Sistem desteklenen cihazların en az %90'ında düzgün görüntülenmelidir.
+
+**Wish:** Sistem desteklenen cihazların %100'ünde düzgün görüntülenmelidir.
+
+---
+
+### NFR-09
+
+**ID:** NFR9
+
+**Tag:** Performans
+
+**Gist:** Sistem aynı anda birden fazla kullanıcının işlem yapmasına olanak sağlamalıdır.
+
+**Scale:** Eş zamanlı kullanıcı sayısı
+
+**Meter:** Kullanıcı
+
+**Must:** Sistem aynı anda en az 20 kullanıcının işlem yapmasını desteklemelidir.
+
+**Plan:** Sistem aynı anda en az 50 kullanıcının işlem yapmasını desteklemelidir.
+
+**Wish:** Sistem aynı anda en az 100 kullanıcının işlem yapmasını desteklemelidir.
+
+---
+
+### NFR-10
+
+**ID:** NFR10
+
+**Tag:** Kullanılabilirlik
+
+**Gist:** Beklenmeyen hatalar oluştuğunda kullanıcıya anlaşılır hata mesajları sunulmalıdır.
+
+**Scale:** Hata mesajı gösterme süresi
+
+**Meter:** Saniye
+
+**Must:** Sistem beklenmeyen hataların en az %80'inde 3 saniye içerisinde anlaşılır hata mesajı göstermelidir.
+
+**Plan:** Sistem beklenmeyen hataların en az %90'ında 2 saniye içerisinde anlaşılır hata mesajı göstermelidir.
+
+**Wish:** Sistem beklenmeyen hataların %100'ünde 1 saniye içerisinde anlaşılır hata mesajı göstermelidir.
+
+---
+
+### NFR-11
+
+**ID:** NFR11
+
+**Tag:** Güvenilirlik
+
+**Gist:** Sistem verilerin kaybolmasını önlemek amacıyla düzenli yedekleme mekanizmasına sahip olmalıdır.
+
+**Scale:** Yedekleme sıklığı
+
+**Meter:** Saat
+
+**Must:** Sistem veritabanını en az 24 saatte bir yedeklemelidir.
+
+**Plan:** Sistem veritabanını en az 12 saatte bir yedeklemelidir.
+
+**Wish:** Sistem veritabanını en az 6 saatte bir yedeklemelidir.
+
+---
+
+### NFR-12
+
+**ID:** NFR12
+
+**Tag:** Kullanılabilirlik
+
+**Gist:** Sistem, kullanıcıların işlemlerini kolayca gerçekleştirebileceği anlaşılır ve tutarlı bir arayüz sunmalıdır.
+
+**Scale:** Kullanıcı memnuniyet oranı
+
+**Meter:** Yüzde (%)
+
+**Must:** Kullanıcıların en az %70'i arayüzü kolay kullanılabilir olarak değerlendirmelidir.
+
+**Plan:** Kullanıcıların en az %80'i arayüzü kolay kullanılabilir olarak değerlendirmelidir.
+
+**Wish:** Kullanıcıların en az %90'ı arayüzü kolay kullanılabilir olarak değerlendirmelidir.
+
+---
+
+### NFR-13
+
+**ID:** NFR13
+
+**Tag:** Veri Bütünlüğü
+
+**Gist:** Sistem verilerin doğruluğunu korumalı ve tutarsız kayıtların oluşmasını engellemelidir.
+
+**Scale:** Veri bütünlüğü oranı
+
+**Meter:** Yüzde (%)
+
+**Must:** Sistem veri işlemlerinin en az %95'inde veri bütünlüğünü korumalıdır.
+
+**Plan:** Sistem veri işlemlerinin en az %98'inde veri bütünlüğünü korumalıdır.
+
+**Wish:** Sistem tüm veri işlemlerinde %100 veri bütünlüğü sağlamalıdır.
+
+---
+
+### NFR-14
+
+**ID:** NFR14
+
+**Tag:** Ölçeklenebilirlik
+
+**Gist:** Sistem, kitap kategorileri ve kullanıcı sayısı arttığında performansını sürdürebilmelidir.
+
+**Scale:** Desteklenen kullanıcı sayısı
+
+**Meter:** Kullanıcı
+
+**Must:** Sistem en az 100 kullanıcıya kadar performansını sürdürebilmelidir.
+
+**Plan:** Sistem en az 250 kullanıcıya kadar performansını sürdürebilmelidir.
+
+**Wish:** Sistem en az 500 kullanıcıya kadar performansını sürdürebilmelidir.
+
+---
+
+### NFR-15
+
+**ID:** NFR15
+
+**Tag:** Performans
+
+**Gist:** Öneri motoru, kullanıcılara ait kitap önerilerini kabul edilebilir süre içerisinde oluşturmalıdır.
+
+**Scale:** Kitap önerisi oluşturma süresi
+
+**Meter:** Saniye
+
+**Must:** Sistem kitap önerilerinin en az %70'ini 5 saniye içerisinde oluşturmalıdır.
+
+**Plan:** Sistem kitap önerilerinin en az %85'ini 3 saniye içerisinde oluşturmalıdır.
+
+**Wish:** Sistem kitap önerilerinin en az %95'ini 2 saniye içerisinde oluşturmalıdır.
+
+---
+
+### NFR-16
+
+**ID:** NFR16
+
+**Tag:** Güvenlik
+
+**Gist:** Yetkisiz kullanıcıların yönetici ve kütüphane görevlisine ait işlemlere erişmesi engellenmelidir.
+
+**Scale:** Yetkisiz erişimi engelleme oranı
+
+**Meter:** Yüzde (%)
+
+**Must:** Sistem yetkisiz yönetici ve görevli erişim girişimlerinin %95'ini engellemelidir.
+
+**Plan:** Sistem yetkisiz yönetici ve görevli erişim girişimlerinin %98'ini engellemelidir.
+
+**Wish:** Sistem yetkisiz yönetici ve görevli erişim girişimlerinin %100'ünü engellemelidir.
+
+---
+
+### NFR-17
+
+**ID:** NFR17
+
+**Tag:** Uyumluluk
+
+**Gist:** Sistem güncel web tarayıcıları üzerinden erişilebilir ve kullanılabilir olmalıdır.
+
+**Scale:** Tarayıcı uyumluluk oranı
+
+**Meter:** Yüzde (%)
+
+**Must:** Sistem güncel tarayıcıların en az %80'inde sorunsuz çalışmalıdır.
+
+**Plan:** Sistem güncel tarayıcıların en az %90'ında sorunsuz çalışmalıdır.
+
+**Wish:** Sistem güncel tarayıcıların %100'ünde sorunsuz çalışmalıdır.
+
+---
+
+### NFR-18
+
+**ID:** NFR18
+
+**Tag:** Güvenilirlik
+
+**Gist:** Veritabanı işlemlerinde hata oluştuğunda veri kaybı ve tutarsızlık meydana gelmesi önlenmelidir.
+
+**Scale:** Başarısız işlem sonrası veri bütünlüğü
+
+**Meter:** Yüzde (%)
+
+**Must:** Sistem başarısız veritabanı işlemlerinin en az %95'inde veri bütünlüğünü korumalıdır.
+
+**Plan:** Sistem başarısız veritabanı işlemlerinin en az %98'inde veri bütünlüğünü korumalıdır.
+
+**Wish:** Sistem başarısız veritabanı işlemlerinin %100'ünde veri bütünlüğünü korumalıdır.
+
+---
+
+### NFR-19
+
+**ID:** NFR19
+
+**Tag:** İzlenebilirlik
+
+**Gist:** Kullanıcıların gerçekleştirdiği önemli işlemlerin kayıtları sistem tarafından tutulmalıdır.
+
+**Scale:** İşlem kayıt oranı
+
+**Meter:** Yüzde (%)
+
+**Must:** Sistem önemli kullanıcı işlemlerinin en az %90'ını kayıt altına almalıdır.
+
+**Plan:** Sistem önemli kullanıcı işlemlerinin en az %95'ini kayıt altına almalıdır.
+
+**Wish:** Sistem önemli kullanıcı işlemlerinin %100'ünü kayıt altına almalıdır.
+
+---
+
+### NFR-20
+
+**ID:** NFR20
+
+**Tag:** Bakım Yapılabilirlik
+
+**Gist:** Öneri motorunun çalışma mantığı ve yazılım bileşenleri gerektiğinde kolayca geliştirilebilir olmalıdır.
+
+**Scale:** Yeni özellik ekleme süresi
+
+**Meter:** Gün
+
+**Must:** Sistem yeni bir öneri özelliğinin en az 7 gün içerisinde eklenmesine olanak sağlamalıdır.
+
+**Plan:** Sistem yeni bir öneri özelliğinin en az 5 gün içerisinde eklenmesine olanak sağlamalıdır.
+
+**Wish:** Sistem yeni bir öneri özelliğinin en az 3 gün içerisinde eklenmesine olanak sağlamalıdır.
+
 ## 5. Risk Tablosu
 
 | Risk | Olasılık | Etki | Önlem |
