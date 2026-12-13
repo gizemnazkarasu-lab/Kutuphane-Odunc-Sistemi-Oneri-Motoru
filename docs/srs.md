@@ -1387,5 +1387,41 @@ kutuphane_use_case.png.jpg
 | **FR-01** | 0,0359 | 0,0254 | 0,0182 | 0,0145 | 0,0101 | 0,0090 | 0,0100 | 0,0102 | 0,0120 | 0,0196 |
 
 
+## Cost–Value Analizi ve Önceliklendirme
+
+AHP yöntemiyle elde edilen **Cost (%)** ve **Value (%)** ağırlıklarına göre gereksinimlerin öncelik sıralaması aşağıdadır:
+
+| Gereksinim | Cost (%) | Value (%) | Value/Cost | Öncelik Sırası |
+| :--- | :---: | :---: | :---: | :---: |
+| **FR-01** | %1,65 | %24,87 | 15,07 | 1 |
+| **FR-03** | %8,32 | %19,18 | 2,31 | 2 |
+| **FR-04** | %5,96 | %12,74 | 2,14 | 3 |
+| **NFR-07** | %3,15 | %6,63 | 2,10 | 4 |
+| **FR-08** | %2,23 | %3,99 | 1,79 | 5 |
+| **FR-06** | %4,50 | %5,28 | 1,17 | 6 |
+| **NFR-06** | %20,56 | %16,23 | 0,79 | 7 |
+| **NFR-13** | %14,67 | %9,52 | 0,65 | 8 |
+| **NFR-11** | %10,35 | %2,60 | 0,25 | 9 |
+| **FR-07** | %28,55 | %1,96 | 0,07 | 10 |
+
+### COST (Maliyet) Dağılım Grafiği
+
+```mermaid
+xychart-beta
+    title "Gereksinimlerin Cost (Maliyet) Yüzdeleri (%)"
+    x-axis ["FR-07", "NFR-06", "NFR-13", "NFR-11", "FR-03", "FR-04", "FR-06", "NFR-07", "FR-08", "FR-01"]
+    y-axis "Maliyet (%)" 0 --> 32
+    bar [28.55, 20.56, 14.67, 10.35, 8.32, 5.96, 4.50, 3.15, 2.23, 1.65]
+```
+
+### VALUE (Değer) Dağılım Grafiği
+
+```mermaid
+xychart-beta
+    title "Gereksinimlerin Value (Değer) Yüzdeleri (%)"
+    x-axis ["FR-01", "FR-03", "NFR-06", "FR-04", "NFR-13", "NFR-07", "FR-06", "FR-08", "NFR-11", "FR-07"]
+    y-axis "Değer (%)" 0 --> 28
+    bar [24.87, 19.18, 16.23, 12.74, 9.52, 6.63, 5.28, 3.99, 2.60, 1.96]
+```
 
 
