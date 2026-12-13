@@ -1243,8 +1243,9 @@ kutuphane_use_case.png.jpg
 
 ## FR-NFR Matrisi
 
-| FR / NFR | NFR-01 | NFR-02 | NFR-03 | NFR-04 | NFR-05 | NFR-06 | NFR-07 | NFR-08 | NFR-09 | NFR-10 | NFR-11 | NFR-12 | NFR-13 | NFR-14 | NFR-15 | NFR-16 | NFR-17 | NFR-18 | NFR-19 | NFR-20 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+| Requirement | NFR-01 | NFR-02 | NFR-03 | NFR-04 | NFR-05 | NFR-06 | NFR-07 | NFR-08 | NFR-09 | NFR-10 | NFR-11 | NFR-12 | NFR-13 | NFR-14 | NFR-15 | NFR-16 | NFR-17 | NFR-18 | NFR-19 | NFR-20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | FR-01 | X |  |  | X | X | X | X | X |  | X | X | X | X |  |  | X | X | X | X |  |
 | FR-02 | X | X |  |  | X |  |  | X |  | X |  | X | X | X |  |  | X | X |  |  |
 | FR-03 | X | X | X |  | X |  |  | X | X | X | X | X | X | X |  |  | X | X | X |  |
@@ -1271,6 +1272,7 @@ kutuphane_use_case.png.jpg
 | FR-24 | X | X |  |  | X |  |  | X |  | X | X | X | X | X | X |  | X | X |  | X |
 | FR-25 | X | X |  |  | X |  |  | X |  | X | X | X | X | X | X |  | X | X |  | X |
 | FR-26 | X | X |  |  | X | X |  | X |  | X | X | X | X | X | X |  | X | X |  | X |
+
 
 ## WEİGER
 | Requirement | Relative Benefit | Relative Penalty | Total Value | Value % | Relative Cost | Cost % | Relative Risk | Risk % | Priority |
