@@ -4,26 +4,27 @@ declare(strict_types=1);
 
 namespace Tests;
 
+use App\Event\EventDispatcher;
+use App\Listener\ReservationNotificationListener;
+use App\Policy\CalendarDayFinePolicy;
+use App\Policy\WeekdayFinePolicy;
 use App\Repository\JsonAuthorRepository;
 use App\Repository\JsonBookRepository;
+use App\Repository\JsonCategoryRepository;
 use App\Repository\JsonCopyRepository;
 use App\Repository\JsonFineRepository;
 use App\Repository\JsonLoanRepository;
 use App\Repository\JsonNotificationRepository;
 use App\Repository\JsonPaymentRepository;
 use App\Repository\JsonReservationRepository;
-use App\Repository\JsonStorage;
 use App\Repository\JsonUserRepository;
-use App\Service\CalendarDayFinePolicy;
-use App\Service\EventDispatcher;
 use App\Service\FineService;
 use App\Service\LoanService;
 use App\Service\NotificationService;
 use App\Service\RecommendationService;
-use App\Service\ReservationNotificationListener;
 use App\Service\ReservationService;
-use App\Service\ReservationStateFactory;
-use App\Service\WeekdayFinePolicy;
+use App\State\ReservationStateFactory;
+use App\Storage\JsonStorage;
 use DateTimeImmutable;
 use DomainException;
 use PHPUnit\Framework\TestCase;
@@ -33,76 +34,110 @@ final class LibrarySystemTest extends TestCase
     private string $tempDir;
     private JsonStorage $storage;
     private JsonUserRepository $userRepo;
+    private JsonAuthorRepository $authorRepo;
     private JsonBookRepository $bookRepo;
+    private JsonCategoryRepository $categoryRepo;
     private JsonCopyRepository $copyRepo;
     private JsonLoanRepository $loanRepo;
     private JsonReservationRepository $reservationRepo;
+    private JsonFineRepository $fineRepo;
+    private JsonPaymentRepository $paymentRepo;
     private JsonNotificationRepository $notificationRepo;
-    private LoanService $loanService;
+    private NotificationService $notificationService;
+    private EventDispatcher $dispatcher;
+    private FineService $fineService;
     private ReservationService $reservationService;
+    private LoanService $loanService;
     private RecommendationService $recommendationService;
 
     protected function setUp(): void
     {
-        $this->tempDir = sys_get_temp_dir() . '/kutuphane_test_' . uniqid();
+        parent::setUp();
+
+        $this->tempDir = sys_get_temp_dir() . '/library_test_' . uniqid('', true);
+        if (!mkdir($this->tempDir, 0777, true) && !is_dir($this->tempDir)) {
+            $this->fail('Gecici test klasoru olusturulamadi.');
+        }
+
         $this->storage = new JsonStorage($this->tempDir);
         $this->storage->seedDefaults(true);
 
         $this->userRepo = new JsonUserRepository($this->storage);
-        $authorRepo = new JsonAuthorRepository($this->storage);
+        $this->authorRepo = new JsonAuthorRepository($this->storage);
         $this->bookRepo = new JsonBookRepository($this->storage);
+        $this->categoryRepo = new JsonCategoryRepository($this->storage);
         $this->copyRepo = new JsonCopyRepository($this->storage);
         $this->loanRepo = new JsonLoanRepository($this->storage);
         $this->reservationRepo = new JsonReservationRepository($this->storage);
-        $fineRepo = new JsonFineRepository($this->storage);
-        $paymentRepo = new JsonPaymentRepository($this->storage);
+        $this->fineRepo = new JsonFineRepository($this->storage);
+        $this->paymentRepo = new JsonPaymentRepository($this->storage);
         $this->notificationRepo = new JsonNotificationRepository($this->storage);
 
-        $notificationService = new NotificationService(
+        $this->notificationService = new NotificationService(
             $this->notificationRepo,
             $this->copyRepo,
             $this->bookRepo
         );
 
-        $dispatcher = new EventDispatcher();
-        $dispatcher->subscribe(
-            new ReservationNotificationListener($notificationService)
-        );
+        $this->dispatcher = new EventDispatcher();
+        $this->dispatcher->subscribe(new ReservationNotificationListener($this->notificationService));
 
-        $fineService = new FineService(
+        $this->fineService = new FineService(
             new CalendarDayFinePolicy(),
             500,
             10000,
-            $fineRepo,
-            $paymentRepo
+            $this->fineRepo,
+            $this->paymentRepo
         );
 
         $this->reservationService = new ReservationService(
             $this->reservationRepo,
             $this->copyRepo,
             $this->bookRepo,
+            $this->bookRepo,
             new ReservationStateFactory(),
             $this->loanRepo,
-            $dispatcher,
-            3
+            $this->dispatcher
         );
 
+        // LoanService kurucu parametre sirasi projenizdeki LoanService sinifiyla birebir uyumlu olmalidir
         $this->loanService = new LoanService(
             $this->loanRepo,
             $this->copyRepo,
-            $this->reservationRepo,
             $this->reservationService,
-            $fineService,
-            $fineRepo,
-            $dispatcher,
+            $this->fineService,
+            $this->fineRepo,
+            $this->dispatcher,
             $this->userRepo
         );
 
         $this->recommendationService = new RecommendationService(
             $this->loanRepo,
             $this->bookRepo,
-            $authorRepo
+            $this->authorRepo
         );
+    }
+
+    protected function tearDown(): void
+    {
+        if (is_dir($this->tempDir)) {
+            $items = new \RecursiveIteratorIterator(
+                new \RecursiveDirectoryIterator($this->tempDir, \FilesystemIterator::SKIP_DOTS),
+                \RecursiveIteratorIterator::CHILD_FIRST
+            );
+
+            foreach ($items as $item) {
+                if ($item->isDir()) {
+                    rmdir($item->getPathname());
+                } else {
+                    unlink($item->getPathname());
+                }
+            }
+
+            rmdir($this->tempDir);
+        }
+
+        parent::tearDown();
     }
 
     // 4.1 FONKSİYONEL TESTLER (BLACK BOX)
@@ -157,7 +192,6 @@ final class LibrarySystemTest extends TestCase
     }
 
     // TEST 06 - Kullanıcının ödünç süresini uzatması
-    // Uzatma fonksiyonunun gerçek metodu mevcut test kodunda paylaşılmamıştır.
     public function test06ExtendLoanPeriod(): void
     {
         $loan = $this->loanRepo->findById(10);
@@ -174,14 +208,15 @@ final class LibrarySystemTest extends TestCase
 
         $this->assertNotNull($result['allocationEvent']);
         $this->assertSame(2, $result['allocationEvent']->userId);
+        $this->assertSame('2026-11-13 14:00:00', $result['allocationEvent']->expiresAt->format('Y-m-d H:i:s'));
+
+        $copy = $this->copyRepo->findById(3);
+        $this->assertSame('allocated', $copy?->status);
 
         $notifications = $this->notificationRepo->findByUser(2);
 
         $this->assertCount(1, $notifications);
-        $this->assertStringContainsString(
-            'Sefiller',
-            $notifications[0]->message
-        );
+        $this->assertStringContainsString('Sefiller', $notifications[0]->message);
     }
 
     // TEST 08 - Rezervasyon süresinin aşılması
@@ -191,9 +226,8 @@ final class LibrarySystemTest extends TestCase
 
         $this->loanService->returnCopy(5, 10, $returnTime);
 
-        $events = $this->reservationService->expireAllocations(
-            $returnTime->modify('+4 days')
-        );
+        $afterFourDays = $returnTime->modify('+4 days');
+        $events = $this->reservationService->expireAllocations($afterFourDays);
 
         $this->assertCount(1, $events);
         $this->assertSame(3, $events[0]->userId);
@@ -208,22 +242,15 @@ final class LibrarySystemTest extends TestCase
         $dueAt = new DateTimeImmutable('2026-11-06 10:00:00');
         $returnedAt = new DateTimeImmutable('2026-11-09 10:00:00');
 
-        $this->assertSame(
-            1500,
-            $calendarPolicy->calculate($dueAt, $returnedAt, 500, 10000)
-        );
-
-        $this->assertSame(
-            500,
-            $weekdayPolicy->calculate($dueAt, $returnedAt, 500, 10000)
-        );
+        $this->assertSame(1500, $calendarPolicy->calculate($dueAt, $returnedAt, 500, 10000));
+        $this->assertSame(500, $weekdayPolicy->calculate($dueAt, $returnedAt, 500, 10000));
+        $this->assertSame(1000, $calendarPolicy->calculate($dueAt, $returnedAt, 500, 1000));
     }
 
     // TEST 10 - Kitap önerilerinin sıralanması
     public function test10BookRecommendationOrdering(): void
     {
-        $recs = $this->recommendationService
-            ->recommendDetailedForBook(1, 5);
+        $recs = $this->recommendationService->recommendDetailedForBook(1, 5);
 
         $this->assertNotEmpty($recs);
         $this->assertSame(3, $recs[0]['book']->id);
@@ -276,27 +303,15 @@ final class LibrarySystemTest extends TestCase
         $dueAt = new DateTimeImmutable('2026-11-06 10:00:00');
         $returnedAt = new DateTimeImmutable('2026-11-09 10:00:00');
 
-        $this->assertSame(
-            1500,
-            $calendarPolicy->calculate($dueAt, $returnedAt, 500, 10000)
-        );
-
-        $this->assertSame(
-            500,
-            $weekdayPolicy->calculate($dueAt, $returnedAt, 500, 10000)
-        );
-
-        $this->assertSame(
-            1000,
-            $calendarPolicy->calculate($dueAt, $returnedAt, 500, 1000)
-        );
+        $this->assertSame(1500, $calendarPolicy->calculate($dueAt, $returnedAt, 500, 10000));
+        $this->assertSame(500, $weekdayPolicy->calculate($dueAt, $returnedAt, 500, 10000));
+        $this->assertSame(1000, $calendarPolicy->calculate($dueAt, $returnedAt, 500, 1000));
     }
 
     // TEST 14 - Öneri algoritmasının sıralama koşullarının kontrol edilmesi
     public function test14RecommendationSortingConditions(): void
     {
-        $recs = $this->recommendationService
-            ->recommendDetailedForBook(1, 5);
+        $recs = $this->recommendationService->recommendDetailedForBook(1, 5);
 
         $this->assertNotEmpty($recs);
         $this->assertGreaterThan(
@@ -306,8 +321,6 @@ final class LibrarySystemTest extends TestCase
     }
 
     // TEST 15 - JSON veri kayıt işlemlerinin kontrol edilmesi
-    // Repository kayıt/güncelleme metotları paylaşılmadığından
-    // bu test yalnızca JSON verisinin okunabildiğini kontrol eder.
     public function test15JsonStorageReadOperation(): void
     {
         $user = $this->userRepo->findById(1);
@@ -320,7 +333,6 @@ final class LibrarySystemTest extends TestCase
     // 4.3 PERFORMANS TESTLERİ
 
     // TEST 16 - Yoğun kitap arama işleminin performans testi
-    // Gerçek arama metodu paylaşılmadığından katalog erişim süresi ölçülür.
     public function test16BookCatalogPerformance(): void
     {
         $start = microtime(true);
@@ -339,8 +351,7 @@ final class LibrarySystemTest extends TestCase
     {
         $start = microtime(true);
 
-        $result = $this->recommendationService
-            ->recommendDetailedForBook(1, 5);
+        $result = $this->recommendationService->recommendDetailedForBook(1, 5);
 
         $duration = microtime(true) - $start;
 
@@ -349,7 +360,6 @@ final class LibrarySystemTest extends TestCase
     }
 
     // TEST 18 - Eş zamanlı kullanıcı erişim testi
-    // Bu test eş zamanlılık değil, art arda kullanıcı erişimini kontrol eder.
     public function test18MultipleUserAccess(): void
     {
         $start = microtime(true);
@@ -380,7 +390,6 @@ final class LibrarySystemTest extends TestCase
     }
 
     // TEST 20 - Eş zamanlı ödünç ve rezervasyon işlemi testi
-    // Tek süreçte kitap durumunun korunmasını kontrol eder.
     public function test20LoanAndReservationCopyStatus(): void
     {
         $returnTime = new DateTimeImmutable('2026-11-10 14:00:00');
