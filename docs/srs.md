@@ -1241,6 +1241,39 @@ kutuphane_use_case.png.jpg
 | FR-25 | | | | | | | | | | | | | | | | | | | | | | | | | | X |
 | FR-26 | | | | | | | X | | | | | | | | | | | | | | | | | | | |
 
+## FR-NFR Matrisi
+
+
+| FR / NFR | NFR-01 | NFR-02 | NFR-03 | NFR-04 | NFR-05 | NFR-06 | NFR-07 | NFR-08 | NFR-09 | NFR-10 | NFR-11 | NFR-12 | NFR-13 | NFR-14 | NFR-15 | NFR-16 | NFR-17 | NFR-18 | NFR-19 | NFR-20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| FR-01 | X |  |  | X | X | X | X | X |  | X | X | X | X |  |  | X | X | X | X |  |
+| FR-02 | X | X |  |  | X |  |  | X |  | X |  | X | X | X |  |  | X | X |  |  |
+| FR-03 | X | X | X |  | X |  |  | X | X | X | X | X | X | X |  |  | X | X | X |  |
+| FR-04 | X | X |  |  | X |  |  | X | X | X | X | X | X |  |  |  | X | X | X |  |
+| FR-05 | X | X | X |  | X |  |  | X | X | X | X | X | X | X |  |  | X | X | X |  |
+| FR-06 | X | X |  |  | X |  |  | X |  | X | X | X | X |  |  |  | X | X | X |  |
+| FR-07 | X | X |  |  | X | X |  | X |  | X | X | X | X | X | X |  | X | X |  | X |
+| FR-08 | X | X |  | X | X |  |  | X | X | X | X | X | X | X |  | X | X | X | X |  |
+| FR-09 | X | X |  |  | X | X |  | X | X | X | X | X | X |  |  | X | X | X | X |  |
+| FR-10 | X |  |  | X | X | X | X | X | X | X | X | X | X | X |  | X | X | X | X |  |
+| FR-11 | X | X | X |  | X |  |  | X |  | X | X | X | X |  |  |  | X | X | X |  |
+| FR-12 | X | X | X |  | X |  |  | X | X | X | X | X | X |  |  |  | X | X | X |  |
+| FR-13 | X | X |  |  | X | X |  | X |  | X | X | X | X |  |  |  | X | X | X |  |
+| FR-14 | X | X |  |  | X | X |  | X | X | X | X | X | X | X |  |  | X | X | X |  |
+| FR-15 | X | X |  |  | X |  |  | X |  | X | X | X | X |  |  |  | X | X |  |  |
+| FR-16 | X | X |  |  | X |  |  | X |  | X |  | X | X | X |  |  | X |  |  |  |
+| FR-17 | X | X |  |  | X |  |  | X |  | X | X | X | X |  |  |  | X | X | X |  |
+| FR-18 | X | X |  |  | X |  |  | X | X | X | X | X | X |  |  |  | X | X | X |  |
+| FR-19 | X | X | X |  | X |  |  | X | X | X | X | X | X |  |  |  | X | X | X |  |
+| FR-20 | X | X |  |  | X |  |  | X | X | X | X | X | X |  |  |  | X | X | X |  |
+| FR-21 | X | X |  |  | X |  |  | X | X | X | X | X | X | X |  | X | X | X | X |  |
+| FR-22 | X | X |  |  | X |  |  | X | X | X | X | X | X |  |  | X | X | X | X |  |
+| FR-23 | X | X |  |  | X | X |  | X | X | X | X | X | X | X |  | X | X | X | X |  |
+| FR-24 | X | X |  |  | X |  |  | X |  | X | X | X | X | X | X |  | X | X |  | X |
+| FR-25 | X | X |  |  | X |  |  | X |  | X | X | X | X | X | X |  | X | X |  | X |
+| FR-26 | X | X |  |  | X | X |  | X |  | X | X | X | X | X | X |  | X | X |  | X |
+
+
 ## WEİGER
 | Requirement | Relative Benefit | Relative Penalty | Total Value | Value % | Relative Cost | Cost % | Relative Risk | Risk % | Priority |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
