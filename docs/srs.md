@@ -1424,4 +1424,42 @@ xychart-beta
     bar [24.87, 19.18, 16.23, 12.74, 9.52, 6.63, 5.28, 3.99, 2.60, 1.96]
 ```
 
+### Cost–Value Analizi Grafiği
+
+```mermaid
+quadrantChart
+    title Gereksinimlerin Cost - Value Dağılımı
+    x-axis "Düşük COST (%)" --> "Yüksek COST (%)"
+    y-axis "Düşük VALUE (%)" --> "Yüksek VALUE (%)"
+    quadrant-1 "Orta / Stratejik"
+    quadrant-2 "1. Öncelik (Yüksek Value / Düşük Cost)"
+    quadrant-3 "2. Öncelik (Düşük Cost / Orta-Düşük Value)"
+    quadrant-4 "3. Öncelik (Yüksek Cost / Düşük Value)"
+    FR-01: [0.06, 0.99]
+    FR-03: [0.30, 0.77]
+    FR-04: [0.21, 0.51]
+    NFR-07: [0.11, 0.27]
+    FR-06: [0.16, 0.21]
+    FR-08: [0.08, 0.16]
+    NFR-13: [0.51, 0.38]
+    NFR-06: [0.72, 0.65]
+    NFR-11: [0.36, 0.10]
+    FR-07: [1.00, 0.08]
+```
+
+### Cost-Value Analizi Grafiği
+
+| Gereksinim | Cost (%) | Value (%) | Bölge / Öncelik |
+| :--- | :---: | :---: | :--- |
+| **FR-01** | %1,65 | %24,87 | 1. Öncelik (Yüksek Değer / Çok Düşük Maliyet) |
+| **FR-03** | %8,32 | %19,18 | 1. Öncelik (Yüksek Değer / Düşük-Orta Maliyet) |
+| **FR-04** | %5,96 | %12,74 | 1. Öncelik (Yüksek Değer / Düşük Maliyet) |
+| **NFR-07** | %3,15 | %6,63 | 1. Öncelik (Düşük Maliyet / Güvenlik Temeli) |
+| **FR-08** | %2,23 | %3,99 | 2. Öncelik (Düşük Maliyet / Temel İşlev) |
+| **FR-06** | %4,50 | %5,28 | 2. Öncelik (Düşük Maliyet / Orta Değer) |
+| **NFR-13** | %14,67 | %9,52 | Orta / Stratejik (Veri Bütünlüğü) |
+| **NFR-06** | %20,56 | %16,23 | Orta / Stratejik (Kişisel Veri Güvenliği) |
+| **NFR-11** | %10,35 | %2,60 | 3. Öncelik (Orta Maliyet / Düşük Anlık Değer) |
+| **FR-07** | %28,55 | %1,96 | 3. Öncelik (En Yüksek Maliyet / İleri Faz) |
+
 
