@@ -60,3 +60,8 @@ Uygulamanın en üstündeki **"Hızlı Hesap Geçişi"** çubuğundan tek tıkla
 5. **Ödünç Kuralları ve Öneri Motoru (`LoanService`, `RecommendationService`):**
    - Üye başına **maksimum 5 aktif kitap**, **14 gün ödünç süresi**, **en fazla 1 kez uzatma** kontrolü.
    - Ortak ödünç geçmişine (co-borrowing) göre **"Bunu okuyanlar şunu da okudu"** öneri listesi.
+   - ## Test Sonuçları
+
+Projenin PHPUnit testlerine ait çalışma sonuçları:
+
+![PHPUnit Test Sonuçları](docs/test-screenshots/01-phpunit-genel-sonuc.png)
