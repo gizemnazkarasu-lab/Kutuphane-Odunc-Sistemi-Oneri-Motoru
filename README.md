@@ -62,6 +62,4 @@ Uygulamanın en üstündeki **"Hızlı Hesap Geçişi"** çubuğundan tek tıkla
    - Ortak ödünç geçmişine (co-borrowing) göre **"Bunu okuyanlar şunu da okudu"** öneri listesi.
    - ## Test Sonuçları
 
-Projenin PHPUnit testlerine ait çalışma sonuçları:
 
-![PHPUnit Test Sonuçları](docs/test-screenshots/01-phpunit-genel-sonuc.png)
