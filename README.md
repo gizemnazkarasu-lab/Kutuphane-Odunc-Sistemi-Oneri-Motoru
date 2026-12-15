@@ -37,7 +37,7 @@ composer install
 cp .env.example .env
 ```
 
-`.env` dosyası içindeki doldurulabilir ayar örneği:
+`.env` dosyası içindeki doldurulabilir ayar örneği (yerel XAMPP/MariaDB ortamında `root` ve şifresiz bağlantı için hazırdır; şifreli bir veritabanı kullanıyorsanız `DB_PASSWORD` alanını doldurunuz):
 ```dotenv
 APP_ENV=local
 APP_DEMO_MODE=true
@@ -46,19 +46,19 @@ DB_DRIVER=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=kutuphane_odunc
-DB_USERNAME=kutuphane_user
-DB_PASSWORD=BURAYA_KENDI_SIFRENIZI_YAZIN
+DB_USERNAME=root
+DB_PASSWORD=
 DB_CHARSET=utf8mb4
 DB_SOCKET=
 
 TEST_DB_HOST=127.0.0.1
 TEST_DB_PORT=3306
 TEST_DB_DATABASE=kutuphane_odunc_test
-TEST_DB_USERNAME=kutuphane_user
-TEST_DB_PASSWORD=BURAYA_KENDI_SIFRENIZI_YAZIN
+TEST_DB_USERNAME=root
+TEST_DB_PASSWORD=
 TEST_DB_SOCKET=
 ```
-*(Not: macOS MAMP kullanıyorsanız genellikle `DB_PORT=8889`, `DB_SOCKET=/Applications/MAMP/tmp/mysql/mysql.sock` ayarlanır.)*
+*(Not: Hiç `.env` dosyası oluşturulmasa bile `config/database.php` varsayılan olarak `127.0.0.1:3306`, kullanıcı `root` ve boş parola ile bağlanır. macOS MAMP kullanıyorsanız genellikle `DB_PORT=8889`, `DB_SOCKET=/Applications/MAMP/tmp/mysql/mysql.sock` ayarlanır.)*
 
 ### Adım 3: Veritabanı Şeması (Migration) ve Örnek Veri (Seed) Yükleme
 Veritabanı tablolarını ve başlangıç verilerini **sırasıyla** aşağıdaki PHP kurulum betikleriyle oluşturabilirsiniz:
