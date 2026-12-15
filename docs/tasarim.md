@@ -974,7 +974,7 @@ Ekran taslakları; form alanlarını, düğmeleri, liste sütunlarını ve hata 
 #### Sistem Girişi
 Kullanıcı adı ve şifreyle giriş yapılır. Hesabı olmayan kullanıcı Kaydol düğmesiyle kayıt sayfasına geçer.
 
-![Sistem giriş ekranı](<wireframes/sistem giriş.png>)
+![Sistem giriş ekranı](wireframes/sistem-giris.png)
 
 #### Kitap Kataloğu
 Kitaplar aranır, kategoriye göre filtrelenir ve sayfalar halinde listelenir.
