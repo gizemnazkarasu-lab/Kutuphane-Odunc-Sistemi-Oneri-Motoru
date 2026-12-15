@@ -6,11 +6,11 @@ Bu proje; katmanlı mimari (`Router -> Controller -> Service -> Repository -> Mo
 
 ## Grup Üyeleri
 
-| Ad Soyad | Görevi |
-|---|---|
-| **Remziye Ersun** | Proje Yöneticisi, Arayüz, Güvenlik ve Dokümantasyon Sorumlusu |
-| **Ümmügülsüm Kitapçıoğlu** | Veritabanı (MySQL Şema/Migration/Seed) ve Test Sorumlusu |
-| **Gizem Naz Karasu** | Sistem Mimarı, Tasarım Desenleri ve İş Kuralları Sorumlusu |
+| Öğrenci No | Ad Soyad | Görevi |
+|---|---|---|
+| **2407231004** | **Ümmügülsüm Kitapçıoğlu** | Veritabanı (MySQL Şema/Migration/Seed) ve Test Sorumlusu |
+| **2407231020** | **Remziye Ersun** | Proje Yöneticisi, Arayüz, Güvenlik ve Dokümantasyon Sorumlusu |
+| **2407231060** | **Gizem Naz Karasu** | Sistem Mimarı, Tasarım Desenleri ve İş Kuralları Sorumlusu |
 
 ---
 
@@ -153,3 +153,4 @@ Testler `.env` dosyasındaki `TEST_DB_*` ayarlarını kullanarak ayrı test veri
 | `bin/` | `migrate.php`, `seed.php`, `import-json.php`, `concurrency-test.php` |
 | `tests/` | `LibrarySystemTest.php` ve `MySqlIntegrationTest.php` |
 | `docs/` | `srs.md`, `tasarim.md`, `izlenebilirlik.md`, `test-raporu.md`, `guvenlik.md`, `ai-gunlugu.md`, `surec-raporu.md` |
+| Kök Dosyalar | `README.md`, `composer.json`, `composer.lock`, `phpunit.xml`, `.env.example`, `baslat.command`, `baslat.bat`, `canli-onizleme.html` |

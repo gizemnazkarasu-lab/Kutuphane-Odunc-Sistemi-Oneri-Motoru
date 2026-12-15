@@ -42,11 +42,11 @@ Bu rapor, **Kütüphane Ödünç Sistemi ve Öneri Motoru** projesinin 3. aşama
 
 ## 4. Grup Üyelerinin Katkıları
 
-| Üye | 3. Aşama Katkıları |
-|---|---|
-| **Remziye Ersun** | Proje koordinasyonu, `views/` şablonlarına CSRF token entegrasyonu, `docs/srs.md`, `docs/guvenlik.md`, `docs/surec-raporu.md`, `docs/ai-gunlugu.md` ve `README.md` dokümantasyonu, HTTP uç nokta doğrulamaları. |
-| **Ümmügülsüm Kitapçıoğlu** | `database/schema.sql`, `migrations/`, `seed.sql`, `bin/migrate.php`, `bin/seed.php`, `bin/import-json.php`, `docs/tasarim.md` ER diyagramı güncellemesi, `tests/MySqlIntegrationTest.php`, `bin/concurrency-test.php` ve `docs/test-raporu.md`. |
-| **Gizem Naz Karasu** | `src/Database/*`, 12 `MySql*Repository` sınıfı, `PdoTransactionManager` + `FOR UPDATE` eşzamanlılık mimarisi, `AuthorizationService` ve `Csrf` güvenlik katmanı, `LoanService` / `ReportService` hata düzeltmeleri ve `docs/izlenebilirlik.md`. |
+| Öğrenci No | Ad Soyad | 3. Aşama Katkıları |
+|---|---|---|
+| **2407231004** | **Ümmügülsüm Kitapçıoğlu** | `database/schema.sql`, `migrations/`, `seed.sql` (200 kitap / 203 kopya), `bin/migrate.php`, `bin/seed.php`, `bin/import-json.php`, `docs/tasarim.md` ER diyagramı güncellemesi, `tests/MySqlIntegrationTest.php`, `bin/concurrency-test.php` ve `docs/test-raporu.md`. |
+| **2407231020** | **Remziye Ersun** | Proje koordinasyonu, `views/` şablonlarına CSRF token entegrasyonu, `my-fines` ödeme formu ve rol bazlı menü ayrımı, `docs/srs.md`, `docs/guvenlik.md`, `docs/surec-raporu.md`, `docs/ai-gunlugu.md` ve `README.md` dokümantasyonu. |
+| **2407231060** | **Gizem Naz Karasu** | `src/Database/*`, 12 `MySql*Repository` sınıfı, `PdoTransactionManager` + `FOR UPDATE` eşzamanlılık mimarisi, `AuthorizationService` ve `Csrf` güvenlik katmanı, `LoanService` / `ReportService` / `BookService` optimizasyon ve hata düzeltmeleri, `docs/izlenebilirlik.md`. |
 
 ---
 

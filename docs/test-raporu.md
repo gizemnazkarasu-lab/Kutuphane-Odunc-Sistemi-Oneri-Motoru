@@ -44,7 +44,7 @@ Komut: `php bin/concurrency-test.php` (`proc_open` ile gerçek paralel PHP süre
 * **PHPUnit:** `php vendor/bin/phpunit` -> **28 test, 109 doğrulama (assertion)** geçti.
 * **PHPStan:** `php vendor/bin/phpstan analyse src tests --level=5` -> **92 dosya tarandı, `[OK] No errors`**.
 * **Veri Aktarım Testleri:** `php bin/migrate.php`, `php bin/import-json.php` ve `php bin/seed.php --force` komutları hatasız çalıştı.
-* **HTTP Rotaları (MySQL Aktifken):** `?r=catalog`, `?r=books/show&id=1`, `?r=my-loans`, `?r=my-reservations`, `?r=my-fines`, `?r=notifications`, `?r=librarian/reports` (kütüphaneci oturumuyla) ve `?r=admin` (yönetici oturumuyla) rotalarının tamamı **HTTP 200** döndü; sunucu günlüğünde PHP uyarısı veya ölümcül hata oluşmadı.
+* **HTTP Rotaları (MySQL Aktifken):** `?r=catalog` (200 kitap ve sayfalama), `?r=books/show&id=1`, `?r=my-loans`, `?r=my-reservations`, `?r=my-fines`, `POST ?r=fines/pay` (üye kendi cezasını ödeme akışı), `?r=notifications`, `?r=librarian/reports`, `?r=librarian/fines`, `POST ?r=librarian/fines/pay` (tahsilat akışı) ve `?r=admin` (`Sistem Genel Bakışı` ve ayrıştırılmış yönetici menüsü) rotalarının tamamı **HTTP 200** döndü; sunucu günlüğünde PHP uyarısı veya ölümcül hata oluşmadı.
 
 ---
 
