@@ -135,7 +135,8 @@ if ($driver === 'json') {
         http_response_code(500);
         echo '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Veritabanı Bağlantı Hatası</title></head><body style="font-family:sans-serif;max-width:680px;margin:40px auto;padding:24px;border:1px solid #ccc;background:#faf6ee;color:#4a0e17;">';
         echo '<h1>Veritabanı Bağlantısı Kurulamadı</h1>';
-        echo '<p>MySQL/MariaDB sunucusuna bağlanılamadı. Lütfen <code>.env</code> dosyanızı ve veritabanı kurulum adımlarını kontrol ediniz.</p>';
+        echo '<p>MySQL/MariaDB sunucusuna bağlanılamadı. Lütfen MySQL servisinin açık olduğundan, <code>.env</code> ayarlarınızın doğru olduğundan ve kurulum adımlarının tamamlandığından emin olunuz.</p>';
+        echo '<p style="font-size:0.9rem;color:#666;"><strong>Teknik ayrıntı:</strong> ' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . '</p>';
         echo '<pre style="background:#eee;padding:12px;overflow:auto;">cp .env.example .env' . "\n" . 'php bin/migrate.php' . "\n" . 'php bin/seed.php</pre>';
         echo '</body></html>';
         exit;

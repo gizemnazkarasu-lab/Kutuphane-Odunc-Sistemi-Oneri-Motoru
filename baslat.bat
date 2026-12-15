@@ -32,6 +32,10 @@ if "%PHP_EXE%"=="" (
     exit /b 0
 )
 
+echo Veritabani semasi ve ornek veriler kontrol ediliyor...
+"%PHP_EXE%" bin\migrate.php
+"%PHP_EXE%" bin\seed.php
+
 echo Kutuphane Odunc Sistemi baslatiliyor: http://localhost:8080
 start http://localhost:8080
 "%PHP_EXE%" -S localhost:8080 -t public
