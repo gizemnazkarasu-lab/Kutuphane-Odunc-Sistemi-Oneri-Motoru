@@ -16,7 +16,7 @@ Bu rapor, **Kütüphane Ödünç Sistemi ve Öneri Motoru** projesinin 3. aşama
 3. **Eşzamanlılık Koruması ve Güvenlik İyileştirmeleri:**
    * `LoanService`, `ReservationService`, `FineService` ve `BookService` kritik yazma akışları `TransactionManagerInterface::transactional()` içine alındı ve `SELECT ... FOR UPDATE` satır kilitleme eklendi.
    * `App\Security\Csrf` ile tüm `POST` formları CSRF token korumasına alındı; `public/index.php` içinde güvenlik başlıkları ve `AuthorizationService` ile IDOR/yetki denetimleri pekiştirildi.
-   * Yönetici paneli için `BackupService` üzerinden JSON dışa aktarım/yedekleme ve `AuditLog` kayıtları kalıcı hale getirildi.
+   * Yönetici paneli için `BackupService` üzerinden JSON dışa aktarım/yedekleme ve `AuditLog` kayıtları kalıcı hale getirildi; üye (`my-fines` üzerinden kendi cezasını ödeyebilme), kütüphaneci (operasyon ekranları) ve sistem yöneticisi (`Sistem Genel Bakışı` ve yalnızca yönetim/denetim menüsü) arayüzleri rol bazlı olarak ayrıştırıldı.
 4. **Doğrulama ve Belgeler:**
    * PHPUnit MySQL entegrasyon testleri (`tests/MySqlIntegrationTest.php`), 4 paralel senaryolu yarış durumu testi (`bin/concurrency-test.php`) ve PHPStan seviye 5 analizi çalıştırıldı; tüm `docs/` belgeleri ve `README.md` güncellendi.
 

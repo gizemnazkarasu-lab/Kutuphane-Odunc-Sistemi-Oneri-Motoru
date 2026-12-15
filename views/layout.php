@@ -433,33 +433,46 @@
 <!-- Ana Krem Başlık ve Navigasyon (2. Görseldeki Düzen) -->
 <header class="site-header">
     <div>
-        <a href="?r=catalog" class="brand-logo">kütüphane &amp; öneri</a>
+        <?php
+        $homeRoute = match ($currentUser?->role) {
+            'admin' => 'admin',
+            'librarian' => 'librarian/loans',
+            default => 'catalog',
+        };
+        ?>
+        <a href="?r=<?= htmlspecialchars($homeRoute) ?>" class="brand-logo">kütüphane &amp; öneri</a>
         <span class="brand-sub">Ödünç Sistemi ve Öneri Motoru</span>
     </div>
 
     <?php if ($currentUser !== null): ?>
         <nav class="main-nav">
-            <a href="?r=catalog">katalog</a>
-            <a href="?r=my-loans">ödünçlerim</a>
-            <a href="?r=my-reservations">rezervasyonlarım</a>
-            <a href="?r=my-fines">cezalarım</a>
-            <a href="?r=notifications">
-                bildirimlerim
-                <?php if (($unreadNotificationCount ?? 0) > 0): ?>
-                    <span class="notif-count"><?= (int) $unreadNotificationCount ?></span>
-                <?php endif; ?>
-            </a>
-
-            <?php if (in_array($currentUser->role, ['librarian', 'admin'], true)): ?>
+            <?php if ($currentUser->role === 'admin'): ?>
+                <a href="?r=admin" class="staff-link">yönetim paneli</a>
+                <a href="?r=librarian/reports" class="staff-link">sistem raporları</a>
+                <a href="?r=librarian/fines" class="staff-link">ceza &amp; tahsilat</a>
+                <a href="?r=librarian/reservations" class="staff-link">rezervasyon sırası</a>
+                <a href="?r=librarian/loans" class="staff-link">ödünç hareketleri</a>
+                <a href="?r=librarian/books" class="staff-link">kitap yönetimi</a>
+                <a href="?r=catalog">katalog görünümü</a>
+            <?php elseif ($currentUser->role === 'librarian'): ?>
                 <a href="?r=librarian/loans" class="staff-link">ödünç &amp; iade</a>
                 <a href="?r=librarian/reservations" class="staff-link">rezervasyon sırası</a>
                 <a href="?r=librarian/books" class="staff-link">kitap yönetimi</a>
                 <a href="?r=librarian/fines" class="staff-link">ceza tahsilat</a>
                 <a href="?r=librarian/reports" class="staff-link">raporlar</a>
-            <?php endif; ?>
-
-            <?php if ($currentUser->role === 'admin' || $currentUser->role === 'librarian'): ?>
-                <a href="?r=admin" class="staff-link">yönetici</a>
+                <a href="?r=catalog">katalog</a>
+                <a href="?r=admin" class="staff-link">ayarlar</a>
+            <?php else: ?>
+                <a href="?r=catalog">katalog</a>
+                <a href="?r=my-loans">ödünçlerim</a>
+                <a href="?r=my-reservations">rezervasyonlarım</a>
+                <a href="?r=my-fines">cezalarım</a>
+                <a href="?r=notifications">
+                    bildirimlerim
+                    <?php if (($unreadNotificationCount ?? 0) > 0): ?>
+                        <span class="notif-count"><?= (int) $unreadNotificationCount ?></span>
+                    <?php endif; ?>
+                </a>
             <?php endif; ?>
         </nav>
 

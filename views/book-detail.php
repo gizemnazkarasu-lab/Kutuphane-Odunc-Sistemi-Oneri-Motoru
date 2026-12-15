@@ -24,7 +24,11 @@ $availableCount = $details['availableCount'];
         <p style="margin: 5px 0;"><strong>ISBN:</strong> <?= htmlspecialchars($book->isbn) ?></p>
         <p style="margin: 5px 0 18px 0;"><strong>Müsait kopya:</strong> <?= (int) $availableCount ?></p>
 
-        <?php if ($availableCount > 0): ?>
+        <?php if ($currentUser->role === 'admin'): ?>
+            <div class="card-box" style="margin-top: 8px; padding: 12px 16px;">
+                <strong>Sistem Yöneticisi İzleme Görünümü:</strong> Kopya durumlarını, bekleme sırasını ve öneri istatistiklerini buradan denetleyebilirsiniz.
+            </div>
+        <?php elseif ($availableCount > 0): ?>
             <?php $firstAvailableCopy = $availableCopies[0]; ?>
             <form method="POST" action="?r=loans/borrow" style="display:inline-block; margin-right: 10px;">
                 <?= \App\Security\Csrf::field() ?>

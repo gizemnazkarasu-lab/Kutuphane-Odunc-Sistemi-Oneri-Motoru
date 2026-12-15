@@ -284,11 +284,41 @@ $fineController = new FineController($viewsDir, $currentUser, $unreadCount, $fin
 $notificationController = new NotificationController($viewsDir, $currentUser, $unreadCount, $notificationService);
 $recommendationController = new RecommendationController($viewsDir, $currentUser, $unreadCount, $recommendationService, $bookRepo);
 $reportController = new ReportController($viewsDir, $currentUser, $unreadCount, $reportService, $userRepo, $loanRepo, $reservationRepo);
-$adminController = new AdminController($viewsDir, $currentUser, $unreadCount, $adminService, $userRepo, $settingsRepo, $auditLogRepo, $backupService, $resetDemoHandler);
+$adminController = new AdminController(
+    $viewsDir,
+    $currentUser,
+    $unreadCount,
+    $adminService,
+    $userRepo,
+    $settingsRepo,
+    $auditLogRepo,
+    $backupService,
+    $resetDemoHandler,
+    $bookRepo,
+    $copyRepo,
+    $loanRepo,
+    $reservationRepo,
+    $fineRepo,
+    $paymentRepo
+);
 
 $router = new Router();
 
-$router->get('/', fn() => $currentUser !== null ? $bookController->index() : $authController->showLogin());
+$router->get('/', static function () use ($currentUser, $bookController, $loanController, $adminController, $authController): void {
+    if ($currentUser === null) {
+        $authController->showLogin();
+        return;
+    }
+    if ($currentUser->role === 'admin') {
+        $adminController->index();
+        return;
+    }
+    if ($currentUser->role === 'librarian') {
+        $loanController->manage();
+        return;
+    }
+    $bookController->index();
+});
 $router->get('/login', [$authController, 'showLogin']);
 $router->post('/login', [$authController, 'login']);
 $router->post('/auth/quick-switch', [$authController, 'quickSwitch']);
@@ -302,6 +332,7 @@ $router->get('/books/show', [$bookController, 'show']);
 $router->get('/my-loans', [$loanController, 'myLoans']);
 $router->get('/my-reservations', [$reservationController, 'index']);
 $router->get('/my-fines', [$fineController, 'myFines']);
+$router->post('/fines/pay', [$fineController, 'payMyFine']);
 $router->get('/notifications', [$notificationController, 'index']);
 $router->post('/notifications/read', [$notificationController, 'markAsRead']);
 $router->get('/recommendations', [$recommendationController, 'show']);

@@ -36,7 +36,7 @@
                                 <?= \App\Security\Csrf::field() ?>
                                 <input type="hidden" name="fine_id" value="<?= (int) $fine->id ?>">
                                 <input type="text" name="amount_tl" value="<?= number_format($row['remainingInKurus'] / 100, 2, '.', '') ?>" style="width:100px;">
-                                <button type="submit" class="btn btn-primary">Ödeme Kaydet (TL)</button>
+                                <button type="submit" class="btn btn-primary">Tahsil Et / Öde</button>
                             </form>
                         <?php else: ?>
                             <span class="status-badge status-ok">Tamamı Ödendi</span>

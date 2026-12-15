@@ -14,13 +14,13 @@
         <thead>
             <tr>
                 <th>Ceza #</th>
-                <th>Kitap & Kopya</th>
+                <th>Kitap &amp; Kopya</th>
                 <th>Son Teslim Tarihi</th>
                 <th>İade Tarihi</th>
                 <th>Hesaplanan Ceza</th>
                 <th>Ödenen</th>
                 <th>Kalan Borç</th>
-                <th>Durum</th>
+                <th>Durum / Ödeme</th>
             </tr>
         </thead>
         <tbody>
@@ -43,7 +43,12 @@
                         <?php if ($row['remainingInKurus'] <= 0): ?>
                             <span class="status-badge status-ok">Ödendi</span>
                         <?php else: ?>
-                            <span class="status-badge status-err">Ödeme Bekliyor</span>
+                            <form method="POST" action="?r=fines/pay" style="display:flex; gap:8px; align-items:center;">
+                                <?= \App\Security\Csrf::field() ?>
+                                <input type="hidden" name="fine_id" value="<?= (int) $fine->id ?>">
+                                <input type="text" name="amount_tl" value="<?= number_format($row['remainingInKurus'] / 100, 2, '.', '') ?>" style="width:90px;">
+                                <button type="submit" class="btn btn-primary">Öde</button>
+                            </form>
                         <?php endif; ?>
                     </td>
                 </tr>

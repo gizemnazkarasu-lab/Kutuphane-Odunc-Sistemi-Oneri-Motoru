@@ -1,3 +1,35 @@
+<?php if (!empty($overview)): ?>
+<div class="card-box" style="margin-bottom: 24px;">
+    <h3 style="margin-top:0; margin-bottom:12px;">Sistem Genel Bakışı</h3>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap:12px;">
+        <div style="border:1px solid rgba(74,14,23,0.2); padding:12px; background:var(--sand-light);">
+            <div style="font-size:11.5px; text-transform:uppercase; color:var(--moss); font-weight:600;">Katalog / Kopya</div>
+            <div style="font-size:22px; font-weight:700;"><?= (int) $overview['books'] ?> / <?= (int) $overview['copies'] ?></div>
+        </div>
+        <div style="border:1px solid rgba(74,14,23,0.2); padding:12px; background:var(--sand-light);">
+            <div style="font-size:11.5px; text-transform:uppercase; color:var(--moss); font-weight:600;">Aktif Kullanıcı</div>
+            <div style="font-size:22px; font-weight:700;"><?= (int) $overview['activeUsers'] ?> / <?= (int) $overview['totalUsers'] ?></div>
+        </div>
+        <div style="border:1px solid rgba(74,14,23,0.2); padding:12px; background:var(--sand-light);">
+            <div style="font-size:11.5px; text-transform:uppercase; color:var(--moss); font-weight:600;">Aktif Ödünç</div>
+            <div style="font-size:22px; font-weight:700;"><?= (int) $overview['activeLoans'] ?></div>
+        </div>
+        <div style="border:1px solid rgba(74,14,23,0.2); padding:12px; background:var(--sand-light);">
+            <div style="font-size:11.5px; text-transform:uppercase; color:var(--moss); font-weight:600;">Geciken İade</div>
+            <div style="font-size:22px; font-weight:700;"><?= (int) $overview['overdueLoans'] ?></div>
+        </div>
+        <div style="border:1px solid rgba(74,14,23,0.2); padding:12px; background:var(--sand-light);">
+            <div style="font-size:11.5px; text-transform:uppercase; color:var(--moss); font-weight:600;">Bekleyen Sıra</div>
+            <div style="font-size:22px; font-weight:700;"><?= (int) $overview['activeReservations'] ?></div>
+        </div>
+        <div style="border:1px solid rgba(74,14,23,0.2); padding:12px; background:var(--sand-light);">
+            <div style="font-size:11.5px; text-transform:uppercase; color:var(--moss); font-weight:600;">Açık Ceza Borcu</div>
+            <div style="font-size:22px; font-weight:700;"><?= number_format(((int) $overview['unpaidFinesInKurus']) / 100, 2, ',', '.') ?> TL</div>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
+
 <div class="grid-2">
     <div class="card-box">
         <h3 style="margin-top:0;">Sistem Kuralları ve Ceza Politikası Ayarları (US-10)</h3>
@@ -59,7 +91,7 @@
                     <option value="librarian">Kütüphaneci (librarian)</option>
                     <option value="admin">Sistem Yöneticisi (admin)</option>
                 </select>
-                <button type="submit" class="btn btn-primary">Hesap Ekle</button></div><div style="margin-top:8px;"><label style="font-size:13px;cursor:pointer;"><input type="checkbox" name="login_as_new" value="1" checked> Oluşturduktan sonra hemen bu yeni üyenin hesabıyla giriş yap</label>
+                <button type="submit" class="btn btn-primary">Hesap Ekle</button></div><div style="margin-top:8px;"><label style="font-size:13px;cursor:pointer;"><input type="checkbox" name="login_as_new" value="1"> Oluşturduktan sonra hemen bu yeni üyenin hesabıyla giriş yap</label>
             </div>
         </form>
     </div>

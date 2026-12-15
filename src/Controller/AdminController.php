@@ -6,11 +6,18 @@ namespace App\Controller;
 
 use App\Model\User;
 use App\Repository\AuditLogRepositoryInterface;
+use App\Repository\BookRepositoryInterface;
+use App\Repository\CopyRepositoryInterface;
+use App\Repository\FineRepositoryInterface;
+use App\Repository\LoanRepositoryInterface;
+use App\Repository\PaymentRepositoryInterface;
+use App\Repository\ReservationRepositoryInterface;
 use App\Repository\SettingsRepositoryInterface;
 use App\Repository\UserRepositoryInterface;
 use App\Service\AdminService;
 use App\Service\BackupService;
 use Closure;
+use DateTimeImmutable;
 use DomainException;
 
 final class AdminController extends BaseController
@@ -24,7 +31,13 @@ final class AdminController extends BaseController
         private SettingsRepositoryInterface $settingsRepository,
         private AuditLogRepositoryInterface $auditLogRepository,
         private BackupService $backupService,
-        private Closure $resetDemoHandler
+        private Closure $resetDemoHandler,
+        private ?BookRepositoryInterface $bookRepository = null,
+        private ?CopyRepositoryInterface $copyRepository = null,
+        private ?LoanRepositoryInterface $loanRepository = null,
+        private ?ReservationRepositoryInterface $reservationRepository = null,
+        private ?FineRepositoryInterface $fineRepository = null,
+        private ?PaymentRepositoryInterface $paymentRepository = null
     ) {
         parent::__construct($viewsDir, $currentUser, $unreadNotificationCount);
     }
@@ -37,12 +50,55 @@ final class AdminController extends BaseController
         $auditLogs = $this->auditLogRepository->findRecent(25);
         $backups = $this->backupService->listBackups();
 
+        $now = new DateTimeImmutable();
+        $booksCount = $this->bookRepository !== null ? count($this->bookRepository->findAll()) : 0;
+        $copies = $this->copyRepository !== null ? $this->copyRepository->findAll() : [];
+        $loans = $this->loanRepository !== null ? $this->loanRepository->findAll() : [];
+        $reservations = $this->reservationRepository !== null ? $this->reservationRepository->findAll() : [];
+        $fines = $this->fineRepository !== null ? $this->fineRepository->findAll() : [];
+
+        $activeLoans = 0;
+        $overdueLoans = 0;
+        foreach ($loans as $loan) {
+            if ($loan->returnedAt === null) {
+                $activeLoans++;
+                if ($loan->dueAt < $now) {
+                    $overdueLoans++;
+                }
+            }
+        }
+
+        $activeReservations = 0;
+        foreach ($reservations as $res) {
+            if (in_array($res->status, ['waiting', 'allocated'], true)) {
+                $activeReservations++;
+            }
+        }
+
+        $unpaidFinesInKurus = 0;
+        foreach ($fines as $fine) {
+            $paid = $this->paymentRepository !== null ? $this->paymentRepository->totalPaidForFine($fine->id) : 0;
+            $unpaidFinesInKurus += max(0, $fine->amountInKurus - $paid);
+        }
+
+        $activeUsers = count(array_filter($users, static fn(User $u): bool => $u->active));
+
         $this->render('admin', [
             'pageTitle' => 'Sistem Yöneticisi Paneli',
             'users' => $users,
             'settings' => $settings,
             'auditLogs' => $auditLogs,
             'backups' => $backups,
+            'overview' => [
+                'books' => $booksCount,
+                'copies' => count($copies),
+                'activeUsers' => $activeUsers,
+                'totalUsers' => count($users),
+                'activeLoans' => $activeLoans,
+                'overdueLoans' => $overdueLoans,
+                'activeReservations' => $activeReservations,
+                'unpaidFinesInKurus' => $unpaidFinesInKurus,
+            ],
         ]);
     }
 

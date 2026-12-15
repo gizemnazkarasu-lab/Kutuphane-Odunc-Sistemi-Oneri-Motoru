@@ -21,6 +21,9 @@ final class NotificationController extends BaseController
     public function index(): void
     {
         $user = $this->requireLogin();
+        if ($user->role === 'admin') {
+            $this->redirect('admin', null, 'Sistem yöneticisi hesabına üye bildirimi gönderilmez; sistem olaylarını işlem kayıtlarından takip edebilirsiniz.');
+        }
         $notifications = $this->notificationService->listForUser($user->id);
 
         $this->render('notifications', [

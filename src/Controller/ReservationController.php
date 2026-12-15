@@ -31,6 +31,9 @@ final class ReservationController extends BaseController
     public function index(): void
     {
         $user = $this->requireLogin();
+        if ($user->role === 'admin') {
+            $this->redirect('librarian/reservations', null, 'Sistem yöneticisi hesabının kişisel rezervasyonu yoktur; tüm sırayı buradan izleyebilirsiniz.');
+        }
         $reservations = $this->reservationService->listForUser($user->id);
         $rows = [];
 

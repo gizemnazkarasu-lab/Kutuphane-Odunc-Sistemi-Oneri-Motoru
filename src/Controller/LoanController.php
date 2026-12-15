@@ -35,6 +35,9 @@ final class LoanController extends BaseController
     public function myLoans(): void
     {
         $user = $this->requireLogin();
+        if ($user->role === 'admin') {
+            $this->redirect('librarian/loans', null, 'Sistem yöneticisi hesabının kişisel ödüncü yoktur; tüm ödünç hareketlerini buradan izleyebilirsiniz.');
+        }
         $loans = $this->loanRepository->findByUser($user->id);
         $activeCount = $this->loanRepository->countActiveByUser($user->id);
         $now = new DateTimeImmutable();
