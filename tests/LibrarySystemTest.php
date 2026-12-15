@@ -320,7 +320,7 @@ final class LibrarySystemTest extends TestCase
     {
         $books = $this->storage->read('books');
         $users = $this->storage->read('users');
-        $this->assertCount(9, $books);
+        $this->assertCount(200, $books);
         $this->assertCount(6, $users);
         $this->assertFileExists($this->storage->getFilePath('books'));
     }

@@ -40,8 +40,8 @@
             <div style="margin-bottom:10px;">
                 <label style="display:block;font-weight:600;">Kitap Seçin</label>
                 <select name="book_id" required>
-                    <?php foreach ($booksWithCopies as $d): ?>
-                        <option value="<?= (int) $d['book']->id ?>"><?= htmlspecialchars($d['book']->title) ?></option>
+                    <?php foreach ($allBooksForSelect ?? [] as $selectBook): ?>
+                        <option value="<?= (int) $selectBook->id ?>">#<?= (int) $selectBook->id ?> — <?= htmlspecialchars($selectBook->title) ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
@@ -94,3 +94,25 @@
         <?php endforeach; ?>
     </tbody>
 </table>
+
+<?php if (!empty($catalog)): ?>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
+        <div>
+            <?php if ($catalog['page'] > 1): ?>
+                <a class="btn" href="?r=librarian/books&page=<?= (int) ($catalog['page'] - 1) ?>">Önceki</a>
+            <?php else: ?>
+                <span class="btn" style="opacity:0.4;cursor:default;">Önceki</span>
+            <?php endif; ?>
+        </div>
+        <div style="font-size:14px;font-weight:600;">
+            Sayfa <?= (int) $catalog['page'] ?> / <?= (int) $catalog['totalPages'] ?> (Toplam <?= (int) $catalog['total'] ?> kitap)
+        </div>
+        <div>
+            <?php if ($catalog['page'] < $catalog['totalPages']): ?>
+                <a class="btn" href="?r=librarian/books&page=<?= (int) ($catalog['page'] + 1) ?>">Sonraki</a>
+            <?php else: ?>
+                <span class="btn" style="opacity:0.4;cursor:default;">Sonraki</span>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php endif; ?>

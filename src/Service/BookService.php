@@ -48,6 +48,26 @@ final class BookService
     {
         $query = mb_strtolower(trim($query));
         $books = $this->bookRepository->findAll();
+
+        $authorMap = [];
+        foreach ($this->authorRepository->findAll() as $author) {
+            $authorMap[$author->id] = $author->name;
+        }
+
+        $categoryMap = [];
+        foreach ($this->categoryRepository->findAll() as $category) {
+            $categoryMap[$category->id] = $category->name;
+        }
+
+        $copiesByBook = [];
+        $availableByBook = [];
+        foreach ($this->copyRepository->findAll() as $copy) {
+            $copiesByBook[$copy->bookId] = ($copiesByBook[$copy->bookId] ?? 0) + 1;
+            if ($copy->status === Copy::STATUS_AVAILABLE) {
+                $availableByBook[$copy->bookId] = ($availableByBook[$copy->bookId] ?? 0) + 1;
+            }
+        }
+
         $enriched = [];
 
         foreach ($books as $book) {
@@ -55,10 +75,14 @@ final class BookService
                 continue;
             }
 
-            $authors = $this->authorRepository->findByIds($book->authorIds);
-            $authorNames = implode(', ', array_map(static fn(Author $a): string => $a->name, $authors));
-            $category = $this->categoryRepository->findById($book->categoryId);
-            $categoryName = $category !== null ? $category->name : 'Genel';
+            $authorList = [];
+            foreach ($book->authorIds as $aId) {
+                if (isset($authorMap[$aId])) {
+                    $authorList[] = $authorMap[$aId];
+                }
+            }
+            $authorNames = implode(', ', $authorList);
+            $categoryName = $categoryMap[$book->categoryId] ?? 'Genel';
 
             if ($query !== '') {
                 $haystack = mb_strtolower($book->title . ' ' . $authorNames . ' ' . $book->isbn);
@@ -67,15 +91,12 @@ final class BookService
                 }
             }
 
-            $allCopies = $this->copyRepository->findByBookId($book->id);
-            $availableCopies = $this->copyRepository->findAvailableByBookId($book->id);
-
             $enriched[] = [
                 'book' => $book,
                 'authors' => $authorNames !== '' ? $authorNames : 'Bilinmeyen Yazar',
                 'category' => $categoryName,
-                'availableCount' => count($availableCopies),
-                'totalCopies' => count($allCopies),
+                'availableCount' => $availableByBook[$book->id] ?? 0,
+                'totalCopies' => $copiesByBook[$book->id] ?? 0,
             ];
         }
 

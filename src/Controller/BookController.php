@@ -90,7 +90,9 @@ final class BookController extends BaseController
     public function manage(): void
     {
         $this->requireRoles(['librarian', 'admin']);
-        $catalog = $this->bookService->searchCatalog('', 0, 1, 100);
+        $page = max(1, (int) ($_GET['page'] ?? 1));
+        $catalog = $this->bookService->searchCatalog('', 0, $page, 25);
+        $allCatalog = $this->bookService->searchCatalog('', 0, 1, 500);
         $categories = $this->bookService->listCategories();
 
         $booksWithCopies = [];
@@ -99,9 +101,16 @@ final class BookController extends BaseController
             $booksWithCopies[] = $detail;
         }
 
+        $allBooksForSelect = array_map(
+            static fn(array $item): \App\Model\Book => $item['book'],
+            $allCatalog['items']
+        );
+
         $this->render('librarian-books', [
             'pageTitle' => 'Kitap ve Kopya Yönetimi',
             'booksWithCopies' => $booksWithCopies,
+            'allBooksForSelect' => $allBooksForSelect,
+            'catalog' => $catalog,
             'categories' => $categories,
         ]);
     }

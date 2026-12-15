@@ -3,13 +3,13 @@
         "id": 1,
         "bookId": 1,
         "inventoryCode": "K-001",
-        "status": "loaned"
+        "status": "available"
     },
     {
         "id": 2,
         "bookId": 1,
         "inventoryCode": "K-002",
-        "status": "loaned"
+        "status": "available"
     },
     {
         "id": 3,
@@ -21,7 +21,7 @@
         "id": 4,
         "bookId": 3,
         "inventoryCode": "K-004",
-        "status": "loaned"
+        "status": "available"
     },
     {
         "id": 5,
@@ -51,7 +51,7 @@
         "id": 9,
         "bookId": 6,
         "inventoryCode": "K-009",
-        "status": "loaned"
+        "status": "available"
     },
     {
         "id": 10,
@@ -69,6 +69,1152 @@
         "id": 12,
         "bookId": 9,
         "inventoryCode": "K-012",
+        "status": "available"
+    },
+    {
+        "id": 13,
+        "bookId": 10,
+        "inventoryCode": "K-013",
+        "status": "available"
+    },
+    {
+        "id": 14,
+        "bookId": 11,
+        "inventoryCode": "K-014",
+        "status": "available"
+    },
+    {
+        "id": 15,
+        "bookId": 12,
+        "inventoryCode": "K-015",
+        "status": "available"
+    },
+    {
+        "id": 16,
+        "bookId": 13,
+        "inventoryCode": "K-016",
+        "status": "available"
+    },
+    {
+        "id": 17,
+        "bookId": 14,
+        "inventoryCode": "K-017",
+        "status": "available"
+    },
+    {
+        "id": 18,
+        "bookId": 15,
+        "inventoryCode": "K-018",
+        "status": "available"
+    },
+    {
+        "id": 19,
+        "bookId": 16,
+        "inventoryCode": "K-019",
+        "status": "available"
+    },
+    {
+        "id": 20,
+        "bookId": 17,
+        "inventoryCode": "K-020",
+        "status": "available"
+    },
+    {
+        "id": 21,
+        "bookId": 18,
+        "inventoryCode": "K-021",
+        "status": "available"
+    },
+    {
+        "id": 22,
+        "bookId": 19,
+        "inventoryCode": "K-022",
+        "status": "available"
+    },
+    {
+        "id": 23,
+        "bookId": 20,
+        "inventoryCode": "K-023",
+        "status": "available"
+    },
+    {
+        "id": 24,
+        "bookId": 21,
+        "inventoryCode": "K-024",
+        "status": "available"
+    },
+    {
+        "id": 25,
+        "bookId": 22,
+        "inventoryCode": "K-025",
+        "status": "available"
+    },
+    {
+        "id": 26,
+        "bookId": 23,
+        "inventoryCode": "K-026",
+        "status": "available"
+    },
+    {
+        "id": 27,
+        "bookId": 24,
+        "inventoryCode": "K-027",
+        "status": "available"
+    },
+    {
+        "id": 28,
+        "bookId": 25,
+        "inventoryCode": "K-028",
+        "status": "available"
+    },
+    {
+        "id": 29,
+        "bookId": 26,
+        "inventoryCode": "K-029",
+        "status": "available"
+    },
+    {
+        "id": 30,
+        "bookId": 27,
+        "inventoryCode": "K-030",
+        "status": "available"
+    },
+    {
+        "id": 31,
+        "bookId": 28,
+        "inventoryCode": "K-031",
+        "status": "available"
+    },
+    {
+        "id": 32,
+        "bookId": 29,
+        "inventoryCode": "K-032",
+        "status": "available"
+    },
+    {
+        "id": 33,
+        "bookId": 30,
+        "inventoryCode": "K-033",
+        "status": "available"
+    },
+    {
+        "id": 34,
+        "bookId": 31,
+        "inventoryCode": "K-034",
+        "status": "available"
+    },
+    {
+        "id": 35,
+        "bookId": 32,
+        "inventoryCode": "K-035",
+        "status": "available"
+    },
+    {
+        "id": 36,
+        "bookId": 33,
+        "inventoryCode": "K-036",
+        "status": "available"
+    },
+    {
+        "id": 37,
+        "bookId": 34,
+        "inventoryCode": "K-037",
+        "status": "available"
+    },
+    {
+        "id": 38,
+        "bookId": 35,
+        "inventoryCode": "K-038",
+        "status": "available"
+    },
+    {
+        "id": 39,
+        "bookId": 36,
+        "inventoryCode": "K-039",
+        "status": "available"
+    },
+    {
+        "id": 40,
+        "bookId": 37,
+        "inventoryCode": "K-040",
+        "status": "available"
+    },
+    {
+        "id": 41,
+        "bookId": 38,
+        "inventoryCode": "K-041",
+        "status": "available"
+    },
+    {
+        "id": 42,
+        "bookId": 39,
+        "inventoryCode": "K-042",
+        "status": "available"
+    },
+    {
+        "id": 43,
+        "bookId": 40,
+        "inventoryCode": "K-043",
+        "status": "available"
+    },
+    {
+        "id": 44,
+        "bookId": 41,
+        "inventoryCode": "K-044",
+        "status": "available"
+    },
+    {
+        "id": 45,
+        "bookId": 42,
+        "inventoryCode": "K-045",
+        "status": "available"
+    },
+    {
+        "id": 46,
+        "bookId": 43,
+        "inventoryCode": "K-046",
+        "status": "available"
+    },
+    {
+        "id": 47,
+        "bookId": 44,
+        "inventoryCode": "K-047",
+        "status": "available"
+    },
+    {
+        "id": 48,
+        "bookId": 45,
+        "inventoryCode": "K-048",
+        "status": "available"
+    },
+    {
+        "id": 49,
+        "bookId": 46,
+        "inventoryCode": "K-049",
+        "status": "available"
+    },
+    {
+        "id": 50,
+        "bookId": 47,
+        "inventoryCode": "K-050",
+        "status": "available"
+    },
+    {
+        "id": 51,
+        "bookId": 48,
+        "inventoryCode": "K-051",
+        "status": "available"
+    },
+    {
+        "id": 52,
+        "bookId": 49,
+        "inventoryCode": "K-052",
+        "status": "available"
+    },
+    {
+        "id": 53,
+        "bookId": 50,
+        "inventoryCode": "K-053",
+        "status": "available"
+    },
+    {
+        "id": 54,
+        "bookId": 51,
+        "inventoryCode": "K-054",
+        "status": "available"
+    },
+    {
+        "id": 55,
+        "bookId": 52,
+        "inventoryCode": "K-055",
+        "status": "available"
+    },
+    {
+        "id": 56,
+        "bookId": 53,
+        "inventoryCode": "K-056",
+        "status": "available"
+    },
+    {
+        "id": 57,
+        "bookId": 54,
+        "inventoryCode": "K-057",
+        "status": "available"
+    },
+    {
+        "id": 58,
+        "bookId": 55,
+        "inventoryCode": "K-058",
+        "status": "available"
+    },
+    {
+        "id": 59,
+        "bookId": 56,
+        "inventoryCode": "K-059",
+        "status": "available"
+    },
+    {
+        "id": 60,
+        "bookId": 57,
+        "inventoryCode": "K-060",
+        "status": "available"
+    },
+    {
+        "id": 61,
+        "bookId": 58,
+        "inventoryCode": "K-061",
+        "status": "available"
+    },
+    {
+        "id": 62,
+        "bookId": 59,
+        "inventoryCode": "K-062",
+        "status": "available"
+    },
+    {
+        "id": 63,
+        "bookId": 60,
+        "inventoryCode": "K-063",
+        "status": "available"
+    },
+    {
+        "id": 64,
+        "bookId": 61,
+        "inventoryCode": "K-064",
+        "status": "available"
+    },
+    {
+        "id": 65,
+        "bookId": 62,
+        "inventoryCode": "K-065",
+        "status": "available"
+    },
+    {
+        "id": 66,
+        "bookId": 63,
+        "inventoryCode": "K-066",
+        "status": "available"
+    },
+    {
+        "id": 67,
+        "bookId": 64,
+        "inventoryCode": "K-067",
+        "status": "available"
+    },
+    {
+        "id": 68,
+        "bookId": 65,
+        "inventoryCode": "K-068",
+        "status": "available"
+    },
+    {
+        "id": 69,
+        "bookId": 66,
+        "inventoryCode": "K-069",
+        "status": "available"
+    },
+    {
+        "id": 70,
+        "bookId": 67,
+        "inventoryCode": "K-070",
+        "status": "available"
+    },
+    {
+        "id": 71,
+        "bookId": 68,
+        "inventoryCode": "K-071",
+        "status": "available"
+    },
+    {
+        "id": 72,
+        "bookId": 69,
+        "inventoryCode": "K-072",
+        "status": "available"
+    },
+    {
+        "id": 73,
+        "bookId": 70,
+        "inventoryCode": "K-073",
+        "status": "available"
+    },
+    {
+        "id": 74,
+        "bookId": 71,
+        "inventoryCode": "K-074",
+        "status": "available"
+    },
+    {
+        "id": 75,
+        "bookId": 72,
+        "inventoryCode": "K-075",
+        "status": "available"
+    },
+    {
+        "id": 76,
+        "bookId": 73,
+        "inventoryCode": "K-076",
+        "status": "available"
+    },
+    {
+        "id": 77,
+        "bookId": 74,
+        "inventoryCode": "K-077",
+        "status": "available"
+    },
+    {
+        "id": 78,
+        "bookId": 75,
+        "inventoryCode": "K-078",
+        "status": "available"
+    },
+    {
+        "id": 79,
+        "bookId": 76,
+        "inventoryCode": "K-079",
+        "status": "available"
+    },
+    {
+        "id": 80,
+        "bookId": 77,
+        "inventoryCode": "K-080",
+        "status": "available"
+    },
+    {
+        "id": 81,
+        "bookId": 78,
+        "inventoryCode": "K-081",
+        "status": "available"
+    },
+    {
+        "id": 82,
+        "bookId": 79,
+        "inventoryCode": "K-082",
+        "status": "available"
+    },
+    {
+        "id": 83,
+        "bookId": 80,
+        "inventoryCode": "K-083",
+        "status": "available"
+    },
+    {
+        "id": 84,
+        "bookId": 81,
+        "inventoryCode": "K-084",
+        "status": "available"
+    },
+    {
+        "id": 85,
+        "bookId": 82,
+        "inventoryCode": "K-085",
+        "status": "available"
+    },
+    {
+        "id": 86,
+        "bookId": 83,
+        "inventoryCode": "K-086",
+        "status": "available"
+    },
+    {
+        "id": 87,
+        "bookId": 84,
+        "inventoryCode": "K-087",
+        "status": "available"
+    },
+    {
+        "id": 88,
+        "bookId": 85,
+        "inventoryCode": "K-088",
+        "status": "available"
+    },
+    {
+        "id": 89,
+        "bookId": 86,
+        "inventoryCode": "K-089",
+        "status": "available"
+    },
+    {
+        "id": 90,
+        "bookId": 87,
+        "inventoryCode": "K-090",
+        "status": "available"
+    },
+    {
+        "id": 91,
+        "bookId": 88,
+        "inventoryCode": "K-091",
+        "status": "available"
+    },
+    {
+        "id": 92,
+        "bookId": 89,
+        "inventoryCode": "K-092",
+        "status": "available"
+    },
+    {
+        "id": 93,
+        "bookId": 90,
+        "inventoryCode": "K-093",
+        "status": "available"
+    },
+    {
+        "id": 94,
+        "bookId": 91,
+        "inventoryCode": "K-094",
+        "status": "available"
+    },
+    {
+        "id": 95,
+        "bookId": 92,
+        "inventoryCode": "K-095",
+        "status": "available"
+    },
+    {
+        "id": 96,
+        "bookId": 93,
+        "inventoryCode": "K-096",
+        "status": "available"
+    },
+    {
+        "id": 97,
+        "bookId": 94,
+        "inventoryCode": "K-097",
+        "status": "available"
+    },
+    {
+        "id": 98,
+        "bookId": 95,
+        "inventoryCode": "K-098",
+        "status": "available"
+    },
+    {
+        "id": 99,
+        "bookId": 96,
+        "inventoryCode": "K-099",
+        "status": "available"
+    },
+    {
+        "id": 100,
+        "bookId": 97,
+        "inventoryCode": "K-100",
+        "status": "available"
+    },
+    {
+        "id": 101,
+        "bookId": 98,
+        "inventoryCode": "K-101",
+        "status": "available"
+    },
+    {
+        "id": 102,
+        "bookId": 99,
+        "inventoryCode": "K-102",
+        "status": "available"
+    },
+    {
+        "id": 103,
+        "bookId": 100,
+        "inventoryCode": "K-103",
+        "status": "available"
+    },
+    {
+        "id": 104,
+        "bookId": 101,
+        "inventoryCode": "K-104",
+        "status": "available"
+    },
+    {
+        "id": 105,
+        "bookId": 102,
+        "inventoryCode": "K-105",
+        "status": "available"
+    },
+    {
+        "id": 106,
+        "bookId": 103,
+        "inventoryCode": "K-106",
+        "status": "available"
+    },
+    {
+        "id": 107,
+        "bookId": 104,
+        "inventoryCode": "K-107",
+        "status": "available"
+    },
+    {
+        "id": 108,
+        "bookId": 105,
+        "inventoryCode": "K-108",
+        "status": "available"
+    },
+    {
+        "id": 109,
+        "bookId": 106,
+        "inventoryCode": "K-109",
+        "status": "available"
+    },
+    {
+        "id": 110,
+        "bookId": 107,
+        "inventoryCode": "K-110",
+        "status": "available"
+    },
+    {
+        "id": 111,
+        "bookId": 108,
+        "inventoryCode": "K-111",
+        "status": "available"
+    },
+    {
+        "id": 112,
+        "bookId": 109,
+        "inventoryCode": "K-112",
+        "status": "available"
+    },
+    {
+        "id": 113,
+        "bookId": 110,
+        "inventoryCode": "K-113",
+        "status": "available"
+    },
+    {
+        "id": 114,
+        "bookId": 111,
+        "inventoryCode": "K-114",
+        "status": "available"
+    },
+    {
+        "id": 115,
+        "bookId": 112,
+        "inventoryCode": "K-115",
+        "status": "available"
+    },
+    {
+        "id": 116,
+        "bookId": 113,
+        "inventoryCode": "K-116",
+        "status": "available"
+    },
+    {
+        "id": 117,
+        "bookId": 114,
+        "inventoryCode": "K-117",
+        "status": "available"
+    },
+    {
+        "id": 118,
+        "bookId": 115,
+        "inventoryCode": "K-118",
+        "status": "available"
+    },
+    {
+        "id": 119,
+        "bookId": 116,
+        "inventoryCode": "K-119",
+        "status": "available"
+    },
+    {
+        "id": 120,
+        "bookId": 117,
+        "inventoryCode": "K-120",
+        "status": "available"
+    },
+    {
+        "id": 121,
+        "bookId": 118,
+        "inventoryCode": "K-121",
+        "status": "available"
+    },
+    {
+        "id": 122,
+        "bookId": 119,
+        "inventoryCode": "K-122",
+        "status": "available"
+    },
+    {
+        "id": 123,
+        "bookId": 120,
+        "inventoryCode": "K-123",
+        "status": "available"
+    },
+    {
+        "id": 124,
+        "bookId": 121,
+        "inventoryCode": "K-124",
+        "status": "available"
+    },
+    {
+        "id": 125,
+        "bookId": 122,
+        "inventoryCode": "K-125",
+        "status": "available"
+    },
+    {
+        "id": 126,
+        "bookId": 123,
+        "inventoryCode": "K-126",
+        "status": "available"
+    },
+    {
+        "id": 127,
+        "bookId": 124,
+        "inventoryCode": "K-127",
+        "status": "available"
+    },
+    {
+        "id": 128,
+        "bookId": 125,
+        "inventoryCode": "K-128",
+        "status": "available"
+    },
+    {
+        "id": 129,
+        "bookId": 126,
+        "inventoryCode": "K-129",
+        "status": "available"
+    },
+    {
+        "id": 130,
+        "bookId": 127,
+        "inventoryCode": "K-130",
+        "status": "available"
+    },
+    {
+        "id": 131,
+        "bookId": 128,
+        "inventoryCode": "K-131",
+        "status": "available"
+    },
+    {
+        "id": 132,
+        "bookId": 129,
+        "inventoryCode": "K-132",
+        "status": "available"
+    },
+    {
+        "id": 133,
+        "bookId": 130,
+        "inventoryCode": "K-133",
+        "status": "available"
+    },
+    {
+        "id": 134,
+        "bookId": 131,
+        "inventoryCode": "K-134",
+        "status": "available"
+    },
+    {
+        "id": 135,
+        "bookId": 132,
+        "inventoryCode": "K-135",
+        "status": "available"
+    },
+    {
+        "id": 136,
+        "bookId": 133,
+        "inventoryCode": "K-136",
+        "status": "available"
+    },
+    {
+        "id": 137,
+        "bookId": 134,
+        "inventoryCode": "K-137",
+        "status": "available"
+    },
+    {
+        "id": 138,
+        "bookId": 135,
+        "inventoryCode": "K-138",
+        "status": "available"
+    },
+    {
+        "id": 139,
+        "bookId": 136,
+        "inventoryCode": "K-139",
+        "status": "available"
+    },
+    {
+        "id": 140,
+        "bookId": 137,
+        "inventoryCode": "K-140",
+        "status": "available"
+    },
+    {
+        "id": 141,
+        "bookId": 138,
+        "inventoryCode": "K-141",
+        "status": "available"
+    },
+    {
+        "id": 142,
+        "bookId": 139,
+        "inventoryCode": "K-142",
+        "status": "available"
+    },
+    {
+        "id": 143,
+        "bookId": 140,
+        "inventoryCode": "K-143",
+        "status": "available"
+    },
+    {
+        "id": 144,
+        "bookId": 141,
+        "inventoryCode": "K-144",
+        "status": "available"
+    },
+    {
+        "id": 145,
+        "bookId": 142,
+        "inventoryCode": "K-145",
+        "status": "available"
+    },
+    {
+        "id": 146,
+        "bookId": 143,
+        "inventoryCode": "K-146",
+        "status": "available"
+    },
+    {
+        "id": 147,
+        "bookId": 144,
+        "inventoryCode": "K-147",
+        "status": "available"
+    },
+    {
+        "id": 148,
+        "bookId": 145,
+        "inventoryCode": "K-148",
+        "status": "available"
+    },
+    {
+        "id": 149,
+        "bookId": 146,
+        "inventoryCode": "K-149",
+        "status": "available"
+    },
+    {
+        "id": 150,
+        "bookId": 147,
+        "inventoryCode": "K-150",
+        "status": "available"
+    },
+    {
+        "id": 151,
+        "bookId": 148,
+        "inventoryCode": "K-151",
+        "status": "available"
+    },
+    {
+        "id": 152,
+        "bookId": 149,
+        "inventoryCode": "K-152",
+        "status": "available"
+    },
+    {
+        "id": 153,
+        "bookId": 150,
+        "inventoryCode": "K-153",
+        "status": "available"
+    },
+    {
+        "id": 154,
+        "bookId": 151,
+        "inventoryCode": "K-154",
+        "status": "available"
+    },
+    {
+        "id": 155,
+        "bookId": 152,
+        "inventoryCode": "K-155",
+        "status": "available"
+    },
+    {
+        "id": 156,
+        "bookId": 153,
+        "inventoryCode": "K-156",
+        "status": "available"
+    },
+    {
+        "id": 157,
+        "bookId": 154,
+        "inventoryCode": "K-157",
+        "status": "available"
+    },
+    {
+        "id": 158,
+        "bookId": 155,
+        "inventoryCode": "K-158",
+        "status": "available"
+    },
+    {
+        "id": 159,
+        "bookId": 156,
+        "inventoryCode": "K-159",
+        "status": "available"
+    },
+    {
+        "id": 160,
+        "bookId": 157,
+        "inventoryCode": "K-160",
+        "status": "available"
+    },
+    {
+        "id": 161,
+        "bookId": 158,
+        "inventoryCode": "K-161",
+        "status": "available"
+    },
+    {
+        "id": 162,
+        "bookId": 159,
+        "inventoryCode": "K-162",
+        "status": "available"
+    },
+    {
+        "id": 163,
+        "bookId": 160,
+        "inventoryCode": "K-163",
+        "status": "available"
+    },
+    {
+        "id": 164,
+        "bookId": 161,
+        "inventoryCode": "K-164",
+        "status": "available"
+    },
+    {
+        "id": 165,
+        "bookId": 162,
+        "inventoryCode": "K-165",
+        "status": "available"
+    },
+    {
+        "id": 166,
+        "bookId": 163,
+        "inventoryCode": "K-166",
+        "status": "available"
+    },
+    {
+        "id": 167,
+        "bookId": 164,
+        "inventoryCode": "K-167",
+        "status": "available"
+    },
+    {
+        "id": 168,
+        "bookId": 165,
+        "inventoryCode": "K-168",
+        "status": "available"
+    },
+    {
+        "id": 169,
+        "bookId": 166,
+        "inventoryCode": "K-169",
+        "status": "available"
+    },
+    {
+        "id": 170,
+        "bookId": 167,
+        "inventoryCode": "K-170",
+        "status": "available"
+    },
+    {
+        "id": 171,
+        "bookId": 168,
+        "inventoryCode": "K-171",
+        "status": "available"
+    },
+    {
+        "id": 172,
+        "bookId": 169,
+        "inventoryCode": "K-172",
+        "status": "available"
+    },
+    {
+        "id": 173,
+        "bookId": 170,
+        "inventoryCode": "K-173",
+        "status": "available"
+    },
+    {
+        "id": 174,
+        "bookId": 171,
+        "inventoryCode": "K-174",
+        "status": "available"
+    },
+    {
+        "id": 175,
+        "bookId": 172,
+        "inventoryCode": "K-175",
+        "status": "available"
+    },
+    {
+        "id": 176,
+        "bookId": 173,
+        "inventoryCode": "K-176",
+        "status": "available"
+    },
+    {
+        "id": 177,
+        "bookId": 174,
+        "inventoryCode": "K-177",
+        "status": "available"
+    },
+    {
+        "id": 178,
+        "bookId": 175,
+        "inventoryCode": "K-178",
+        "status": "available"
+    },
+    {
+        "id": 179,
+        "bookId": 176,
+        "inventoryCode": "K-179",
+        "status": "available"
+    },
+    {
+        "id": 180,
+        "bookId": 177,
+        "inventoryCode": "K-180",
+        "status": "available"
+    },
+    {
+        "id": 181,
+        "bookId": 178,
+        "inventoryCode": "K-181",
+        "status": "available"
+    },
+    {
+        "id": 182,
+        "bookId": 179,
+        "inventoryCode": "K-182",
+        "status": "available"
+    },
+    {
+        "id": 183,
+        "bookId": 180,
+        "inventoryCode": "K-183",
+        "status": "available"
+    },
+    {
+        "id": 184,
+        "bookId": 181,
+        "inventoryCode": "K-184",
+        "status": "available"
+    },
+    {
+        "id": 185,
+        "bookId": 182,
+        "inventoryCode": "K-185",
+        "status": "available"
+    },
+    {
+        "id": 186,
+        "bookId": 183,
+        "inventoryCode": "K-186",
+        "status": "available"
+    },
+    {
+        "id": 187,
+        "bookId": 184,
+        "inventoryCode": "K-187",
+        "status": "available"
+    },
+    {
+        "id": 188,
+        "bookId": 185,
+        "inventoryCode": "K-188",
+        "status": "available"
+    },
+    {
+        "id": 189,
+        "bookId": 186,
+        "inventoryCode": "K-189",
+        "status": "available"
+    },
+    {
+        "id": 190,
+        "bookId": 187,
+        "inventoryCode": "K-190",
+        "status": "available"
+    },
+    {
+        "id": 191,
+        "bookId": 188,
+        "inventoryCode": "K-191",
+        "status": "available"
+    },
+    {
+        "id": 192,
+        "bookId": 189,
+        "inventoryCode": "K-192",
+        "status": "available"
+    },
+    {
+        "id": 193,
+        "bookId": 190,
+        "inventoryCode": "K-193",
+        "status": "available"
+    },
+    {
+        "id": 194,
+        "bookId": 191,
+        "inventoryCode": "K-194",
+        "status": "available"
+    },
+    {
+        "id": 195,
+        "bookId": 192,
+        "inventoryCode": "K-195",
+        "status": "available"
+    },
+    {
+        "id": 196,
+        "bookId": 193,
+        "inventoryCode": "K-196",
+        "status": "available"
+    },
+    {
+        "id": 197,
+        "bookId": 194,
+        "inventoryCode": "K-197",
+        "status": "available"
+    },
+    {
+        "id": 198,
+        "bookId": 195,
+        "inventoryCode": "K-198",
+        "status": "available"
+    },
+    {
+        "id": 199,
+        "bookId": 196,
+        "inventoryCode": "K-199",
+        "status": "available"
+    },
+    {
+        "id": 200,
+        "bookId": 197,
+        "inventoryCode": "K-200",
+        "status": "available"
+    },
+    {
+        "id": 201,
+        "bookId": 198,
+        "inventoryCode": "K-201",
+        "status": "available"
+    },
+    {
+        "id": 202,
+        "bookId": 199,
+        "inventoryCode": "K-202",
+        "status": "available"
+    },
+    {
+        "id": 203,
+        "bookId": 200,
+        "inventoryCode": "K-203",
         "status": "available"
     }
 ]

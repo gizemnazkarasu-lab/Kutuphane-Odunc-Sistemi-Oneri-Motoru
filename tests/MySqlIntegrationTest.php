@@ -251,6 +251,7 @@ final class MySqlIntegrationTest extends TestCase
 
     public function testCoBorrowRecommendationsAndReportsWorkOnMySql(): void
     {
+        $this->assertCount(200, $this->bookRepo->findAll());
         $recs = $this->recommendationService->recommendDetailedForBook(1, 5);
         $this->assertNotEmpty($recs);
         $this->assertSame(3, $recs[0]['book']->id);

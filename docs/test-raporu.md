@@ -18,13 +18,13 @@ Komut: `php vendor/bin/phpunit` (`phpunit.xml` yapılandırması ile `tests/` di
 | `MySqlIntegrationTest::testAuthenticationAndRegistrationPersistInMySql` | MySQL üzerinde `UYE-0001` girişi ve yeni üye kaydı (`register`) | Üye kaydının `users` tablosuna yazılması ve otomatik `UYE-000X` numarası alması | **BAŞARILI** |
 | `MySqlIntegrationTest::testReturnAllocatesToFirstWaitingUserAndExpiresToSecondInMySql` | MySQL üzerinde iade -> Üye #2'ye ayırma -> Üye #4'ün 3 günlük sürede almasının engellenmesi -> 4. günde Üye #3'e devir -> teslim alınca `completed` | State geçişleri (`waiting`->`allocated`->`expired` / `completed`) ve kopya durumları doğru | **BAŞARILI** |
 | `MySqlIntegrationTest::testFineDecimalConversionAndPartialPaymentsInMySql` | MySQL `DECIMAL(10,2)` ceza (20.00 TL) <-> PHP kuruş dönüşümü, 7.50 TL kısmi ödeme, 13.00 TL fazla ödeme reddi, 12.50 TL kapanış | Fazla ödeme `DomainException` ile reddedilir, toplam ödenen `2000` kuruş olur | **BAŞARILI** |
-| `MySqlIntegrationTest::testCoBorrowRecommendationsAndReportsWorkOnMySql` | MySQL `JOIN/GROUP BY` ile ortak okur önerisi ve `ReportService` (geciken ödünç #11 + en çok okunan kitap) | Öneriler ve raporlar JSON sürümüyle birebir tutarlı | **BAŞARILI** |
+| `MySqlIntegrationTest::testCoBorrowRecommendationsAndReportsWorkOnMySql` | 200 kitaplık katalog doğrulaması, MySQL `JOIN/GROUP BY` ile ortak okur önerisi ve `ReportService` (geciken ödünç #11 + en çok okunan kitap) | 200 kitabın listelenmesi, öneri ve raporların JSON sürümüyle birebir tutarlı olması | **BAŞARILI** |
 | `MySqlIntegrationTest::testAuthorizationPreventsIdorOnCancelAndBorrow` | Üye #4'ün, Üye #2'nin rezervasyonunu iptal etmesi ve Üye #1 adına ödünç almaya çalışması | `AuthorizationService::requireOwnerOrStaff` tarafından `DomainException` ile engellenir | **BAŞARILI** |
 | `MySqlIntegrationTest::testReferentialIntegrityPreventsDeletingBookWithLoanHistory` | Ödünç geçmişi olan Kitap #1'in silinmesi vs. yeni eklenen ödünçsüz kitabın silinmesi | Kitap #1 silinmez (`DomainException`), ödünçsüz yeni kitap silinir | **BAŞARILI** |
 | `MySqlIntegrationTest::testRenewRejectsOverdueAndQueuedBooks` | Gecikmiş ödünç (#11), sırada bekleyeni olan kitap (#10) ve 2. uzatma denemesi | Üç durumda da `DomainException` ile süre uzatımı reddedilir | **BAŞARILI** |
 | `MySqlIntegrationTest::testAdminSettingsAndBackupPersist` | Yönetici tarafından ayar güncelleme (`21` gün, `weekday` politika) ve JSON yedek alma | Ayarlar `settings` tablosunda kalıcılaşır, yedek dosyası üretilir | **BAŞARILI** |
 
-**PHPUnit Özeti:** `OK (28 tests, 108 assertions)` — 0 hata, 0 atlanan test. (`LibrarySystemTest`: 20 test, `MySqlIntegrationTest`: 8 test)
+**PHPUnit Özeti:** `OK (28 tests, 109 assertions)` — 0 hata, 0 atlanan test. (`LibrarySystemTest`: 20 test, `MySqlIntegrationTest`: 8 test)
 
 ---
 
@@ -41,7 +41,7 @@ Komut: `php bin/concurrency-test.php` (`proc_open` ile gerçek paralel PHP süre
 ---
 
 ### 1.3. Statik Kod Analizi (PHPStan) ve HTTP Uç Nokta Doğrulaması
-* **PHPUnit:** `php vendor/bin/phpunit` -> **28 test, 108 doğrulama (assertion)** geçti.
+* **PHPUnit:** `php vendor/bin/phpunit` -> **28 test, 109 doğrulama (assertion)** geçti.
 * **PHPStan:** `php vendor/bin/phpstan analyse src tests --level=5` -> **92 dosya tarandı, `[OK] No errors`**.
 * **Veri Aktarım Testleri:** `php bin/migrate.php`, `php bin/import-json.php` ve `php bin/seed.php --force` komutları hatasız çalıştı.
 * **HTTP Rotaları (MySQL Aktifken):** `?r=catalog`, `?r=books/show&id=1`, `?r=my-loans`, `?r=my-reservations`, `?r=my-fines`, `?r=notifications`, `?r=librarian/reports` (kütüphaneci oturumuyla) ve `?r=admin` (yönetici oturumuyla) rotalarının tamamı **HTTP 200** döndü; sunucu günlüğünde PHP uyarısı veya ölümcül hata oluşmadı.

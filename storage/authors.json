@@ -26,5 +26,157 @@
     {
         "id": 7,
         "name": "Robert C. Martin"
+    },
+    {
+        "id": 8,
+        "name": "Yaşar Kemal"
+    },
+    {
+        "id": 9,
+        "name": "Orhan Pamuk"
+    },
+    {
+        "id": 10,
+        "name": "Reşat Nuri Güntekin"
+    },
+    {
+        "id": 11,
+        "name": "Halide Edib Adıvar"
+    },
+    {
+        "id": 12,
+        "name": "Peyami Safa"
+    },
+    {
+        "id": 13,
+        "name": "Yakup Kadri Karaosmanoğlu"
+    },
+    {
+        "id": 14,
+        "name": "Kemal Tahir"
+    },
+    {
+        "id": 15,
+        "name": "Orhan Kemal"
+    },
+    {
+        "id": 16,
+        "name": "Sait Faik Abasıyanık"
+    },
+    {
+        "id": 17,
+        "name": "Franz Kafka"
+    },
+    {
+        "id": 18,
+        "name": "George Orwell"
+    },
+    {
+        "id": 19,
+        "name": "Albert Camus"
+    },
+    {
+        "id": 20,
+        "name": "Lev Tolstoy"
+    },
+    {
+        "id": 21,
+        "name": "Anton Çehov"
+    },
+    {
+        "id": 22,
+        "name": "Nikolay Gogol"
+    },
+    {
+        "id": 23,
+        "name": "Stefan Zweig"
+    },
+    {
+        "id": 24,
+        "name": "Jack London"
+    },
+    {
+        "id": 25,
+        "name": "Ernest Hemingway"
+    },
+    {
+        "id": 26,
+        "name": "John Steinbeck"
+    },
+    {
+        "id": 27,
+        "name": "Jules Verne"
+    },
+    {
+        "id": 28,
+        "name": "Isaac Asimov"
+    },
+    {
+        "id": 29,
+        "name": "Arthur C. Clarke"
+    },
+    {
+        "id": 30,
+        "name": "Ursula K. Le Guin"
+    },
+    {
+        "id": 31,
+        "name": "Ray Bradbury"
+    },
+    {
+        "id": 32,
+        "name": "Philip K. Dick"
+    },
+    {
+        "id": 33,
+        "name": "Aldous Huxley"
+    },
+    {
+        "id": 34,
+        "name": "H. G. Wells"
+    },
+    {
+        "id": 35,
+        "name": "Martin Fowler"
+    },
+    {
+        "id": 36,
+        "name": "Erich Gamma"
+    },
+    {
+        "id": 37,
+        "name": "Thomas H. Cormen"
+    },
+    {
+        "id": 38,
+        "name": "Andrew S. Tanenbaum"
+    },
+    {
+        "id": 39,
+        "name": "Donald E. Knuth"
+    },
+    {
+        "id": 40,
+        "name": "Eric Evans"
+    },
+    {
+        "id": 41,
+        "name": "Halil İnalcık"
+    },
+    {
+        "id": 42,
+        "name": "İlber Ortaylı"
+    },
+    {
+        "id": 43,
+        "name": "Platon"
+    },
+    {
+        "id": 44,
+        "name": "Aristoteles"
+    },
+    {
+        "id": 45,
+        "name": "Yuval Noah Harari"
     }
 ]

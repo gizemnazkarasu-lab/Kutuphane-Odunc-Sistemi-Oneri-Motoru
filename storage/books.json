@@ -88,5 +88,1915 @@
         "authorIds": [
             7
         ]
+    },
+    {
+        "id": 10,
+        "title": "İnce Memed 1",
+        "isbn": "978-605-100-010-0",
+        "categoryId": 1,
+        "coverPath": "kitap-010.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 11,
+        "title": "İnce Memed 2",
+        "isbn": "978-605-100-011-1",
+        "categoryId": 1,
+        "coverPath": "kitap-011.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 12,
+        "title": "İnce Memed 3",
+        "isbn": "978-605-100-012-2",
+        "categoryId": 1,
+        "coverPath": "kitap-012.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 13,
+        "title": "İnce Memed 4",
+        "isbn": "978-605-100-013-3",
+        "categoryId": 1,
+        "coverPath": "kitap-013.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 14,
+        "title": "Yer Demir Gök Bakır",
+        "isbn": "978-605-100-014-4",
+        "categoryId": 1,
+        "coverPath": "kitap-014.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 15,
+        "title": "Ortadirek",
+        "isbn": "978-605-100-015-5",
+        "categoryId": 1,
+        "coverPath": "kitap-015.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 16,
+        "title": "Ölmez Otu",
+        "isbn": "978-605-100-016-6",
+        "categoryId": 1,
+        "coverPath": "kitap-016.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 17,
+        "title": "Ağrı Dağı Efsanesi",
+        "isbn": "978-605-100-017-7",
+        "categoryId": 1,
+        "coverPath": "kitap-017.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 18,
+        "title": "Binboğalar Efsanesi",
+        "isbn": "978-605-100-018-8",
+        "categoryId": 1,
+        "coverPath": "kitap-018.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 19,
+        "title": "Teneke",
+        "isbn": "978-605-100-019-9",
+        "categoryId": 1,
+        "coverPath": "kitap-019.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 20,
+        "title": "Yılanı Öldürseler",
+        "isbn": "978-605-100-020-0",
+        "categoryId": 1,
+        "coverPath": "kitap-020.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 21,
+        "title": "Kuşlar da Gitti",
+        "isbn": "978-605-100-021-1",
+        "categoryId": 1,
+        "coverPath": "kitap-021.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 22,
+        "title": "Deniz Küstü",
+        "isbn": "978-605-100-022-2",
+        "categoryId": 1,
+        "coverPath": "kitap-022.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 23,
+        "title": "Demirciler Çarşısı Cinayeti",
+        "isbn": "978-605-100-023-3",
+        "categoryId": 1,
+        "coverPath": "kitap-023.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 24,
+        "title": "Yusufçuk Yusuf",
+        "isbn": "978-605-100-024-4",
+        "categoryId": 1,
+        "coverPath": "kitap-024.jpg",
+        "authorIds": [
+            8
+        ]
+    },
+    {
+        "id": 25,
+        "title": "Benim Adım Kırmızı",
+        "isbn": "978-605-100-025-5",
+        "categoryId": 1,
+        "coverPath": "kitap-025.jpg",
+        "authorIds": [
+            9
+        ]
+    },
+    {
+        "id": 26,
+        "title": "Masumiyet Müzesi",
+        "isbn": "978-605-100-026-6",
+        "categoryId": 1,
+        "coverPath": "kitap-026.jpg",
+        "authorIds": [
+            9
+        ]
+    },
+    {
+        "id": 27,
+        "title": "Kara Kitap",
+        "isbn": "978-605-100-027-7",
+        "categoryId": 1,
+        "coverPath": "kitap-027.jpg",
+        "authorIds": [
+            9
+        ]
+    },
+    {
+        "id": 28,
+        "title": "Kar",
+        "isbn": "978-605-100-028-8",
+        "categoryId": 1,
+        "coverPath": "kitap-028.jpg",
+        "authorIds": [
+            9
+        ]
+    },
+    {
+        "id": 29,
+        "title": "Cevdet Bey ve Oğulları",
+        "isbn": "978-605-100-029-9",
+        "categoryId": 1,
+        "coverPath": "kitap-029.jpg",
+        "authorIds": [
+            9
+        ]
+    },
+    {
+        "id": 30,
+        "title": "Sessiz Ev",
+        "isbn": "978-605-100-030-0",
+        "categoryId": 1,
+        "coverPath": "kitap-030.jpg",
+        "authorIds": [
+            9
+        ]
+    },
+    {
+        "id": 31,
+        "title": "Beyaz Kale",
+        "isbn": "978-605-100-031-1",
+        "categoryId": 1,
+        "coverPath": "kitap-031.jpg",
+        "authorIds": [
+            9
+        ]
+    },
+    {
+        "id": 32,
+        "title": "Yeni Hayat",
+        "isbn": "978-605-100-032-2",
+        "categoryId": 1,
+        "coverPath": "kitap-032.jpg",
+        "authorIds": [
+            9
+        ]
+    },
+    {
+        "id": 33,
+        "title": "Kafamda Bir Tuhaflık",
+        "isbn": "978-605-100-033-3",
+        "categoryId": 1,
+        "coverPath": "kitap-033.jpg",
+        "authorIds": [
+            9
+        ]
+    },
+    {
+        "id": 34,
+        "title": "Kırmızı Saçlı Kadın",
+        "isbn": "978-605-100-034-4",
+        "categoryId": 1,
+        "coverPath": "kitap-034.jpg",
+        "authorIds": [
+            9
+        ]
+    },
+    {
+        "id": 35,
+        "title": "Veba Geceleri",
+        "isbn": "978-605-100-035-5",
+        "categoryId": 1,
+        "coverPath": "kitap-035.jpg",
+        "authorIds": [
+            9
+        ]
+    },
+    {
+        "id": 36,
+        "title": "Çalıkuşu",
+        "isbn": "978-605-100-036-6",
+        "categoryId": 1,
+        "coverPath": "kitap-036.jpg",
+        "authorIds": [
+            10
+        ]
+    },
+    {
+        "id": 37,
+        "title": "Yeşil Gece",
+        "isbn": "978-605-100-037-7",
+        "categoryId": 1,
+        "coverPath": "kitap-037.jpg",
+        "authorIds": [
+            10
+        ]
+    },
+    {
+        "id": 38,
+        "title": "Acımak",
+        "isbn": "978-605-100-038-8",
+        "categoryId": 1,
+        "coverPath": "kitap-038.jpg",
+        "authorIds": [
+            10
+        ]
+    },
+    {
+        "id": 39,
+        "title": "Yaprak Dökümü",
+        "isbn": "978-605-100-039-9",
+        "categoryId": 1,
+        "coverPath": "kitap-039.jpg",
+        "authorIds": [
+            10
+        ]
+    },
+    {
+        "id": 40,
+        "title": "Dudaktan Kalbe",
+        "isbn": "978-605-100-040-0",
+        "categoryId": 1,
+        "coverPath": "kitap-040.jpg",
+        "authorIds": [
+            10
+        ]
+    },
+    {
+        "id": 41,
+        "title": "Anadolu Notları",
+        "isbn": "978-605-100-041-1",
+        "categoryId": 1,
+        "coverPath": "kitap-041.jpg",
+        "authorIds": [
+            10
+        ]
+    },
+    {
+        "id": 42,
+        "title": "Miskinler Tekkesi",
+        "isbn": "978-605-100-042-2",
+        "categoryId": 1,
+        "coverPath": "kitap-042.jpg",
+        "authorIds": [
+            10
+        ]
+    },
+    {
+        "id": 43,
+        "title": "Sinekli Bakkal",
+        "isbn": "978-605-100-043-3",
+        "categoryId": 1,
+        "coverPath": "kitap-043.jpg",
+        "authorIds": [
+            11
+        ]
+    },
+    {
+        "id": 44,
+        "title": "Ateşten Gömlek",
+        "isbn": "978-605-100-044-4",
+        "categoryId": 1,
+        "coverPath": "kitap-044.jpg",
+        "authorIds": [
+            11
+        ]
+    },
+    {
+        "id": 45,
+        "title": "Vurun Kahpeye",
+        "isbn": "978-605-100-045-5",
+        "categoryId": 1,
+        "coverPath": "kitap-045.jpg",
+        "authorIds": [
+            11
+        ]
+    },
+    {
+        "id": 46,
+        "title": "Handan",
+        "isbn": "978-605-100-046-6",
+        "categoryId": 1,
+        "coverPath": "kitap-046.jpg",
+        "authorIds": [
+            11
+        ]
+    },
+    {
+        "id": 47,
+        "title": "Mor Salkımlı Ev",
+        "isbn": "978-605-100-047-7",
+        "categoryId": 1,
+        "coverPath": "kitap-047.jpg",
+        "authorIds": [
+            11
+        ]
+    },
+    {
+        "id": 48,
+        "title": "Dokuzuncu Hariciye Koğuşu",
+        "isbn": "978-605-100-048-8",
+        "categoryId": 1,
+        "coverPath": "kitap-048.jpg",
+        "authorIds": [
+            12
+        ]
+    },
+    {
+        "id": 49,
+        "title": "Fatih-Harbiye",
+        "isbn": "978-605-100-049-9",
+        "categoryId": 1,
+        "coverPath": "kitap-049.jpg",
+        "authorIds": [
+            12
+        ]
+    },
+    {
+        "id": 50,
+        "title": "Sözde Kızlar",
+        "isbn": "978-605-100-050-0",
+        "categoryId": 1,
+        "coverPath": "kitap-050.jpg",
+        "authorIds": [
+            12
+        ]
+    },
+    {
+        "id": 51,
+        "title": "Matmazel Noraliya'nın Koltuğu",
+        "isbn": "978-605-100-051-1",
+        "categoryId": 1,
+        "coverPath": "kitap-051.jpg",
+        "authorIds": [
+            12
+        ]
+    },
+    {
+        "id": 52,
+        "title": "Yalnızız",
+        "isbn": "978-605-100-052-2",
+        "categoryId": 1,
+        "coverPath": "kitap-052.jpg",
+        "authorIds": [
+            12
+        ]
+    },
+    {
+        "id": 53,
+        "title": "Bir Tereddüdün Romanı",
+        "isbn": "978-605-100-053-3",
+        "categoryId": 1,
+        "coverPath": "kitap-053.jpg",
+        "authorIds": [
+            12
+        ]
+    },
+    {
+        "id": 54,
+        "title": "Yaban",
+        "isbn": "978-605-100-054-4",
+        "categoryId": 1,
+        "coverPath": "kitap-054.jpg",
+        "authorIds": [
+            13
+        ]
+    },
+    {
+        "id": 55,
+        "title": "Kiralık Konak",
+        "isbn": "978-605-100-055-5",
+        "categoryId": 1,
+        "coverPath": "kitap-055.jpg",
+        "authorIds": [
+            13
+        ]
+    },
+    {
+        "id": 56,
+        "title": "Sodom ve Gomore",
+        "isbn": "978-605-100-056-6",
+        "categoryId": 1,
+        "coverPath": "kitap-056.jpg",
+        "authorIds": [
+            13
+        ]
+    },
+    {
+        "id": 57,
+        "title": "Nur Baba",
+        "isbn": "978-605-100-057-7",
+        "categoryId": 1,
+        "coverPath": "kitap-057.jpg",
+        "authorIds": [
+            13
+        ]
+    },
+    {
+        "id": 58,
+        "title": "Ankara",
+        "isbn": "978-605-100-058-8",
+        "categoryId": 1,
+        "coverPath": "kitap-058.jpg",
+        "authorIds": [
+            13
+        ]
+    },
+    {
+        "id": 59,
+        "title": "Devlet Ana",
+        "isbn": "978-605-100-059-9",
+        "categoryId": 1,
+        "coverPath": "kitap-059.jpg",
+        "authorIds": [
+            14
+        ]
+    },
+    {
+        "id": 60,
+        "title": "Yorgun Savaşçı",
+        "isbn": "978-605-100-060-0",
+        "categoryId": 1,
+        "coverPath": "kitap-060.jpg",
+        "authorIds": [
+            14
+        ]
+    },
+    {
+        "id": 61,
+        "title": "Esir Şehrin İnsanları",
+        "isbn": "978-605-100-061-1",
+        "categoryId": 1,
+        "coverPath": "kitap-061.jpg",
+        "authorIds": [
+            14
+        ]
+    },
+    {
+        "id": 62,
+        "title": "Kurt Kanunu",
+        "isbn": "978-605-100-062-2",
+        "categoryId": 1,
+        "coverPath": "kitap-062.jpg",
+        "authorIds": [
+            14
+        ]
+    },
+    {
+        "id": 63,
+        "title": "Bereketli Topraklar Üzerinde",
+        "isbn": "978-605-100-063-3",
+        "categoryId": 1,
+        "coverPath": "kitap-063.jpg",
+        "authorIds": [
+            15
+        ]
+    },
+    {
+        "id": 64,
+        "title": "Murtaza",
+        "isbn": "978-605-100-064-4",
+        "categoryId": 1,
+        "coverPath": "kitap-064.jpg",
+        "authorIds": [
+            15
+        ]
+    },
+    {
+        "id": 65,
+        "title": "Baba Evi",
+        "isbn": "978-605-100-065-5",
+        "categoryId": 1,
+        "coverPath": "kitap-065.jpg",
+        "authorIds": [
+            15
+        ]
+    },
+    {
+        "id": 66,
+        "title": "Avare Yıllar",
+        "isbn": "978-605-100-066-6",
+        "categoryId": 1,
+        "coverPath": "kitap-066.jpg",
+        "authorIds": [
+            15
+        ]
+    },
+    {
+        "id": 67,
+        "title": "Hanımın Çiftliği",
+        "isbn": "978-605-100-067-7",
+        "categoryId": 1,
+        "coverPath": "kitap-067.jpg",
+        "authorIds": [
+            15
+        ]
+    },
+    {
+        "id": 68,
+        "title": "Semaver",
+        "isbn": "978-605-100-068-8",
+        "categoryId": 1,
+        "coverPath": "kitap-068.jpg",
+        "authorIds": [
+            16
+        ]
+    },
+    {
+        "id": 69,
+        "title": "Sarnıç",
+        "isbn": "978-605-100-069-9",
+        "categoryId": 1,
+        "coverPath": "kitap-069.jpg",
+        "authorIds": [
+            16
+        ]
+    },
+    {
+        "id": 70,
+        "title": "Lüzumsuz Adam",
+        "isbn": "978-605-100-070-0",
+        "categoryId": 1,
+        "coverPath": "kitap-070.jpg",
+        "authorIds": [
+            16
+        ]
+    },
+    {
+        "id": 71,
+        "title": "Mahalle Kahvesi",
+        "isbn": "978-605-100-071-1",
+        "categoryId": 1,
+        "coverPath": "kitap-071.jpg",
+        "authorIds": [
+            16
+        ]
+    },
+    {
+        "id": 72,
+        "title": "Son Kuşlar",
+        "isbn": "978-605-100-072-2",
+        "categoryId": 1,
+        "coverPath": "kitap-072.jpg",
+        "authorIds": [
+            16
+        ]
+    },
+    {
+        "id": 73,
+        "title": "Huzur",
+        "isbn": "978-605-100-073-3",
+        "categoryId": 1,
+        "coverPath": "kitap-073.jpg",
+        "authorIds": [
+            3
+        ]
+    },
+    {
+        "id": 74,
+        "title": "Mahur Beste",
+        "isbn": "978-605-100-074-4",
+        "categoryId": 1,
+        "coverPath": "kitap-074.jpg",
+        "authorIds": [
+            3
+        ]
+    },
+    {
+        "id": 75,
+        "title": "Sahnenin Dışındakiler",
+        "isbn": "978-605-100-075-5",
+        "categoryId": 1,
+        "coverPath": "kitap-075.jpg",
+        "authorIds": [
+            3
+        ]
+    },
+    {
+        "id": 76,
+        "title": "Tehlikeli Oyunlar",
+        "isbn": "978-605-100-076-6",
+        "categoryId": 1,
+        "coverPath": "kitap-076.jpg",
+        "authorIds": [
+            5
+        ]
+    },
+    {
+        "id": 77,
+        "title": "Korkuyu Beklerken",
+        "isbn": "978-605-100-077-7",
+        "categoryId": 1,
+        "coverPath": "kitap-077.jpg",
+        "authorIds": [
+            5
+        ]
+    },
+    {
+        "id": 78,
+        "title": "Değirmen",
+        "isbn": "978-605-100-078-8",
+        "categoryId": 1,
+        "coverPath": "kitap-078.jpg",
+        "authorIds": [
+            1
+        ]
+    },
+    {
+        "id": 79,
+        "title": "Kağnı",
+        "isbn": "978-605-100-079-9",
+        "categoryId": 1,
+        "coverPath": "kitap-079.jpg",
+        "authorIds": [
+            1
+        ]
+    },
+    {
+        "id": 80,
+        "title": "Sırça Köşk",
+        "isbn": "978-605-100-080-0",
+        "categoryId": 1,
+        "coverPath": "kitap-080.jpg",
+        "authorIds": [
+            1
+        ]
+    },
+    {
+        "id": 81,
+        "title": "Dönüşüm",
+        "isbn": "978-605-100-081-1",
+        "categoryId": 2,
+        "coverPath": "kitap-081.jpg",
+        "authorIds": [
+            17
+        ]
+    },
+    {
+        "id": 82,
+        "title": "Dava",
+        "isbn": "978-605-100-082-2",
+        "categoryId": 2,
+        "coverPath": "kitap-082.jpg",
+        "authorIds": [
+            17
+        ]
+    },
+    {
+        "id": 83,
+        "title": "Şato",
+        "isbn": "978-605-100-083-3",
+        "categoryId": 2,
+        "coverPath": "kitap-083.jpg",
+        "authorIds": [
+            17
+        ]
+    },
+    {
+        "id": 84,
+        "title": "Amerika",
+        "isbn": "978-605-100-084-4",
+        "categoryId": 2,
+        "coverPath": "kitap-084.jpg",
+        "authorIds": [
+            17
+        ]
+    },
+    {
+        "id": 85,
+        "title": "Milena'ya Mektuplar",
+        "isbn": "978-605-100-085-5",
+        "categoryId": 2,
+        "coverPath": "kitap-085.jpg",
+        "authorIds": [
+            17
+        ]
+    },
+    {
+        "id": 86,
+        "title": "1984",
+        "isbn": "978-605-100-086-6",
+        "categoryId": 2,
+        "coverPath": "kitap-086.jpg",
+        "authorIds": [
+            18
+        ]
+    },
+    {
+        "id": 87,
+        "title": "Hayvan Çiftliği",
+        "isbn": "978-605-100-087-7",
+        "categoryId": 2,
+        "coverPath": "kitap-087.jpg",
+        "authorIds": [
+            18
+        ]
+    },
+    {
+        "id": 88,
+        "title": "Paris ve Londra'da Beş Parasız",
+        "isbn": "978-605-100-088-8",
+        "categoryId": 2,
+        "coverPath": "kitap-088.jpg",
+        "authorIds": [
+            18
+        ]
+    },
+    {
+        "id": 89,
+        "title": "Burma Günleri",
+        "isbn": "978-605-100-089-9",
+        "categoryId": 2,
+        "coverPath": "kitap-089.jpg",
+        "authorIds": [
+            18
+        ]
+    },
+    {
+        "id": 90,
+        "title": "Yabancı",
+        "isbn": "978-605-100-090-0",
+        "categoryId": 2,
+        "coverPath": "kitap-090.jpg",
+        "authorIds": [
+            19
+        ]
+    },
+    {
+        "id": 91,
+        "title": "Veba",
+        "isbn": "978-605-100-091-1",
+        "categoryId": 2,
+        "coverPath": "kitap-091.jpg",
+        "authorIds": [
+            19
+        ]
+    },
+    {
+        "id": 92,
+        "title": "Düşüş",
+        "isbn": "978-605-100-092-2",
+        "categoryId": 2,
+        "coverPath": "kitap-092.jpg",
+        "authorIds": [
+            19
+        ]
+    },
+    {
+        "id": 93,
+        "title": "Mutlu Ölüm",
+        "isbn": "978-605-100-093-3",
+        "categoryId": 2,
+        "coverPath": "kitap-093.jpg",
+        "authorIds": [
+            19
+        ]
+    },
+    {
+        "id": 94,
+        "title": "Savaş ve Barış",
+        "isbn": "978-605-100-094-4",
+        "categoryId": 2,
+        "coverPath": "kitap-094.jpg",
+        "authorIds": [
+            20
+        ]
+    },
+    {
+        "id": 95,
+        "title": "Anna Karenina",
+        "isbn": "978-605-100-095-5",
+        "categoryId": 2,
+        "coverPath": "kitap-095.jpg",
+        "authorIds": [
+            20
+        ]
+    },
+    {
+        "id": 96,
+        "title": "İvan İlyiç'in Ölümü",
+        "isbn": "978-605-100-096-6",
+        "categoryId": 2,
+        "coverPath": "kitap-096.jpg",
+        "authorIds": [
+            20
+        ]
+    },
+    {
+        "id": 97,
+        "title": "Diriliş",
+        "isbn": "978-605-100-097-7",
+        "categoryId": 2,
+        "coverPath": "kitap-097.jpg",
+        "authorIds": [
+            20
+        ]
+    },
+    {
+        "id": 98,
+        "title": "İnsan Ne İle Yaşar",
+        "isbn": "978-605-100-098-8",
+        "categoryId": 2,
+        "coverPath": "kitap-098.jpg",
+        "authorIds": [
+            20
+        ]
+    },
+    {
+        "id": 99,
+        "title": "Karamazov Kardeşler",
+        "isbn": "978-605-100-099-9",
+        "categoryId": 2,
+        "coverPath": "kitap-099.jpg",
+        "authorIds": [
+            4
+        ]
+    },
+    {
+        "id": 100,
+        "title": "Budala",
+        "isbn": "978-605-100-100-0",
+        "categoryId": 2,
+        "coverPath": "kitap-100.jpg",
+        "authorIds": [
+            4
+        ]
+    },
+    {
+        "id": 101,
+        "title": "Ecinniler",
+        "isbn": "978-605-100-101-1",
+        "categoryId": 2,
+        "coverPath": "kitap-101.jpg",
+        "authorIds": [
+            4
+        ]
+    },
+    {
+        "id": 102,
+        "title": "Yeraltından Notlar",
+        "isbn": "978-605-100-102-2",
+        "categoryId": 2,
+        "coverPath": "kitap-102.jpg",
+        "authorIds": [
+            4
+        ]
+    },
+    {
+        "id": 103,
+        "title": "Kumarbaz",
+        "isbn": "978-605-100-103-3",
+        "categoryId": 2,
+        "coverPath": "kitap-103.jpg",
+        "authorIds": [
+            4
+        ]
+    },
+    {
+        "id": 104,
+        "title": "Beyaz Geceler",
+        "isbn": "978-605-100-104-4",
+        "categoryId": 2,
+        "coverPath": "kitap-104.jpg",
+        "authorIds": [
+            4
+        ]
+    },
+    {
+        "id": 105,
+        "title": "İnsancıklar",
+        "isbn": "978-605-100-105-5",
+        "categoryId": 2,
+        "coverPath": "kitap-105.jpg",
+        "authorIds": [
+            4
+        ]
+    },
+    {
+        "id": 106,
+        "title": "Notre Dame'ın Kamburu",
+        "isbn": "978-605-100-106-6",
+        "categoryId": 2,
+        "coverPath": "kitap-106.jpg",
+        "authorIds": [
+            2
+        ]
+    },
+    {
+        "id": 107,
+        "title": "Bir İdam Mahkumunun Son Günü",
+        "isbn": "978-605-100-107-7",
+        "categoryId": 2,
+        "coverPath": "kitap-107.jpg",
+        "authorIds": [
+            2
+        ]
+    },
+    {
+        "id": 108,
+        "title": "Doksan Üç İhtilali",
+        "isbn": "978-605-100-108-8",
+        "categoryId": 2,
+        "coverPath": "kitap-108.jpg",
+        "authorIds": [
+            2
+        ]
+    },
+    {
+        "id": 109,
+        "title": "Deniz İşçileri",
+        "isbn": "978-605-100-109-9",
+        "categoryId": 2,
+        "coverPath": "kitap-109.jpg",
+        "authorIds": [
+            2
+        ]
+    },
+    {
+        "id": 110,
+        "title": "Vişne Bahçesi",
+        "isbn": "978-605-100-110-0",
+        "categoryId": 2,
+        "coverPath": "kitap-110.jpg",
+        "authorIds": [
+            21
+        ]
+    },
+    {
+        "id": 111,
+        "title": "Martı",
+        "isbn": "978-605-100-111-1",
+        "categoryId": 2,
+        "coverPath": "kitap-111.jpg",
+        "authorIds": [
+            21
+        ]
+    },
+    {
+        "id": 112,
+        "title": "Vanya Dayı",
+        "isbn": "978-605-100-112-2",
+        "categoryId": 2,
+        "coverPath": "kitap-112.jpg",
+        "authorIds": [
+            21
+        ]
+    },
+    {
+        "id": 113,
+        "title": "Üç Kız Kardeş",
+        "isbn": "978-605-100-113-3",
+        "categoryId": 2,
+        "coverPath": "kitap-113.jpg",
+        "authorIds": [
+            21
+        ]
+    },
+    {
+        "id": 114,
+        "title": "Altıncı Koğuş",
+        "isbn": "978-605-100-114-4",
+        "categoryId": 2,
+        "coverPath": "kitap-114.jpg",
+        "authorIds": [
+            21
+        ]
+    },
+    {
+        "id": 115,
+        "title": "Ölü Canlar",
+        "isbn": "978-605-100-115-5",
+        "categoryId": 2,
+        "coverPath": "kitap-115.jpg",
+        "authorIds": [
+            22
+        ]
+    },
+    {
+        "id": 116,
+        "title": "Palto",
+        "isbn": "978-605-100-116-6",
+        "categoryId": 2,
+        "coverPath": "kitap-116.jpg",
+        "authorIds": [
+            22
+        ]
+    },
+    {
+        "id": 117,
+        "title": "Burun",
+        "isbn": "978-605-100-117-7",
+        "categoryId": 2,
+        "coverPath": "kitap-117.jpg",
+        "authorIds": [
+            22
+        ]
+    },
+    {
+        "id": 118,
+        "title": "Bir Delinin Hatıra Defteri",
+        "isbn": "978-605-100-118-8",
+        "categoryId": 2,
+        "coverPath": "kitap-118.jpg",
+        "authorIds": [
+            22
+        ]
+    },
+    {
+        "id": 119,
+        "title": "Müfettiş",
+        "isbn": "978-605-100-119-9",
+        "categoryId": 2,
+        "coverPath": "kitap-119.jpg",
+        "authorIds": [
+            22
+        ]
+    },
+    {
+        "id": 120,
+        "title": "Satranç",
+        "isbn": "978-605-100-120-0",
+        "categoryId": 2,
+        "coverPath": "kitap-120.jpg",
+        "authorIds": [
+            23
+        ]
+    },
+    {
+        "id": 121,
+        "title": "Bilinmeyen Bir Kadının Mektubu",
+        "isbn": "978-605-100-121-1",
+        "categoryId": 2,
+        "coverPath": "kitap-121.jpg",
+        "authorIds": [
+            23
+        ]
+    },
+    {
+        "id": 122,
+        "title": "Olağanüstü Bir Gece",
+        "isbn": "978-605-100-122-2",
+        "categoryId": 2,
+        "coverPath": "kitap-122.jpg",
+        "authorIds": [
+            23
+        ]
+    },
+    {
+        "id": 123,
+        "title": "Amok Koşucusu",
+        "isbn": "978-605-100-123-3",
+        "categoryId": 2,
+        "coverPath": "kitap-123.jpg",
+        "authorIds": [
+            23
+        ]
+    },
+    {
+        "id": 124,
+        "title": "Korku",
+        "isbn": "978-605-100-124-4",
+        "categoryId": 2,
+        "coverPath": "kitap-124.jpg",
+        "authorIds": [
+            23
+        ]
+    },
+    {
+        "id": 125,
+        "title": "Martin Eden",
+        "isbn": "978-605-100-125-5",
+        "categoryId": 2,
+        "coverPath": "kitap-125.jpg",
+        "authorIds": [
+            24
+        ]
+    },
+    {
+        "id": 126,
+        "title": "Vahşetin Çağrısı",
+        "isbn": "978-605-100-126-6",
+        "categoryId": 2,
+        "coverPath": "kitap-126.jpg",
+        "authorIds": [
+            24
+        ]
+    },
+    {
+        "id": 127,
+        "title": "Beyaz Diş",
+        "isbn": "978-605-100-127-7",
+        "categoryId": 2,
+        "coverPath": "kitap-127.jpg",
+        "authorIds": [
+            24
+        ]
+    },
+    {
+        "id": 128,
+        "title": "Demir Ökçe",
+        "isbn": "978-605-100-128-8",
+        "categoryId": 2,
+        "coverPath": "kitap-128.jpg",
+        "authorIds": [
+            24
+        ]
+    },
+    {
+        "id": 129,
+        "title": "İhtiyar Adam ve Deniz",
+        "isbn": "978-605-100-129-9",
+        "categoryId": 2,
+        "coverPath": "kitap-129.jpg",
+        "authorIds": [
+            25
+        ]
+    },
+    {
+        "id": 130,
+        "title": "Çanlar Kimin İçin Çalıyor",
+        "isbn": "978-605-100-130-0",
+        "categoryId": 2,
+        "coverPath": "kitap-130.jpg",
+        "authorIds": [
+            25
+        ]
+    },
+    {
+        "id": 131,
+        "title": "Silahlara Veda",
+        "isbn": "978-605-100-131-1",
+        "categoryId": 2,
+        "coverPath": "kitap-131.jpg",
+        "authorIds": [
+            25
+        ]
+    },
+    {
+        "id": 132,
+        "title": "Fareler ve İnsanlar",
+        "isbn": "978-605-100-132-2",
+        "categoryId": 2,
+        "coverPath": "kitap-132.jpg",
+        "authorIds": [
+            26
+        ]
+    },
+    {
+        "id": 133,
+        "title": "Gazap Üzümleri",
+        "isbn": "978-605-100-133-3",
+        "categoryId": 2,
+        "coverPath": "kitap-133.jpg",
+        "authorIds": [
+            26
+        ]
+    },
+    {
+        "id": 134,
+        "title": "İnci",
+        "isbn": "978-605-100-134-4",
+        "categoryId": 2,
+        "coverPath": "kitap-134.jpg",
+        "authorIds": [
+            26
+        ]
+    },
+    {
+        "id": 135,
+        "title": "Cennetin Doğusu",
+        "isbn": "978-605-100-135-5",
+        "categoryId": 2,
+        "coverPath": "kitap-135.jpg",
+        "authorIds": [
+            26
+        ]
+    },
+    {
+        "id": 136,
+        "title": "Dune Mesihi",
+        "isbn": "978-605-100-136-6",
+        "categoryId": 3,
+        "coverPath": "kitap-136.jpg",
+        "authorIds": [
+            6
+        ]
+    },
+    {
+        "id": 137,
+        "title": "Dune Çocukları",
+        "isbn": "978-605-100-137-7",
+        "categoryId": 3,
+        "coverPath": "kitap-137.jpg",
+        "authorIds": [
+            6
+        ]
+    },
+    {
+        "id": 138,
+        "title": "Dune Tanrı İmparatoru",
+        "isbn": "978-605-100-138-8",
+        "categoryId": 3,
+        "coverPath": "kitap-138.jpg",
+        "authorIds": [
+            6
+        ]
+    },
+    {
+        "id": 139,
+        "title": "Dune Sapkınları",
+        "isbn": "978-605-100-139-9",
+        "categoryId": 3,
+        "coverPath": "kitap-139.jpg",
+        "authorIds": [
+            6
+        ]
+    },
+    {
+        "id": 140,
+        "title": "Dune Rahibeler Meclisi",
+        "isbn": "978-605-100-140-0",
+        "categoryId": 3,
+        "coverPath": "kitap-140.jpg",
+        "authorIds": [
+            6
+        ]
+    },
+    {
+        "id": 141,
+        "title": "Vakıf",
+        "isbn": "978-605-100-141-1",
+        "categoryId": 3,
+        "coverPath": "kitap-141.jpg",
+        "authorIds": [
+            28
+        ]
+    },
+    {
+        "id": 142,
+        "title": "Vakıf ve İmparatorluk",
+        "isbn": "978-605-100-142-2",
+        "categoryId": 3,
+        "coverPath": "kitap-142.jpg",
+        "authorIds": [
+            28
+        ]
+    },
+    {
+        "id": 143,
+        "title": "İkinci Vakıf",
+        "isbn": "978-605-100-143-3",
+        "categoryId": 3,
+        "coverPath": "kitap-143.jpg",
+        "authorIds": [
+            28
+        ]
+    },
+    {
+        "id": 144,
+        "title": "Ben, Robot",
+        "isbn": "978-605-100-144-4",
+        "categoryId": 3,
+        "coverPath": "kitap-144.jpg",
+        "authorIds": [
+            28
+        ]
+    },
+    {
+        "id": 145,
+        "title": "Çelik Mağaralar",
+        "isbn": "978-605-100-145-5",
+        "categoryId": 3,
+        "coverPath": "kitap-145.jpg",
+        "authorIds": [
+            28
+        ]
+    },
+    {
+        "id": 146,
+        "title": "Çıplak Güneş",
+        "isbn": "978-605-100-146-6",
+        "categoryId": 3,
+        "coverPath": "kitap-146.jpg",
+        "authorIds": [
+            28
+        ]
+    },
+    {
+        "id": 147,
+        "title": "Sonsuzluğun Sonu",
+        "isbn": "978-605-100-147-7",
+        "categoryId": 3,
+        "coverPath": "kitap-147.jpg",
+        "authorIds": [
+            28
+        ]
+    },
+    {
+        "id": 148,
+        "title": "2001: Bir Uzay Destanı",
+        "isbn": "978-605-100-148-8",
+        "categoryId": 3,
+        "coverPath": "kitap-148.jpg",
+        "authorIds": [
+            29
+        ]
+    },
+    {
+        "id": 149,
+        "title": "Rama'yla Buluşma",
+        "isbn": "978-605-100-149-9",
+        "categoryId": 3,
+        "coverPath": "kitap-149.jpg",
+        "authorIds": [
+            29
+        ]
+    },
+    {
+        "id": 150,
+        "title": "Çocukluğun Sonu",
+        "isbn": "978-605-100-150-0",
+        "categoryId": 3,
+        "coverPath": "kitap-150.jpg",
+        "authorIds": [
+            29
+        ]
+    },
+    {
+        "id": 151,
+        "title": "Cennetin Çeşmeleri",
+        "isbn": "978-605-100-151-1",
+        "categoryId": 3,
+        "coverPath": "kitap-151.jpg",
+        "authorIds": [
+            29
+        ]
+    },
+    {
+        "id": 152,
+        "title": "Mülksüzler",
+        "isbn": "978-605-100-152-2",
+        "categoryId": 3,
+        "coverPath": "kitap-152.jpg",
+        "authorIds": [
+            30
+        ]
+    },
+    {
+        "id": 153,
+        "title": "Karanlığın Sol Eli",
+        "isbn": "978-605-100-153-3",
+        "categoryId": 3,
+        "coverPath": "kitap-153.jpg",
+        "authorIds": [
+            30
+        ]
+    },
+    {
+        "id": 154,
+        "title": "Yerdeniz Büyücüsü",
+        "isbn": "978-605-100-154-4",
+        "categoryId": 3,
+        "coverPath": "kitap-154.jpg",
+        "authorIds": [
+            30
+        ]
+    },
+    {
+        "id": 155,
+        "title": "Atuan Mezarları",
+        "isbn": "978-605-100-155-5",
+        "categoryId": 3,
+        "coverPath": "kitap-155.jpg",
+        "authorIds": [
+            30
+        ]
+    },
+    {
+        "id": 156,
+        "title": "Fahrenheit 451",
+        "isbn": "978-605-100-156-6",
+        "categoryId": 3,
+        "coverPath": "kitap-156.jpg",
+        "authorIds": [
+            31
+        ]
+    },
+    {
+        "id": 157,
+        "title": "Mars Yıllıkları",
+        "isbn": "978-605-100-157-7",
+        "categoryId": 3,
+        "coverPath": "kitap-157.jpg",
+        "authorIds": [
+            31
+        ]
+    },
+    {
+        "id": 158,
+        "title": "Resimli Adam",
+        "isbn": "978-605-100-158-8",
+        "categoryId": 3,
+        "coverPath": "kitap-158.jpg",
+        "authorIds": [
+            31
+        ]
+    },
+    {
+        "id": 159,
+        "title": "Androidler Elektrikli Koyun Düşler mi?",
+        "isbn": "978-605-100-159-9",
+        "categoryId": 3,
+        "coverPath": "kitap-159.jpg",
+        "authorIds": [
+            32
+        ]
+    },
+    {
+        "id": 160,
+        "title": "Yüksek Şatodaki Adam",
+        "isbn": "978-605-100-160-0",
+        "categoryId": 3,
+        "coverPath": "kitap-160.jpg",
+        "authorIds": [
+            32
+        ]
+    },
+    {
+        "id": 161,
+        "title": "Ubik",
+        "isbn": "978-605-100-161-1",
+        "categoryId": 3,
+        "coverPath": "kitap-161.jpg",
+        "authorIds": [
+            32
+        ]
+    },
+    {
+        "id": 162,
+        "title": "Cesur Yeni Dünya",
+        "isbn": "978-605-100-162-2",
+        "categoryId": 3,
+        "coverPath": "kitap-162.jpg",
+        "authorIds": [
+            33
+        ]
+    },
+    {
+        "id": 163,
+        "title": "Ada",
+        "isbn": "978-605-100-163-3",
+        "categoryId": 3,
+        "coverPath": "kitap-163.jpg",
+        "authorIds": [
+            33
+        ]
+    },
+    {
+        "id": 164,
+        "title": "Zaman Makinesi",
+        "isbn": "978-605-100-164-4",
+        "categoryId": 3,
+        "coverPath": "kitap-164.jpg",
+        "authorIds": [
+            34
+        ]
+    },
+    {
+        "id": 165,
+        "title": "Görünmez Adam",
+        "isbn": "978-605-100-165-5",
+        "categoryId": 3,
+        "coverPath": "kitap-165.jpg",
+        "authorIds": [
+            34
+        ]
+    },
+    {
+        "id": 166,
+        "title": "Dünyalar Savaşı",
+        "isbn": "978-605-100-166-6",
+        "categoryId": 3,
+        "coverPath": "kitap-166.jpg",
+        "authorIds": [
+            34
+        ]
+    },
+    {
+        "id": 167,
+        "title": "Doktor Moreau'nun Adası",
+        "isbn": "978-605-100-167-7",
+        "categoryId": 3,
+        "coverPath": "kitap-167.jpg",
+        "authorIds": [
+            34
+        ]
+    },
+    {
+        "id": 168,
+        "title": "Denizler Altında Yirmi Bin Fersah",
+        "isbn": "978-605-100-168-8",
+        "categoryId": 3,
+        "coverPath": "kitap-168.jpg",
+        "authorIds": [
+            27
+        ]
+    },
+    {
+        "id": 169,
+        "title": "Dünyanın Merkezine Yolculuk",
+        "isbn": "978-605-100-169-9",
+        "categoryId": 3,
+        "coverPath": "kitap-169.jpg",
+        "authorIds": [
+            27
+        ]
+    },
+    {
+        "id": 170,
+        "title": "Seksen Günde Devri Alem",
+        "isbn": "978-605-100-170-0",
+        "categoryId": 2,
+        "coverPath": "kitap-170.jpg",
+        "authorIds": [
+            27
+        ]
+    },
+    {
+        "id": 171,
+        "title": "Temiz Mimari (Clean Architecture)",
+        "isbn": "978-605-100-171-1",
+        "categoryId": 4,
+        "coverPath": "kitap-171.jpg",
+        "authorIds": [
+            7
+        ]
+    },
+    {
+        "id": 172,
+        "title": "Temiz Kodlayıcı (The Clean Coder)",
+        "isbn": "978-605-100-172-2",
+        "categoryId": 4,
+        "coverPath": "kitap-172.jpg",
+        "authorIds": [
+            7
+        ]
+    },
+    {
+        "id": 173,
+        "title": "Çevik Yazılım Geliştirme İlkeleri",
+        "isbn": "978-605-100-173-3",
+        "categoryId": 4,
+        "coverPath": "kitap-173.jpg",
+        "authorIds": [
+            7
+        ]
+    },
+    {
+        "id": 174,
+        "title": "Refactoring: Mevcut Kodun Tasarımını İyileştirme",
+        "isbn": "978-605-100-174-4",
+        "categoryId": 4,
+        "coverPath": "kitap-174.jpg",
+        "authorIds": [
+            35
+        ]
+    },
+    {
+        "id": 175,
+        "title": "Kurumsal Uygulama Mimarisi Desenleri",
+        "isbn": "978-605-100-175-5",
+        "categoryId": 4,
+        "coverPath": "kitap-175.jpg",
+        "authorIds": [
+            35
+        ]
+    },
+    {
+        "id": 176,
+        "title": "UML Distilled: Nesne Modelleme Rehberi",
+        "isbn": "978-605-100-176-6",
+        "categoryId": 4,
+        "coverPath": "kitap-176.jpg",
+        "authorIds": [
+            35
+        ]
+    },
+    {
+        "id": 177,
+        "title": "Tasarım Desenleri (Design Patterns)",
+        "isbn": "978-605-100-177-7",
+        "categoryId": 4,
+        "coverPath": "kitap-177.jpg",
+        "authorIds": [
+            36
+        ]
+    },
+    {
+        "id": 178,
+        "title": "Algoritmalara Giriş (Introduction to Algorithms)",
+        "isbn": "978-605-100-178-8",
+        "categoryId": 4,
+        "coverPath": "kitap-178.jpg",
+        "authorIds": [
+            37
+        ]
+    },
+    {
+        "id": 179,
+        "title": "Modern İşletim Sistemleri",
+        "isbn": "978-605-100-179-9",
+        "categoryId": 4,
+        "coverPath": "kitap-179.jpg",
+        "authorIds": [
+            38
+        ]
+    },
+    {
+        "id": 180,
+        "title": "Bilgisayar Ağları (Computer Networks)",
+        "isbn": "978-605-100-180-0",
+        "categoryId": 4,
+        "coverPath": "kitap-180.jpg",
+        "authorIds": [
+            38
+        ]
+    },
+    {
+        "id": 181,
+        "title": "Yapısal Bilgisayar Organizasyonu",
+        "isbn": "978-605-100-181-1",
+        "categoryId": 4,
+        "coverPath": "kitap-181.jpg",
+        "authorIds": [
+            38
+        ]
+    },
+    {
+        "id": 182,
+        "title": "Bilgisayar Programlama Sanatı Cilt 1: Temel Algoritmalar",
+        "isbn": "978-605-100-182-2",
+        "categoryId": 4,
+        "coverPath": "kitap-182.jpg",
+        "authorIds": [
+            39
+        ]
+    },
+    {
+        "id": 183,
+        "title": "Bilgisayar Programlama Sanatı Cilt 2: Yarı Sayısal Algoritmalar",
+        "isbn": "978-605-100-183-3",
+        "categoryId": 4,
+        "coverPath": "kitap-183.jpg",
+        "authorIds": [
+            39
+        ]
+    },
+    {
+        "id": 184,
+        "title": "Bilgisayar Programlama Sanatı Cilt 3: Sıralama ve Arama",
+        "isbn": "978-605-100-184-4",
+        "categoryId": 4,
+        "coverPath": "kitap-184.jpg",
+        "authorIds": [
+            39
+        ]
+    },
+    {
+        "id": 185,
+        "title": "Domain-Driven Design: Karmaşık Yazılımlarda Model Odaklı Tasarım",
+        "isbn": "978-605-100-185-5",
+        "categoryId": 4,
+        "coverPath": "kitap-185.jpg",
+        "authorIds": [
+            40
+        ]
+    },
+    {
+        "id": 186,
+        "title": "Devlet-i Aliyye 1",
+        "isbn": "978-605-100-186-6",
+        "categoryId": 5,
+        "coverPath": "kitap-186.jpg",
+        "authorIds": [
+            41
+        ]
+    },
+    {
+        "id": 187,
+        "title": "Devlet-i Aliyye 2",
+        "isbn": "978-605-100-187-7",
+        "categoryId": 5,
+        "coverPath": "kitap-187.jpg",
+        "authorIds": [
+            41
+        ]
+    },
+    {
+        "id": 188,
+        "title": "Osmanlı İmparatorluğu Klasik Çağ",
+        "isbn": "978-605-100-188-8",
+        "categoryId": 5,
+        "coverPath": "kitap-188.jpg",
+        "authorIds": [
+            41
+        ]
+    },
+    {
+        "id": 189,
+        "title": "Fatih Sultan Mehmed Han",
+        "isbn": "978-605-100-189-9",
+        "categoryId": 5,
+        "coverPath": "kitap-189.jpg",
+        "authorIds": [
+            41
+        ]
+    },
+    {
+        "id": 190,
+        "title": "Türklerin Tarihi 1",
+        "isbn": "978-605-100-190-0",
+        "categoryId": 5,
+        "coverPath": "kitap-190.jpg",
+        "authorIds": [
+            42
+        ]
+    },
+    {
+        "id": 191,
+        "title": "Türklerin Tarihi 2",
+        "isbn": "978-605-100-191-1",
+        "categoryId": 5,
+        "coverPath": "kitap-191.jpg",
+        "authorIds": [
+            42
+        ]
+    },
+    {
+        "id": 192,
+        "title": "Gazi Mustafa Kemal Atatürk",
+        "isbn": "978-605-100-192-2",
+        "categoryId": 5,
+        "coverPath": "kitap-192.jpg",
+        "authorIds": [
+            42
+        ]
+    },
+    {
+        "id": 193,
+        "title": "İmparatorluğun En Uzun Yüzyılı",
+        "isbn": "978-605-100-193-3",
+        "categoryId": 5,
+        "coverPath": "kitap-193.jpg",
+        "authorIds": [
+            42
+        ]
+    },
+    {
+        "id": 194,
+        "title": "Devlet",
+        "isbn": "978-605-100-194-4",
+        "categoryId": 5,
+        "coverPath": "kitap-194.jpg",
+        "authorIds": [
+            43
+        ]
+    },
+    {
+        "id": 195,
+        "title": "Sokrates'in Savunması",
+        "isbn": "978-605-100-195-5",
+        "categoryId": 5,
+        "coverPath": "kitap-195.jpg",
+        "authorIds": [
+            43
+        ]
+    },
+    {
+        "id": 196,
+        "title": "Şölen",
+        "isbn": "978-605-100-196-6",
+        "categoryId": 5,
+        "coverPath": "kitap-196.jpg",
+        "authorIds": [
+            43
+        ]
+    },
+    {
+        "id": 197,
+        "title": "Nikomakhos'a Etik",
+        "isbn": "978-605-100-197-7",
+        "categoryId": 5,
+        "coverPath": "kitap-197.jpg",
+        "authorIds": [
+            44
+        ]
+    },
+    {
+        "id": 198,
+        "title": "Politika",
+        "isbn": "978-605-100-198-8",
+        "categoryId": 5,
+        "coverPath": "kitap-198.jpg",
+        "authorIds": [
+            44
+        ]
+    },
+    {
+        "id": 199,
+        "title": "Metafizik",
+        "isbn": "978-605-100-199-9",
+        "categoryId": 5,
+        "coverPath": "kitap-199.jpg",
+        "authorIds": [
+            44
+        ]
+    },
+    {
+        "id": 200,
+        "title": "Sapiens: Hayvanlardan Tanrılara",
+        "isbn": "978-605-100-200-0",
+        "categoryId": 5,
+        "coverPath": "kitap-200.jpg",
+        "authorIds": [
+            45
+        ]
     }
 ]

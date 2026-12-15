@@ -73,7 +73,7 @@ Veritabanı tablolarını ve başlangıç verilerini **sırasıyla** aşağıdak
    ```bash
    php bin/seed.php
    ```
-   *(Mevcut verileri sıfırlayıp tekrar yüklemek için `php bin/seed.php --force` komutunu kullanabilirsiniz.)*
+   *(Başlangıç verisi 5 kategori, 45 yazar, **200 kitap**, **203 fiziksel kopya**, tüm kullanıcı rolleri, örnek ödünç geçmişi, gecikme cezası ve rezervasyon kuyruğunu yükler. Mevcut verileri sıfırlayıp tekrar yüklemek için `php bin/seed.php --force` komutunu kullanabilirsiniz.)*
 
 Alternatif olarak doğrudan MySQL istemcisi üzerinden SQL dosyalarını sırayla çalıştırabilirsiniz:
 ```bash

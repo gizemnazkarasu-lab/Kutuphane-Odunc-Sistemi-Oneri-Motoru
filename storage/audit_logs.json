@@ -5,46 +5,6 @@
         "actorName": "Sistem Yöneticisi",
         "action": "SEED_DATA",
         "details": "Sistem başlangıç JSON verileri oluşturuldu.",
-        "createdAt": "2026-11-10 12:56:02"
-    },
-    {
-        "id": 2,
-        "actorId": 1,
-        "actorName": "Kullanıcı #1",
-        "action": "LOAN_BORROW",
-        "details": "Üye #1 için Kopya K-001 ödünç verildi (Teslim: 24.11.2026).",
-        "createdAt": "2026-11-10 13:42:16"
-    },
-    {
-        "id": 3,
-        "actorId": 3,
-        "actorName": "Kullanıcı #3",
-        "action": "LOAN_BORROW",
-        "details": "Üye #3 için Kopya K-004 ödünç verildi (Teslim: 24.11.2026).",
-        "createdAt": "2026-11-10 13:42:40"
-    },
-    {
-        "id": 4,
-        "actorId": 6,
-        "actorName": "Sistem Yöneticisi",
-        "action": "USER_CREATE",
-        "details": "Yeni kullanıcı oluşturuldu: Salih Akçin (member).",
-        "createdAt": "2026-11-10 14:07:17"
-    },
-    {
-        "id": 5,
-        "actorId": 7,
-        "actorName": "Kullanıcı #7",
-        "action": "LOAN_BORROW",
-        "details": "Üye #7 için Kopya K-009 ödünç verildi (Teslim: 24.11.2026).",
-        "createdAt": "2026-11-10 14:07:34"
-    },
-    {
-        "id": 6,
-        "actorId": 7,
-        "actorName": "Kullanıcı #7",
-        "action": "LOAN_BORROW",
-        "details": "Üye #7 için Kopya K-002 ödünç verildi (Teslim: 24.11.2026).",
-        "createdAt": "2026-11-10 14:07:48"
+        "createdAt": "2026-12-15 12:22:25"
     }
 ]

@@ -8,7 +8,7 @@ Bu rapor, **Kütüphane Ödünç Sistemi ve Öneri Motoru** projesinin 3. aşama
 
 1. **İlişkisel Veritabanı Tasarımı ve Kurulum Betikleri:**
    * `database/schema.sql`, `database/migrations/001_initial_schema.sql` ve `database/migrations/002_add_indexes.sql` dosyaları oluşturuldu; `users`, `categories`, `authors`, `books`, `book_authors`, `copies`, `loans`, `reservations`, `fines`, `payments`, `notifications`, `settings`, `audit_logs` ve `schema_migrations` tabloları yabancı anahtar (`FOREIGN KEY`) ve birleşik indekslerle kuruldu.
-   * Tüm rolleri (`member`, `librarian`, `admin`), ortak ödünç geçmişini, gecikmiş ödünç kaydını, 20.00 TL gecikme cezasını ve FIFO rezervasyon kuyruğunu içeren `database/seed.sql` hazırlandı.
+   * Tüm rolleri (`member`, `librarian`, `admin`), 5 kategoriyi, 45 yazarı, **200 kitabı ve 203 fiziksel kopyayı**, ortak ödünç geçmişini, gecikmiş ödünç kaydını, 20.00 TL gecikme cezasını ve FIFO rezervasyon kuyruğunu içeren `database/seed.sql` (ve eşleniği `JsonStorage`) hazırlandı; büyük katalogda performans için `BookService::searchCatalog()` toplu haritalama ile optimize edildi ve kütüphaneci kitap yönetim ekranına sayfalama eklendi.
    * CLI kurulum araçları (`bin/migrate.php`, `bin/seed.php`, `bin/import-json.php`) ve `.env.example` + `config/database.php` yapılandırması eklendi.
 2. **PDO / MySQL Repository Katmanı ve Transaction Yönetimi:**
    * `src/Database/Connection.php`, `DatabaseMigrator.php`, `DatabaseSeeder.php`, `TransactionManagerInterface.php`, `PdoTransactionManager.php` ve `NoopTransactionManager.php` yazıldı.

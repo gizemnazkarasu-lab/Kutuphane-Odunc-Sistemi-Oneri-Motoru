@@ -4,7 +4,7 @@
         "userId": 2,
         "bookId": 2,
         "allocatedCopyId": null,
-        "createdAt": "2026-11-07 12:56:02",
+        "createdAt": "2026-12-12 12:22:25",
         "allocatedAt": null,
         "expiresAt": null,
         "status": "waiting"
@@ -14,7 +14,7 @@
         "userId": 3,
         "bookId": 2,
         "allocatedCopyId": null,
-        "createdAt": "2026-11-08 12:56:02",
+        "createdAt": "2026-12-13 12:22:25",
         "allocatedAt": null,
         "expiresAt": null,
         "status": "waiting"
@@ -24,7 +24,7 @@
         "userId": 1,
         "bookId": 5,
         "allocatedCopyId": null,
-        "createdAt": "2026-11-09 12:56:02",
+        "createdAt": "2026-12-14 12:22:25",
         "allocatedAt": null,
         "expiresAt": null,
         "status": "waiting"
