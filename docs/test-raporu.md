@@ -12,10 +12,9 @@ Komut: `php vendor/bin/phpunit` (`phpunit.xml` yapılandırması ile `tests/` di
 
 | Test Sınıfı ve Metot | Denenen Senaryo | Beklenen Sonuç | Gerçekleşen Sonuç |
 |---|---|---|---|
-| `LibrarySystemTest::testReturnCopyAllocatesToFirstWaitingMemberForThreeDaysAndCreatesNotification` | JSON deposunda kopya iadesi -> FIFO 1. üyeye 3 günlük ayırma + Observer bildirim + 4. günde süre aşımıyla 2. üyeye devir | Ayırma, `allocated` kopya durumu, 1 bildirim ve devir olayı oluşması | **BAŞARILI** |
-| `LibrarySystemTest::testFineStrategiesCalculateCalendarAndWeekdayFinesCorrectly` | Cuma->Pazartesi gecikmesi için `CalendarDayFinePolicy` ve `WeekdayFinePolicy` + üst sınır | Takvim: `1500` kuruş, Hafta içi: `500` kuruş, Üst sınır: `1000` kuruş | **BAŞARILI** |
-| `LibrarySystemTest::testCoBorrowRecommendationOrdersBySharedUniqueReaders` | Kitap #1 için ortak okur bazlı öneri sıralaması | 1. sırada Kitap #3 (3 ortak okur), 2. sırada Kitap #4 (2 ortak okur) | **BAŞARILI** |
-| `LibrarySystemTest::testMaxFiveActiveLoansRuleIsEnforced` | Üye #4'e peş peşe 5 kitap ödünç verme ve 6. kitabı isteme | İlk 5 işlem başarılı, 6. işlemde `DomainException` | **BAŞARILI** |
+| `LibrarySystemTest::test01UserLogin` – `test10CoBorrowRecommendation` (10 Black-Box testi) | Üye girişi, hatalı şifre reddi, katalog araması, 5 kitap limiti, iade, 14 gün uzatma, FIFO kuyruk ve bildirim, 3 gün süre aşımıyla devir, takvim/hafta içi ceza hesabı, ortak okur önerisi | Tüm iş kuralları ve hata durumlarının JSON deposu üzerinde doğrulanması | **BAŞARILI** |
+| `LibrarySystemTest::test11BorrowRejectsAlreadyLoanedCopy` – `test15JsonStorageReadOperation` (5 White-Box testi) | Ödünçteki kopya reddi, State geçişleri (`allocated` -> `expired`), hafta sonu koşulları, öneri sıralama koşulu, JSON dosya okuma | İç dallanma, durum makinesi ve koşul sınırlarının doğru çalışması | **BAŞARILI** |
+| `LibrarySystemTest::test16BookCatalogPerformance` – `test20LoanAndReservationCopyStatus` (5 Performans ve Durum testi) | 200x katalog araması (<5 sn), öneri süresi (<3 sn), çoklu kullanıcı erişimi, 200x JSON okuma (<5 sn), iade sonrası ödünç/kopya/rezervasyon durum bütünlüğü | Süre hedeflerinin altında tamamlanma ve tutarlı durum güncellemesi | **BAŞARILI** |
 | `MySqlIntegrationTest::testAuthenticationAndRegistrationPersistInMySql` | MySQL üzerinde `UYE-0001` girişi ve yeni üye kaydı (`register`) | Üye kaydının `users` tablosuna yazılması ve otomatik `UYE-000X` numarası alması | **BAŞARILI** |
 | `MySqlIntegrationTest::testReturnAllocatesToFirstWaitingUserAndExpiresToSecondInMySql` | MySQL üzerinde iade -> Üye #2'ye ayırma -> Üye #4'ün 3 günlük sürede almasının engellenmesi -> 4. günde Üye #3'e devir -> teslim alınca `completed` | State geçişleri (`waiting`->`allocated`->`expired` / `completed`) ve kopya durumları doğru | **BAŞARILI** |
 | `MySqlIntegrationTest::testFineDecimalConversionAndPartialPaymentsInMySql` | MySQL `DECIMAL(10,2)` ceza (20.00 TL) <-> PHP kuruş dönüşümü, 7.50 TL kısmi ödeme, 13.00 TL fazla ödeme reddi, 12.50 TL kapanış | Fazla ödeme `DomainException` ile reddedilir, toplam ödenen `2000` kuruş olur | **BAŞARILI** |
@@ -25,7 +24,7 @@ Komut: `php vendor/bin/phpunit` (`phpunit.xml` yapılandırması ile `tests/` di
 | `MySqlIntegrationTest::testRenewRejectsOverdueAndQueuedBooks` | Gecikmiş ödünç (#11), sırada bekleyeni olan kitap (#10) ve 2. uzatma denemesi | Üç durumda da `DomainException` ile süre uzatımı reddedilir | **BAŞARILI** |
 | `MySqlIntegrationTest::testAdminSettingsAndBackupPersist` | Yönetici tarafından ayar güncelleme (`21` gün, `weekday` politika) ve JSON yedek alma | Ayarlar `settings` tablosunda kalıcılaşır, yedek dosyası üretilir | **BAŞARILI** |
 
-**PHPUnit Özeti:** `OK (12 tests, 60 assertions)` — 0 hata, 0 atlanan test.
+**PHPUnit Özeti:** `OK (28 tests, 108 assertions)` — 0 hata, 0 atlanan test. (`LibrarySystemTest`: 20 test, `MySqlIntegrationTest`: 8 test)
 
 ---
 
@@ -42,6 +41,7 @@ Komut: `php bin/concurrency-test.php` (`proc_open` ile gerçek paralel PHP süre
 ---
 
 ### 1.3. Statik Kod Analizi (PHPStan) ve HTTP Uç Nokta Doğrulaması
+* **PHPUnit:** `php vendor/bin/phpunit` -> **28 test, 108 doğrulama (assertion)** geçti.
 * **PHPStan:** `php vendor/bin/phpstan analyse src tests --level=5` -> **92 dosya tarandı, `[OK] No errors`**.
 * **Veri Aktarım Testleri:** `php bin/migrate.php`, `php bin/import-json.php` ve `php bin/seed.php --force` komutları hatasız çalıştı.
 * **HTTP Rotaları (MySQL Aktifken):** `?r=catalog`, `?r=books/show&id=1`, `?r=my-loans`, `?r=my-reservations`, `?r=my-fines`, `?r=notifications`, `?r=librarian/reports` (kütüphaneci oturumuyla) ve `?r=admin` (yönetici oturumuyla) rotalarının tamamı **HTTP 200** döndü; sunucu günlüğünde PHP uyarısı veya ölümcül hata oluşmadı.
