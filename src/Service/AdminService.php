@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Model\User;
-use App\Repository\JsonStorage;
+use App\Repository\AuditLogRepositoryInterface;
+use App\Repository\SettingsRepositoryInterface;
 use App\Repository\UserRepositoryInterface;
-use DateTimeImmutable;
 use DomainException;
 
 final class AdminService
@@ -17,7 +17,9 @@ final class AdminService
     public function __construct(
         private UserRepositoryInterface $userRepository,
         private AuthorizationService $authorizationService,
-        private JsonStorage $storage
+        private SettingsRepositoryInterface $settingsRepository,
+        private AuditLogRepositoryInterface $auditLogRepository,
+        private BackupService $backupService
     ) {}
 
     public function updateUserRoleAndStatus(int $actorId, int $targetUserId, string $role, bool $active): User
@@ -37,7 +39,7 @@ final class AdminService
         $target->active = $active;
         $saved = $this->userRepository->save($target);
 
-        $this->storage->logAudit(
+        $this->auditLogRepository->log(
             $actor->id,
             $actor->name,
             'USER_UPDATE',
@@ -80,7 +82,7 @@ final class AdminService
         );
 
         $saved = $this->userRepository->save($user);
-        $this->storage->logAudit(
+        $this->auditLogRepository->log(
             $actor->id,
             $actor->name,
             'USER_CREATE',
@@ -116,15 +118,15 @@ final class AdminService
             throw new DomainException('Geçersiz ceza hesaplama politikası.');
         }
 
-        $settings = $this->storage->readSettings();
+        $settings = $this->settingsRepository->getAll();
         $settings['loanDurationDays'] = $loanDurationDays;
         $settings['dailyFineRateInKurus'] = $dailyFineRateInKurus;
         $settings['maximumFineInKurus'] = $maximumFineInKurus;
         $settings['finePolicy'] = $finePolicy;
 
-        $this->storage->writeSettings($settings);
+        $this->settingsRepository->saveAll($settings);
 
-        $this->storage->logAudit(
+        $this->auditLogRepository->log(
             $actor->id,
             $actor->name,
             'SETTINGS_UPDATE',
@@ -140,32 +142,9 @@ final class AdminService
     public function createBackup(int $actorId): string
     {
         $actor = $this->authorizationService->requireRole($actorId, ['admin']);
-        $backupDir = $this->storage->getStorageDir() . '/backups';
-        if (!is_dir($backupDir)) {
-            mkdir($backupDir, 0775, true);
-        }
+        $fileName = $this->backupService->createSnapshot($actor->name);
 
-        $collections = ['users', 'categories', 'authors', 'books', 'copies', 'loans', 'reservations', 'fines', 'payments', 'notifications'];
-        $snapshot = [
-            'backedUpAt' => (new DateTimeImmutable())->format('Y-m-d H:i:s'),
-            'backedUpBy' => $actor->name,
-            'settings' => $this->storage->readSettings(),
-            'data' => [],
-        ];
-
-        foreach ($collections as $col) {
-            $snapshot['data'][$col] = $this->storage->read($col);
-        }
-
-        $fileName = 'backup_' . (new DateTimeImmutable())->format('Ymd_His') . '.json';
-        $filePath = $backupDir . '/' . $fileName;
-        $json = json_encode($snapshot, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
-
-        if ($json === false || file_put_contents($filePath, $json, LOCK_EX) === false) {
-            throw new DomainException('Veri yedekleme işlemi sırasında bir hata oluştu.');
-        }
-
-        $this->storage->logAudit(
+        $this->auditLogRepository->log(
             $actor->id,
             $actor->name,
             'BACKUP_CREATE',

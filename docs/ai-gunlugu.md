@@ -1,1 +1,14 @@
-# ai günlüğü
+# Yapay Zekâ Kullanım Günlüğü (`ai-gunlugu.md`)
+
+Bu belgede projenin 2. ve 3. aşamaları boyunca yapay zekâ destekli geliştirme sürecinde alınan öneriler; **kabul edilen**, **değiştirilerek uyarlanan** ve **reddedilen** başlıkları altında teknik gerekçeleriyle birlikte kayıt altına alınmıştır.
+
+| Tarih / Aşama | Öneri Konusu | Karar | Teknik Gerekçe ve Yapılan İşlem |
+|---|---|---|---|
+| **2. Aşama** | Kurulum gerektirmeden hızlı prototipleme için başlangıçta JSON dosya deposu kullanılması | **Kabul Edildi** | `RepositoryInterface` sözleşmeleri önden tanımlandığı için 2. aşamada `JsonStorage` ile tüm iş kuralları hızla doğrulanabildi; 3. aşamada servis katmanına dokunmadan `MySql*Repository` geçişi yapılabildi. |
+| **2. Aşama** | Öneri motorunda harici makine öğrenmesi kütüphanesi veya vektör veritabanı entegrasyonu önerisi | **Reddedildi** | Proje gereksinimlerinde hedeflenen "Bunu okuyanlar şunu da okudu" mantığı için ortak ödünç geçmişi (`co-borrowing`) sayımı yeterli, şeffaf ve `SQL JOIN / GROUP BY` ile yüksek performansla hesaplanabilir bulundu. |
+| **3. Aşama** | Her HTTP isteğinde `CREATE DATABASE IF NOT EXISTS` ve otomatik migration çalıştırılması önerisi | **Reddedildi** | Canlı web isteklerinde DDL çalıştırmak hem performans kaybına hem de eşzamanlı isteklerde kilitlenmeye yol açacağı için reddedildi. Bunun yerine ayrı CLI betikleri (`bin/migrate.php`, `bin/seed.php`) oluşturuldu. |
+| **3. Aşama** | Kopya müsaitliği ve 5 kitap sınırı için uygulama seviyesinde dosya kilidi (`flock`) veya iyimser kilitleme (version kolonu) kullanılması önerisi | **Değiştirildi** | Dosya kilidi yalnızca tek sunucuda geçerli olduğundan MySQL InnoDB üzerinde `PdoTransactionManager` ile `BEGIN ... COMMIT` içine gömülü `SELECT ... FOR UPDATE` kötümser satır kilidi + `UNIQUE KEY` kısıtlarına geçildi ve 4 paralel senaryo ile test edildi. |
+| **3. Aşama** | `DECIMAL(10,2)` yerine MySQL tablolarında kuruş tutarlarının `INT` saklanması veya `FLOAT` kullanılması önerisi | **Değiştirildi** | `tasarim.md` 4. bölümdeki tasarım kararıyla uyumlu olarak veritabanında `DECIMAL(10,2)` (TL), PHP domain/servis katmanında ise yuvarlama hatasını sıfırlamak için tam sayı kuruş (`int`) tutuldu; dönüşüm `MySqlFineRepository` ve `MySqlPaymentRepository` sınırında yapıldı. |
+| **3. Aşama** | PHP oturumlarının ve demo kolaylığının CSRF koruması olmadan sürdürülmesi | **Reddedildi** | Güvenlik kontrol listesi gereği `App\Security\Csrf` sınıfı eklendi, tüm `POST` formlarına gizli token alanı konuldu ve `public/index.php` içinde `hash_equals` doğrulaması zorunlu kılındı. |
+| **3. Aşama** | Çapraz test sırasında `LoanService::renew()` içinde gecikme kontrolünün uzatma sayısı kontrolünden önceye alınması önerisi | **Kabul Edildi** | Gecikmiş bir kitabın uzatılamamasının birincil iş kuralı olması nedeniyle kontrol sırası düzeltildi ve hem PHPUnit entegrasyon testinde hem JSON birim testinde doğrulandı. |
+| **3. Aşama** | HTML arayüzünde hızlı görsel zenginlik için ikon/emoji kullanılması önerisi | **Reddedildi** | Grup tasarım kararı doğrultusunda arayüzde ve belgelerde hiç emoji kullanılmadı; editoryal tipografi ve renk paleti korundu. |

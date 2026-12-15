@@ -52,5 +52,14 @@
         "role": "admin",
         "active": true,
         "memberNumber": "ADM-0001"
+    },
+    {
+        "id": 7,
+        "name": "Salih Akçin",
+        "email": "salihakcin45@gmail.com",
+        "passwordHash": "$2y$10$c3s6VrIOPWkozpftzSCacefVXU5RS7924jpKa15srSE92h\/SN7\/am",
+        "role": "member",
+        "active": true,
+        "memberNumber": "UYE-0007"
     }
 ]

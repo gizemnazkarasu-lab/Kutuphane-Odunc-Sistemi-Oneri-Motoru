@@ -120,13 +120,13 @@ final class ReservationController extends BaseController
 
     public function cancel(): void
     {
-        $user = $this->requireLogin();
+        $actor = $this->requireLogin();
         $reservationId = (int) ($_POST['reservation_id'] ?? 0);
-        $targetUserId = (int) ($_POST['user_id'] ?? $user->id);
         $returnRoute = (string) ($_POST['return_route'] ?? 'my-reservations');
 
         try {
-            $this->reservationService->cancel($reservationId, $targetUserId);
+            // Güvenlik (IDOR koruması): POST içindeki user_id yerine oturumdaki gerçek $actor->id kullanılır
+            $this->reservationService->cancel($reservationId, $actor->id);
             $this->redirect($returnRoute, 'Rezervasyon kaydınız iptal edildi. Varsa ayrılan kopya sıradaki üyeye devredildi.');
         } catch (DomainException $e) {
             $this->redirect($returnRoute, null, $e->getMessage());

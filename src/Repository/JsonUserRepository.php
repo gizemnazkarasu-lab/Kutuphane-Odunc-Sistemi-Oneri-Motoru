@@ -40,7 +40,7 @@ final class JsonUserRepository implements UserRepositoryInterface
 
         foreach ($this->storage->read('users') as $row) {
             $email = mb_strtolower(trim((string) ($row['email'] ?? '')));
-            $emailPrefix = explode('@', $email)[0] ?? '';
+            $emailPrefix = explode('@', $email)[0];
             $memberNo = mb_strtolower(trim((string) ($row['memberNumber'] ?? '')));
             $name = mb_strtolower(trim((string) ($row['name'] ?? '')));
 

@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Database\NoopTransactionManager;
+use App\Database\TransactionManagerInterface;
 use App\Model\Copy;
 use App\Model\Fine;
 use App\Model\Loan;
+use App\Repository\AuditLogRepositoryInterface;
 use App\Repository\CopyRepositoryInterface;
 use App\Repository\FineRepositoryInterface;
-use App\Repository\JsonStorage;
 use App\Repository\LoanRepositoryInterface;
 use App\Repository\ReservationRepositoryInterface;
 use App\Repository\UserRepositoryInterface;
@@ -28,10 +30,11 @@ final class LoanService
         private EventDispatcher $eventDispatcher,
         private ?UserRepositoryInterface $userRepository = null,
         private ?AuthorizationService $authorizationService = null,
-        private ?JsonStorage $storage = null,
+        private ?AuditLogRepositoryInterface $auditLogRepository = null,
         private int $maxActiveLoans = 5,
         private int $loanDurationDays = 14,
-        private int $maxRenewals = 1
+        private int $maxRenewals = 1,
+        private TransactionManagerInterface $transactionManager = new NoopTransactionManager()
     ) {}
 
     public function borrow(int $actorId, int $userId, int $copyId, ?DateTimeImmutable $borrowedAt = null): Loan
@@ -40,68 +43,69 @@ final class LoanService
             $this->authorizationService->requireOwnerOrStaff($actorId, $userId);
         }
 
-        if ($this->userRepository !== null) {
-            $member = $this->userRepository->findById($userId);
-            if ($member === null || !$member->active) {
-                throw new DomainException('Ödünç alacak üye bulunamadı veya aktif değil.');
-            }
-        }
-
         $now = $borrowedAt ?? new DateTimeImmutable();
 
-        // Önce süresi dolmuş 3 günlük rezervasyon ayırmalarını temizle
+        // Önce süresi dolmuş 3 günlük rezervasyon ayırmalarını kendi transaction'ında temizle
         $this->reservationService->expireAllocations($now);
 
-        // 1. Üyenin 5 kitap limiti kontrolü
-        $activeCount = $this->loanRepository->countActiveByUser($userId);
-        if ($activeCount >= $this->maxActiveLoans) {
-            throw new DomainException("Ödünç limiti aşıldı! Bir üye aynı anda en fazla {$this->maxActiveLoans} aktif kitap ödünç alabilir.");
-        }
-
-        // 2. Fiziksel kopya kontrolü (Eşzamanlılık ve müsaitlik kontrolü)
-        $copy = $this->copyRepository->findById($copyId);
-        if ($copy === null) {
-            throw new DomainException('Fiziksel kitap kopyası bulunamadı.');
-        }
-
-        if ($this->loanRepository->findActiveByCopyId($copyId) !== null || $copy->status === Copy::STATUS_LOANED) {
-            throw new DomainException("Bu kitap kopyası ({$copy->inventoryCode}) şu anda başka bir üyede ödünçtedir.");
-        }
-
-        // 3. Kopya bir rezervasyon için ayrılmış mı kontrol et
-        $activeAllocation = $this->reservationRepository->findActiveByCopy($copyId);
-        if ($copy->status === Copy::STATUS_ALLOCATED || $activeAllocation !== null) {
-            if ($activeAllocation === null || $activeAllocation->userId !== $userId) {
-                throw new DomainException("Bu kitap kopyası ({$copy->inventoryCode}) rezervasyon sırasındaki başka bir üyeye 3 gün süreyle ayrılmıştır.");
+        return $this->transactionManager->transactional(function () use ($actorId, $userId, $copyId, $now): Loan {
+            if ($this->userRepository !== null) {
+                $member = $this->userRepository->findById($userId);
+                if ($member === null || !$member->active) {
+                    throw new DomainException('Ödünç alacak üye bulunamadı veya aktif değil.');
+                }
             }
-            // Kopya bu üyeye ayrılmışsa, rezervasyon durumunu State deseniyle CompletedState'e geçir
-            $this->reservationService->complete($activeAllocation->id);
-        }
 
-        $dueAt = $now->modify("+{$this->loanDurationDays} days");
+            // 1. Üyenin 5 kitap limiti kontrolü
+            $activeCount = $this->loanRepository->countActiveByUser($userId);
+            if ($activeCount >= $this->maxActiveLoans) {
+                throw new DomainException("Ödünç limiti aşıldı! Bir üye aynı anda en fazla {$this->maxActiveLoans} aktif kitap ödünç alabilir.");
+            }
 
-        $loan = new Loan(
-            id: 0,
-            userId: $userId,
-            copyId: $copy->id,
-            borrowedAt: $now,
-            dueAt: $dueAt,
-            returnedAt: null,
-            renewalCount: 0
-        );
+            // 2. Fiziksel kopya kontrolü (Transaction + FOR UPDATE ile yarış durumu koruması)
+            $copy = $this->copyRepository->findById($copyId);
+            if ($copy === null) {
+                throw new DomainException('Fiziksel kitap kopyası bulunamadı.');
+            }
 
-        $copy->status = Copy::STATUS_LOANED;
-        $this->copyRepository->save($copy);
-        $this->loanRepository->save($loan);
+            if ($this->loanRepository->findActiveByCopyId($copyId) !== null || $copy->status === Copy::STATUS_LOANED) {
+                throw new DomainException("Bu kitap kopyası ({$copy->inventoryCode}) şu anda başka bir üyede ödünçtedir.");
+            }
 
-        $this->storage?->logAudit(
-            $actorId,
-            "Kullanıcı #{$actorId}",
-            'LOAN_BORROW',
-            "Üye #{$userId} için Kopya {$copy->inventoryCode} ödünç verildi (Teslim: {$dueAt->format('d.m.Y')})."
-        );
+            // 3. Kopya bir rezervasyon için ayrılmış mı kontrol et
+            $activeAllocation = $this->reservationRepository->findActiveByCopy($copyId);
+            if ($copy->status === Copy::STATUS_ALLOCATED || $activeAllocation !== null) {
+                if ($activeAllocation === null || $activeAllocation->userId !== $userId) {
+                    throw new DomainException("Bu kitap kopyası ({$copy->inventoryCode}) rezervasyon sırasındaki başka bir üyeye 3 gün süreyle ayrılmıştır.");
+                }
+                $this->reservationService->complete($activeAllocation->id);
+            }
 
-        return $loan;
+            $dueAt = $now->modify("+{$this->loanDurationDays} days");
+
+            $loan = new Loan(
+                id: 0,
+                userId: $userId,
+                copyId: $copy->id,
+                borrowedAt: $now,
+                dueAt: $dueAt,
+                returnedAt: null,
+                renewalCount: 0
+            );
+
+            $copy->status = Copy::STATUS_LOANED;
+            $this->copyRepository->save($copy);
+            $this->loanRepository->save($loan);
+
+            $this->auditLogRepository?->log(
+                $actorId,
+                "Kullanıcı #{$actorId}",
+                'LOAN_BORROW',
+                "Üye #{$userId} için Kopya {$copy->inventoryCode} ödünç verildi (Teslim: {$dueAt->format('d.m.Y')})."
+            );
+
+            return $loan;
+        });
     }
 
     /**
@@ -111,106 +115,121 @@ final class LoanService
      */
     public function returnCopy(int $actorId, int $loanId, ?DateTimeImmutable $returnedAt = null): array
     {
-        $loan = $this->loanRepository->findById($loanId);
-        if ($loan === null) {
+        $preLoan = $this->loanRepository->findById($loanId);
+        if ($preLoan === null) {
             throw new DomainException('Ödünç kaydı bulunamadı.');
         }
 
         if ($this->authorizationService !== null) {
-            $this->authorizationService->requireOwnerOrStaff($actorId, $loan->userId);
+            $this->authorizationService->requireOwnerOrStaff($actorId, $preLoan->userId);
         }
 
-        if ($loan->returnedAt !== null) {
-            throw new DomainException('Bu kitap zaten iade edilmiş.');
-        }
-
-        // Tek bir iade zamanı alınır (tasarım.md Bölüm 3 iş kuralı)
         $now = $returnedAt ?? new DateTimeImmutable();
 
-        // 1. Gecikme cezasını hesapla (Strategy deseni)
-        $fineAmount = $this->fineService->calculate($loan, $now);
-        $fine = null;
+        $result = $this->transactionManager->transactional(function () use ($actorId, $loanId, $now): array {
+            $loan = $this->loanRepository->findById($loanId);
+            if ($loan === null) {
+                throw new DomainException('Ödünç kaydı bulunamadı.');
+            }
 
-        // 2. İade zamanını kaydet
-        $loan->returnedAt = $now;
-        $this->loanRepository->save($loan);
+            if ($loan->returnedAt !== null) {
+                throw new DomainException('Bu kitap zaten iade edilmiş.');
+            }
 
-        // 3. Ceza sıfırdan büyükse ceza kaydı oluştur
-        if ($fineAmount > 0) {
-            $fine = new Fine(
-                id: 0,
-                loanId: $loan->id,
-                amountInKurus: $fineAmount,
-                calculatedAt: $now
+            // 1. Gecikme cezasını hesapla (Strategy deseni)
+            $fineAmount = $this->fineService->calculate($loan, $now);
+            $fine = null;
+
+            // 2. İade zamanını kaydet
+            $loan->returnedAt = $now;
+            $this->loanRepository->save($loan);
+
+            // 3. Ceza sıfırdan büyükse ceza kaydı oluştur
+            if ($fineAmount > 0) {
+                $fine = new Fine(
+                    id: 0,
+                    loanId: $loan->id,
+                    amountInKurus: $fineAmount,
+                    calculatedAt: $now
+                );
+                $this->fineRepository->save($fine);
+            }
+
+            // 4. Rezervasyon kuyruğundaki ilk uygun üyeye 3 günlüğüne ayır veya müsait yap (State deseni)
+            $allocationEvent = $this->reservationService->allocateNext($loan->copyId, $now);
+
+            $this->auditLogRepository?->log(
+                $actorId,
+                "Kullanıcı #{$actorId}",
+                'LOAN_RETURN',
+                "Ödünç #{$loan->id} iade alındı. Ceza: " . number_format($fineAmount / 100, 2, ',', '.') . " TL."
+                . ($allocationEvent !== null ? " Kopya Üye #{$allocationEvent->userId} için 3 günlüğüne ayrıldı." : " Kopya müsait duruma geçti.")
             );
-            $this->fineRepository->save($fine);
+
+            return [
+                'loan' => $loan,
+                'fineAmountInKurus' => $fineAmount,
+                'fine' => $fine,
+                'allocationEvent' => $allocationEvent,
+            ];
+        });
+
+        // 5. Transaction başarıyla onaylandıktan sonra bildirim olayını yayımla (Observer deseni)
+        if ($result['allocationEvent'] !== null) {
+            $this->eventDispatcher->dispatch($result['allocationEvent']);
         }
 
-        // 4. Rezervasyon kuyruğundaki ilk uygun üyeye 3 günlüğüne ayır veya müsait yap (State deseni)
-        $allocationEvent = $this->reservationService->allocateNext($loan->copyId, $now);
-
-        // 5. Veri işlemleri tamamlandıktan sonra bildirim olayını yayımla (Observer deseni)
-        if ($allocationEvent !== null) {
-            $this->eventDispatcher->dispatch($allocationEvent);
-        }
-
-        $this->storage?->logAudit(
-            $actorId,
-            "Kullanıcı #{$actorId}",
-            'LOAN_RETURN',
-            "Ödünç #{$loan->id} iade alındı. Ceza: " . number_format($fineAmount / 100, 2, ',', '.') . " TL."
-            . ($allocationEvent !== null ? " Kopya Üye #{$allocationEvent->userId} için 3 günlüğüne ayrıldı." : " Kopya müsait duruma geçti.")
-        );
-
-        return [
-            'loan' => $loan,
-            'fineAmountInKurus' => $fineAmount,
-            'fine' => $fine,
-            'allocationEvent' => $allocationEvent,
-        ];
+        return $result;
     }
 
     public function renew(int $actorId, int $loanId, ?DateTimeImmutable $now = null): Loan
     {
-        $loan = $this->loanRepository->findById($loanId);
-        if ($loan === null) {
+        $preLoan = $this->loanRepository->findById($loanId);
+        if ($preLoan === null) {
             throw new DomainException('Ödünç kaydı bulunamadı.');
         }
 
         if ($this->authorizationService !== null) {
-            $this->authorizationService->requireOwnerOrStaff($actorId, $loan->userId);
-        }
-
-        if ($loan->returnedAt !== null) {
-            throw new DomainException('İade edilmiş bir ödünç işlemi uzatılamaz.');
-        }
-
-        if ($loan->renewalCount >= $this->maxRenewals) {
-            throw new DomainException('Bu kitap için uzatma hakkı kullanılmış (en fazla 1 kez uzatılabilir).');
+            $this->authorizationService->requireOwnerOrStaff($actorId, $preLoan->userId);
         }
 
         $now = $now ?? new DateTimeImmutable();
-        if ($loan->dueAt < $now) {
-            throw new DomainException('Teslim tarihi geçmiş (gecikmiş) kitaplar için süre uzatımı yapılamaz. Lütfen kitabı kütüphaneciye teslim ediniz.');
-        }
 
-        // Kitap için bekleyen başka bir üye varsa uzatma yapılamaz
-        $copy = $this->copyRepository->findById($loan->copyId);
-        if ($copy !== null && $this->reservationRepository->findFirstWaiting($copy->bookId) !== null) {
-            throw new DomainException('Bu kitap için rezervasyon sırasında bekleyen başka bir üye olduğundan süre uzatılamaz.');
-        }
+        return $this->transactionManager->transactional(function () use ($actorId, $loanId, $now): Loan {
+            $loan = $this->loanRepository->findById($loanId);
+            if ($loan === null) {
+                throw new DomainException('Ödünç kaydı bulunamadı.');
+            }
 
-        $loan->dueAt = $loan->dueAt->modify("+{$this->loanDurationDays} days");
-        $loan->renewalCount++;
-        $this->loanRepository->save($loan);
+            if ($loan->returnedAt !== null) {
+                throw new DomainException('İade edilmiş bir ödünç işlemi uzatılamaz.');
+            }
 
-        $this->storage?->logAudit(
-            $actorId,
-            "Kullanıcı #{$actorId}",
-            'LOAN_RENEW',
-            "Ödünç #{$loan->id} süresi uzatıldı. Yeni teslim tarihi: {$loan->dueAt->format('d.m.Y')}."
-        );
+            if ($loan->dueAt < $now) {
+                throw new DomainException('Teslim tarihi geçmiş (gecikmiş) kitaplar için süre uzatımı yapılamaz. Lütfen kitabı kütüphaneciye teslim ediniz.');
+            }
 
-        return $loan;
+            if ($loan->renewalCount >= $this->maxRenewals) {
+                throw new DomainException('Bu kitap için uzatma hakkı kullanılmış (en fazla 1 kez uzatılabilir).');
+            }
+
+            $copy = $this->copyRepository->findById($loan->copyId);
+            if ($copy !== null && $this->reservationRepository->findFirstWaiting($copy->bookId) !== null) {
+                throw new DomainException('Bu kitap için rezervasyon sırasında bekleyen başka bir üye olduğundan süre uzatılamaz.');
+            }
+
+            $loan->dueAt = $loan->dueAt->modify("+{$this->loanDurationDays} days");
+            $loan->renewalCount++;
+            $this->loanRepository->save($loan);
+
+            $this->auditLogRepository?->log(
+                $actorId,
+                "Kullanıcı #{$actorId}",
+                'LOAN_RENEW',
+                "Ödünç #{$loan->id} süresi uzatıldı. Yeni teslim tarihi: {$loan->dueAt->format('d.m.Y')}."
+            );
+
+            return $loan;
+        });
     }
 }

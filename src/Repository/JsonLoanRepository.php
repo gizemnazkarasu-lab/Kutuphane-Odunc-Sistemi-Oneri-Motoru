@@ -82,6 +82,25 @@ final class JsonLoanRepository implements LoanRepositoryInterface
         $this->storage->write('loans', $records);
     }
 
+    public function hasAnyByBookId(int $bookId): bool
+    {
+        $copyIds = [];
+        foreach ($this->storage->read('copies') as $copyRow) {
+            if ((int) $copyRow['bookId'] === $bookId) {
+                $copyIds[(int) $copyRow['id']] = true;
+            }
+        }
+        if ($copyIds === []) {
+            return false;
+        }
+        foreach ($this->storage->read('loans') as $loanRow) {
+            if (isset($copyIds[(int) $loanRow['copyId']])) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public function findCoBorrowCounts(int $bookId): array
     {
         $copyToBook = [];

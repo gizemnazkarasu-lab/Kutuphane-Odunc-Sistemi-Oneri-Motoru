@@ -16,6 +16,7 @@
     </form>
 
     <form method="POST" action="?r=librarian/reservations/expire">
+        <?= \App\Security\Csrf::field() ?>
         <input type="hidden" name="simulate_days_forward" value="4">
         <button type="submit" class="btn" title="3 gün içinde teslim alınmayan ayrılmış kopyaları düşürüp sıradaki üyeye devreder">
             3 Gün Süresi Dolan Ayırmaları Sıradaki Üyeye Aktar (Simülasyon)
@@ -64,6 +65,7 @@
                     <td>
                         <?php if ($res->status === 'allocated' && $res->allocatedCopyId !== null && $member !== null): ?>
                             <form method="POST" action="?r=loans/borrow" style="display:inline;">
+                                <?= \App\Security\Csrf::field() ?>
                                 <input type="hidden" name="user_id" value="<?= (int) $member->id ?>">
                                 <input type="hidden" name="copy_id" value="<?= (int) $res->allocatedCopyId ?>">
                                 <input type="hidden" name="return_route" value="librarian/reservations">
@@ -71,6 +73,7 @@
                             </form>
                         <?php endif; ?>
                         <form method="POST" action="?r=reservations/cancel" style="display:inline;">
+                            <?= \App\Security\Csrf::field() ?>
                             <input type="hidden" name="reservation_id" value="<?= (int) $res->id ?>">
                             <input type="hidden" name="user_id" value="<?= (int) $res->userId ?>">
                             <input type="hidden" name="return_route" value="librarian/reservations">

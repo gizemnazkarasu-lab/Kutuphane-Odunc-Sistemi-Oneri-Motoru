@@ -2,6 +2,7 @@
     <div class="card-box">
         <h3 style="margin-top:0;">Ödünç Verme İşlemi</h3>
         <form method="POST" action="?r=loans/borrow">
+            <?= \App\Security\Csrf::field() ?>
             <input type="hidden" name="return_route" value="librarian/loans">
             <div style="margin-bottom: 12px;">
                 <label style="display:block;font-weight:600;margin-bottom:4px;">Üye Seçiniz</label>
@@ -92,11 +93,13 @@
                 <td>
                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
                         <form method="POST" action="?r=loans/return" style="display:inline;">
+                            <?= \App\Security\Csrf::field() ?>
                             <input type="hidden" name="loan_id" value="<?= (int) $loan->id ?>">
                             <input type="hidden" name="return_route" value="librarian/loans">
                             <button type="submit" class="btn btn-primary">Normal İade Al</button>
                         </form>
                         <form method="POST" action="?r=loans/return" style="display:inline;">
+                            <?= \App\Security\Csrf::field() ?>
                             <input type="hidden" name="loan_id" value="<?= (int) $loan->id ?>">
                             <input type="hidden" name="simulate_days_late" value="5">
                             <input type="hidden" name="return_route" value="librarian/loans">

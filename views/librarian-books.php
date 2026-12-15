@@ -2,6 +2,7 @@
     <div class="card-box">
         <h3 style="margin-top:0;">Yeni Kitap ve Kopya Ekle (FR-08)</h3>
         <form method="POST" action="?r=librarian/books/store">
+            <?= \App\Security\Csrf::field() ?>
             <div style="margin-bottom:10px;">
                 <label style="display:block;font-weight:600;">Kitap Adı</label>
                 <input type="text" name="title" placeholder="Örn: Çalıkuşu" required>
@@ -35,6 +36,7 @@
     <div class="card-box">
         <h3 style="margin-top:0;">Mevcut Kitaba Fiziksel Kopya Ekle</h3>
         <form method="POST" action="?r=librarian/books/add-copy">
+            <?= \App\Security\Csrf::field() ?>
             <div style="margin-bottom:10px;">
                 <label style="display:block;font-weight:600;">Kitap Seçin</label>
                 <select name="book_id" required>
@@ -83,6 +85,7 @@
                 </td>
                 <td>
                     <form method="POST" action="?r=librarian/books/delete" onsubmit="return confirm('Bu kitabı katalogdan kaldırmak istediğinize emin misiniz?');">
+                        <?= \App\Security\Csrf::field() ?>
                         <input type="hidden" name="book_id" value="<?= (int) $b->id ?>">
                         <button type="submit" class="btn btn-danger">Kaydı Kaldır</button>
                     </form>

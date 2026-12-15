@@ -24,6 +24,23 @@ final class RecommendationController extends BaseController
     {
         $this->requireLogin();
         $bookId = (int) ($_GET['book_id'] ?? 1);
+        $book = $this->bookRepository->findById($bookId);
+        if ($book === null) {
+            $this->redirect('catalog', 'error', 'Öneriler için seçilen kitap bulunamadı.');
+        }
+
+        if (($_GET['format'] ?? '') === 'json') {
+            $recs = $this->recommendationService->recommendDetailedForBook($bookId, 5);
+            header('Content-Type: application/json; charset=UTF-8');
+            echo json_encode(array_map(static fn(array $r): array => [
+                'bookId' => $r['book']->id,
+                'title' => $r['book']->title,
+                'authors' => $r['authors'],
+                'sharedReaderCount' => $r['sharedReaderCount'],
+            ], $recs), JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
         header('Location: ?r=books/show&id=' . $bookId);
         exit;
     }

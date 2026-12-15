@@ -27,6 +27,7 @@ $availableCount = $details['availableCount'];
         <?php if ($availableCount > 0): ?>
             <?php $firstAvailableCopy = $availableCopies[0]; ?>
             <form method="POST" action="?r=loans/borrow" style="display:inline-block; margin-right: 10px;">
+                <?= \App\Security\Csrf::field() ?>
                 <input type="hidden" name="user_id" value="<?= (int) $currentUser->id ?>">
                 <input type="hidden" name="copy_id" value="<?= (int) $firstAvailableCopy->id ?>">
                 <input type="hidden" name="return_route" value="books/show&id=<?= (int) $book->id ?>">
@@ -37,6 +38,7 @@ $availableCount = $details['availableCount'];
         <?php else: ?>
             <?php if ($myReservation === null): ?>
                 <form method="POST" action="?r=reservations/create" style="display:inline-block;">
+                    <?= \App\Security\Csrf::field() ?>
                     <input type="hidden" name="book_id" value="<?= (int) $book->id ?>">
                     <input type="hidden" name="return_route" value="books/show&id=<?= (int) $book->id ?>">
                     <button type="submit" class="btn btn-primary">Rezervasyon Oluştur</button>
@@ -45,6 +47,7 @@ $availableCount = $details['availableCount'];
                 <div class="card-box" style="background-color: var(--cherry-light); border-color: var(--burgundy); margin-top: 8px;">
                     <strong>Sıra Sizde:</strong> Bu kitabın bir kopyası <strong><?= htmlspecialchars($myReservation->expiresAt?->format('d.m.Y H:i') ?? '') ?></strong> tarihine kadar (3 gün) sizin için ayrılmıştır.
                     <form method="POST" action="?r=loans/borrow" style="margin-top: 10px;">
+                        <?= \App\Security\Csrf::field() ?>
                         <input type="hidden" name="user_id" value="<?= (int) $currentUser->id ?>">
                         <input type="hidden" name="copy_id" value="<?= (int) $myReservation->allocatedCopyId ?>">
                         <input type="hidden" name="return_route" value="my-loans">

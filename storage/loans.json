@@ -124,5 +124,23 @@
         "dueAt": "2026-11-24 13:42:40",
         "returnedAt": null,
         "renewalCount": 0
+    },
+    {
+        "id": 15,
+        "userId": 7,
+        "copyId": 9,
+        "borrowedAt": "2026-11-10 14:07:34",
+        "dueAt": "2026-11-24 14:07:34",
+        "returnedAt": null,
+        "renewalCount": 0
+    },
+    {
+        "id": 16,
+        "userId": 7,
+        "copyId": 2,
+        "borrowedAt": "2026-11-10 14:07:48",
+        "dueAt": "2026-11-24 14:07:48",
+        "returnedAt": null,
+        "renewalCount": 0
     }
 ]

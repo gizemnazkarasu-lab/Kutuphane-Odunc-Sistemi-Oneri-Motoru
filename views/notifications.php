@@ -28,6 +28,7 @@
                         <a class="btn" href="?r=my-reservations">Rezervasyonuma Git</a>
                         <?php if ($n->readAt === null): ?>
                             <form method="POST" action="?r=notifications/read" style="display:inline;">
+                                <?= \App\Security\Csrf::field() ?>
                                 <input type="hidden" name="notification_id" value="<?= (int) $n->id ?>">
                                 <button type="submit" class="btn btn-primary">Okundu İşaretle</button>
                             </form>

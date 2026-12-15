@@ -2,6 +2,7 @@
     <div class="card-box">
         <h3 style="margin-top:0;">Sistem Kuralları ve Ceza Politikası Ayarları (US-10)</h3>
         <form method="POST" action="?r=admin/settings">
+            <?= \App\Security\Csrf::field() ?>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
                 <div>
                     <label style="display:block;font-weight:600;">Ödünç Süresi (Gün)</label>
@@ -36,7 +37,8 @@
     <div class="card-box">
         <h3 style="margin-top:0;">Veri Yedekleme ve Yeni Kullanıcı Oluşturma (US-09 / US-12)</h3>
         <form method="POST" action="?r=admin/backup" style="margin-bottom: 14px;">
-            <button type="submit" class="btn btn-primary">JSON Veritabanı Yedeği Oluştur (US-12)</button>
+            <?= \App\Security\Csrf::field() ?>
+            <button type="submit" class="btn btn-primary">Veritabanı Yedeği Oluştur (JSON Snapshot - US-12)</button>
             <?php if (!empty($backups)): ?>
                 <span style="font-size:12.5px; margin-left:8px;">Son yedek: <code><?= htmlspecialchars($backups[0]) ?></code></span>
             <?php endif; ?>
@@ -45,6 +47,7 @@
         <hr style="border:0; border-top:1px solid #cbd5e1; margin:12px 0;">
 
         <form method="POST" action="?r=admin/users/create">
+            <?= \App\Security\Csrf::field() ?>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
                 <input type="text" name="name" placeholder="Ad Soyad" required>
                 <input type="email" name="email" placeholder="E-posta" required>
@@ -78,6 +81,7 @@
         <?php foreach ($users as $u): ?>
             <tr>
                 <form method="POST" action="?r=admin/users/update">
+                    <?= \App\Security\Csrf::field() ?>
                     <input type="hidden" name="target_user_id" value="<?= (int) $u->id ?>">
                     <td><code><?= htmlspecialchars($u->memberNumber) ?></code></td>
                     <td><strong><?= htmlspecialchars($u->name) ?></strong></td>

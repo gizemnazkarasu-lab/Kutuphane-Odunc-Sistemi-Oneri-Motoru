@@ -11,6 +11,8 @@ abstract class BaseController
     /** @var User[] */
     public static array $allUsersForBar = [];
 
+    public static bool $demoMode = true;
+
     public function __construct(
         protected string $viewsDir,
         protected ?User $currentUser = null,
@@ -19,15 +21,21 @@ abstract class BaseController
 
     protected function setActiveUserSession(?int $userId): void
     {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            @session_regenerate_id(true);
+        }
+
         if ($userId !== null && $userId > 0) {
             unset($_SESSION['logged_out']);
             $_SESSION['user_id'] = $userId;
-            @setcookie('kutuphane_uid', (string) $userId, [
-                'expires' => time() + 86400 * 7,
-                'path' => '/',
-                'httponly' => true,
-                'samesite' => 'Lax',
-            ]);
+            if (self::$demoMode) {
+                @setcookie('kutuphane_uid', (string) $userId, [
+                    'expires' => time() + 86400 * 7,
+                    'path' => '/',
+                    'httponly' => true,
+                    'samesite' => 'Lax',
+                ]);
+            }
         } else {
             unset($_SESSION['user_id']);
             $_SESSION['logged_out'] = true;
@@ -48,6 +56,7 @@ abstract class BaseController
         $currentUser = $this->currentUser;
         $unreadNotificationCount = $this->unreadNotificationCount;
         $allUsersForBar = self::$allUsersForBar;
+        $demoMode = self::$demoMode;
         $flashSuccess = $_SESSION['flash_success'] ?? null;
         $flashError = $_SESSION['flash_error'] ?? null;
         unset($_SESSION['flash_success'], $_SESSION['flash_error']);
@@ -79,7 +88,11 @@ abstract class BaseController
         if (session_status() === PHP_SESSION_ACTIVE) {
             session_write_close();
         }
-        header('Location: ?r=' . ltrim($route, '/'));
+        $safeRoute = ltrim($route, '/');
+        if (str_contains($safeRoute, "\r") || str_contains($safeRoute, "\n") || str_starts_with($safeRoute, 'http')) {
+            $safeRoute = 'catalog';
+        }
+        header('Location: ?r=' . $safeRoute);
         exit;
     }
 

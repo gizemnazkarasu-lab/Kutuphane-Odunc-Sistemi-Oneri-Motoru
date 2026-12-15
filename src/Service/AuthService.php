@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Model\User;
-use App\Repository\JsonStorage;
+use App\Repository\AuditLogRepositoryInterface;
 use App\Repository\UserRepositoryInterface;
 use DomainException;
 
@@ -13,7 +13,7 @@ final class AuthService
 {
     public function __construct(
         private UserRepositoryInterface $userRepository,
-        private ?JsonStorage $storage = null
+        private ?AuditLogRepositoryInterface $auditLogRepository = null
     ) {}
 
     public function login(string $credential, string $password): User
@@ -32,7 +32,7 @@ final class AuthService
             throw new DomainException('Hesabınız devre dışı bırakılmıştır. Yönetici ile iletişime geçiniz.');
         }
 
-        $this->storage?->logAudit($user->id, $user->name, 'LOGIN', 'Sisteme giriş yapıldı.');
+        $this->auditLogRepository?->log($user->id, $user->name, 'LOGIN', 'Sisteme giriş yapıldı.');
         return $user;
     }
 
@@ -71,7 +71,7 @@ final class AuthService
         );
 
         $saved = $this->userRepository->save($user);
-        $this->storage?->logAudit($saved->id, $saved->name, 'REGISTER', "Yeni üye kaydı oluşturuldu ({$saved->memberNumber}).");
+        $this->auditLogRepository?->log($saved->id, $saved->name, 'REGISTER', "Yeni üye kaydı oluşturuldu ({$saved->memberNumber}).");
         return $saved;
     }
 }

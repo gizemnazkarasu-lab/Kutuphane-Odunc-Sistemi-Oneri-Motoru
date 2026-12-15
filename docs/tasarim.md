@@ -706,6 +706,7 @@ erDiagram
     FINES ||--o{ PAYMENTS : "odemeleri"
     USERS ||--o{ PAYMENTS : "odemeyi kaydeder"
 
+    USERS ||--o{ AUDIT_LOGS : "islem kayitlari"
     USERS ||--o{ NOTIFICATIONS : "bildirimleri"
     RESERVATIONS ||--o{ NOTIFICATIONS : "bildirim konusu"
 
@@ -714,7 +715,10 @@ erDiagram
         varchar name
         varchar email UK
         varchar password_hash
-        varchar role
+        enum role
+        tinyint active
+        varchar member_number UK
+        datetime created_at
     }
 
     CATEGORIES {
@@ -724,7 +728,7 @@ erDiagram
 
     AUTHORS {
         int id PK
-        varchar name
+        varchar name UK
     }
 
     BOOKS {
@@ -733,6 +737,7 @@ erDiagram
         varchar isbn UK
         int category_id FK
         varchar cover_path
+        datetime created_at
     }
 
     BOOK_AUTHORS {
@@ -744,7 +749,8 @@ erDiagram
         int id PK
         int book_id FK
         varchar inventory_code UK
-        varchar status
+        enum status
+        datetime created_at
     }
 
     LOANS {
@@ -754,7 +760,7 @@ erDiagram
         datetime borrowed_at
         datetime due_at
         datetime returned_at
-        int renewal_count
+        tinyint renewal_count
     }
 
     RESERVATIONS {
@@ -765,7 +771,7 @@ erDiagram
         datetime created_at
         datetime allocated_at
         datetime expires_at
-        varchar status
+        enum status
     }
 
     FINES {
@@ -792,6 +798,26 @@ erDiagram
         datetime created_at
         datetime read_at
     }
+
+    SETTINGS {
+        varchar setting_key PK
+        varchar setting_value
+        datetime updated_at
+    }
+
+    AUDIT_LOGS {
+        int id PK
+        int actor_id FK
+        varchar actor_name
+        varchar action
+        text details
+        datetime created_at
+    }
+
+    SCHEMA_MIGRATIONS {
+        varchar version PK
+        datetime applied_at
+    }
 ```
 
 ### İlişkilerin Açıklaması
@@ -805,6 +831,9 @@ erDiagram
 - Bir ödünç kaydının gecikme cezası olmayabilir; varsa tek bir FINES kaydı bulunur.
 - Ödemeler ilgili cezaya bağlanır. recorded_by, ödeme kaydını oluşturan kütüphaneci veya yetkili kullanıcıdır.
 - Sistem içi bildirimler ilgili üyeye ve rezervasyona bağlanır. event_key, aynı ayırma olayının tekrar işlenmesi durumunda ikinci bir bildirim oluşmasını engelleyen benzersiz anahtardır.
+- SETTINGS tablosu ödünç süresi, maksimum aktif ödünç, uzatma hakkı, ayırma süresi, günlük ceza ve ceza politikası gibi sistem parametrelerini kalıcı olarak saklar.
+- AUDIT_LOGS tablosu kritik kullanıcı, ödünç, iade, kitap ve sistem ayarı değişikliklerinin denetim kütüğünü tutar.
+- SCHEMA_MIGRATIONS tablosu `database/migrations/` altındaki SQL sürüm geçişlerinin tekrar uygulanmasını önlemek için uygulanan sürümleri izler.
 
 ### Alanlar ve Veri Bütünlüğü Kuralları
 

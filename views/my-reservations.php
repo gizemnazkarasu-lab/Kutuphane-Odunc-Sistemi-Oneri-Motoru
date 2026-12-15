@@ -51,6 +51,7 @@
                     <td>
                         <?php if ($res->status === 'allocated' && $res->allocatedCopyId !== null): ?>
                             <form method="POST" action="?r=loans/borrow" style="display:inline-block; margin-right:6px;">
+                                <?= \App\Security\Csrf::field() ?>
                                 <input type="hidden" name="user_id" value="<?= (int) $currentUser->id ?>">
                                 <input type="hidden" name="copy_id" value="<?= (int) $res->allocatedCopyId ?>">
                                 <input type="hidden" name="return_route" value="my-loans">
@@ -60,6 +61,7 @@
 
                         <?php if (in_array($res->status, ['waiting', 'allocated'], true)): ?>
                             <form method="POST" action="?r=reservations/cancel" style="display:inline-block;">
+                                <?= \App\Security\Csrf::field() ?>
                                 <input type="hidden" name="reservation_id" value="<?= (int) $res->id ?>">
                                 <input type="hidden" name="return_route" value="my-reservations">
                                 <button type="submit" class="btn btn-danger">İptal Et</button>

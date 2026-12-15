@@ -3,6 +3,7 @@
         <h2 style="margin: 0 0 24px 0; text-align: center; font-size: 30px;">sisteme giriş</h2>
 
         <form method="POST" action="?r=login">
+            <?= \App\Security\Csrf::field() ?>
             <div style="margin-bottom: 22px;">
                 <label>kullanıcı adı, üye no veya e-posta</label>
                 <input type="text" name="credential" placeholder="UYE-0001 veya gulsum@kutuphane.edu.tr" required>

@@ -33,6 +33,7 @@
                     <td>
                         <?php if ($row['remainingInKurus'] > 0): ?>
                             <form method="POST" action="?r=librarian/fines/pay" style="display:flex; gap:8px; align-items:center;">
+                                <?= \App\Security\Csrf::field() ?>
                                 <input type="hidden" name="fine_id" value="<?= (int) $fine->id ?>">
                                 <input type="text" name="amount_tl" value="<?= number_format($row['remainingInKurus'] / 100, 2, '.', '') ?>" style="width:100px;">
                                 <button type="submit" class="btn btn-primary">Ödeme Kaydet (TL)</button>

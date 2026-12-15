@@ -16,6 +16,7 @@ interface LoanRepositoryInterface
     public function findAll(): array;
     public function countActiveByUser(int $userId): int;
     public function save(Loan $loan): void;
+    public function hasAnyByBookId(int $bookId): bool;
     /** @return array<int, int> */
     public function findCoBorrowCounts(int $bookId): array;
 }

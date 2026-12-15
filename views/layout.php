@@ -402,6 +402,7 @@
 <body>
 
 <!-- Üst Moss Yeşili Şerit: Hızlı Hesap Geçişi ve Demo Sıfırlama -->
+<?php if (!empty($demoMode)): ?>
 <div class="top-moss-bar">
     <div class="role-list">
         <span class="role-label">Hızlı Hesap Geçişi:</span>
@@ -421,11 +422,13 @@
         <?php endforeach; ?>
     </div>
     <div>
-        <form method="POST" action="?r=admin/reset-demo" style="display:inline;" onsubmit="return confirm('Tüm JSON verileri ilk başlangıç durumuna sıfırlansın mı?');">
+        <form method="POST" action="?r=admin/reset-demo" style="display:inline;" onsubmit="return confirm('Tüm veritabanı verileri ilk başlangıç durumuna sıfırlansın mı?');">
+            <?= \App\Security\Csrf::field() ?>
             <button type="submit" class="role-pill reset-btn">Verileri Sıfırla</button>
         </form>
     </div>
 </div>
+<?php endif; ?>
 
 <!-- Ana Krem Başlık ve Navigasyon (2. Görseldeki Düzen) -->
 <header class="site-header">

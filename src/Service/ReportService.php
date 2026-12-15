@@ -67,7 +67,10 @@ final class ReportService
             $counts[$copy->bookId] = ($counts[$copy->bookId] ?? 0) + 1;
         }
 
-        arsort($counts);
+        uksort($counts, static function (int $a, int $b) use ($counts): int {
+            $cmp = $counts[$b] <=> $counts[$a];
+            return $cmp !== 0 ? $cmp : ($a <=> $b);
+        });
         $result = [];
         foreach ($counts as $bookId => $count) {
             $book = $this->bookRepository->findById((int) $bookId);

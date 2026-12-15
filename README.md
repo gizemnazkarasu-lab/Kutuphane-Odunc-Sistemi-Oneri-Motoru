@@ -1,40 +1,110 @@
-# Kütüphane Ödünç Sistemi ve Öneri Motoru (2. Aşama — JSON Veri Deposu ve Katmanlı Mimari)
+# Kütüphane Ödünç Sistemi ve Öneri Motoru (3. Aşama — MySQL/MariaDB Veritabanı Sürümü)
 
-Bu proje; katmanlı mimari (`Router -> Controller -> Service -> Repository -> Model -> View`) ve **Repository**, **State**, **Strategy**, **Observer** tasarım desenleri kullanılarak geliştirilmiş, veritabanından bağımsız olarak **kalıcı JSON dosyaları (`storage/*.json`)** üzerinde çalışan tam kapsamlı bir Kütüphane Yönetim ve Öneri Sistemidir.
+Bu proje; katmanlı mimari (`Router -> Controller -> Service -> Repository -> Model -> View`) ve **Repository**, **State**, **Strategy**, **Observer** tasarım desenleri kullanılarak geliştirilmiş, **MySQL / MariaDB** üzerinde çalışan tam kapsamlı bir Kütüphane Yönetim ve Öneri Sistemidir. 2. aşamada kullanılan JSON veri deposu soyutlaması korunmuş, 3. aşamada tüm `RepositoryInterface` sözleşmeleri `PDO` tabanlı **MySQL Repository** sınıflarıyla uygulanmış ve işlem bütünlüğü (`BEGIN / COMMIT / ROLLBACK` + `SELECT ... FOR UPDATE`) güvence altına alınmıştır.
 
 ---
 
 ## Grup Üyeleri
+
 | Ad Soyad | Görevi |
 |---|---|
-| **Remziye Ersun** | Proje Yöneticisi, Arayüz ve Dokümantasyon Sorumlusu |
-| **Ümmügülsüm Kitapçıoğlu** | Veri Tabanı ve Test Sorumlusu |
-| **Gizem Naz Karasu** | Mimar |
+| **Remziye Ersun** | Proje Yöneticisi, Arayüz, Güvenlik ve Dokümantasyon Sorumlusu |
+| **Ümmügülsüm Kitapçıoğlu** | Veritabanı (MySQL Şema/Migration/Seed) ve Test Sorumlusu |
+| **Gizem Naz Karasu** | Sistem Mimarı, Tasarım Desenleri ve İş Kuralları Sorumlusu |
 
 ---
 
-## Projeyi Bilgisayarda Çalıştırma (Canlı Demo)
+## 1. Gerekli Ortam ve Sürümler
 
-Projeyi GitHub'dan indirdikten sonra çalıştırmak için aşağıdaki yöntemlerden birini kullanabilirsiniz:
+* **PHP:** `>= 8.2` (Test edilen sürüm: `PHP 8.3.30`)
+* **Gerekli PHP Eklentileri:** `pdo`, `pdo_mysql`, `mbstring`, `json`, `session`
+* **Veritabanı:** `MySQL 8.0+` veya `MariaDB 10.4+` (`InnoDB` motoru ve `utf8mb4` karakter seti)
+* **Paket Yöneticisi:** `Composer 2.x`
 
-### Yöntem 1: Mac'te Çift Tıklayarak Başlatma (`baslat.command`)
-Proje klasöründeki **`baslat.command`** dosyasına çift tıklamanız yeterlidir; sunucu otomatik olarak başlar ve tarayıcıda `http://localhost:8080` adresini açar.
+---
 
-### Yöntem 2: Terminalden Tek Komutla Başlatma
-Proje klasöründe terminali açıp şu komutu çalıştırın:
+## 2. Kurulum Adımları
+
+### Adım 1: Bağımlılıkların Kurulumu
+Proje kök dizininde Composer bağımlılıklarını (`phpunit/phpunit`, `phpstan/phpstan`) yükleyin:
+```bash
+composer install
+```
+
+### Adım 2: Veritabanı Ayarları (`.env` Oluşturma)
+Örnek ortam dosyasını kopyalayarak kendi veritabanı bilgilerinizi doldurun (kod deposunda gerçek parolalar yer almaz):
+```bash
+cp .env.example .env
+```
+
+`.env` dosyası içindeki doldurulabilir ayar örneği:
+```dotenv
+APP_ENV=local
+APP_DEMO_MODE=true
+DB_DRIVER=mysql
+
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=kutuphane_odunc
+DB_USERNAME=kutuphane_user
+DB_PASSWORD=BURAYA_KENDI_SIFRENIZI_YAZIN
+DB_CHARSET=utf8mb4
+DB_SOCKET=
+
+TEST_DB_HOST=127.0.0.1
+TEST_DB_PORT=3306
+TEST_DB_DATABASE=kutuphane_odunc_test
+TEST_DB_USERNAME=kutuphane_user
+TEST_DB_PASSWORD=BURAYA_KENDI_SIFRENIZI_YAZIN
+TEST_DB_SOCKET=
+```
+*(Not: macOS MAMP kullanıyorsanız genellikle `DB_PORT=8889`, `DB_SOCKET=/Applications/MAMP/tmp/mysql/mysql.sock` ayarlanır.)*
+
+### Adım 3: Veritabanı Şeması (Migration) ve Örnek Veri (Seed) Yükleme
+Veritabanı tablolarını ve başlangıç verilerini **sırasıyla** aşağıdaki PHP kurulum betikleriyle oluşturabilirsiniz:
+
+1. **Veritabanı ve tabloları (migration) oluşturma:**
+   ```bash
+   php bin/migrate.php
+   ```
+   *(Bu komut `database/migrations/001_initial_schema.sql` ve `002_add_indexes.sql` dosyalarını sırayla uygular ve `schema_migrations` tablosuna kaydeder.)*
+
+2. **Örnek verileri (seed) yükleme:**
+   ```bash
+   php bin/seed.php
+   ```
+   *(Mevcut verileri sıfırlayıp tekrar yüklemek için `php bin/seed.php --force` komutunu kullanabilirsiniz.)*
+
+Alternatif olarak doğrudan MySQL istemcisi üzerinden SQL dosyalarını sırayla çalıştırabilirsiniz:
+```bash
+mysql -u <kullanici> -p -e "CREATE DATABASE IF NOT EXISTS kutuphane_odunc CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u <kullanici> -p kutuphane_odunc < database/schema.sql
+mysql -u <kullanici> -p kutuphane_odunc < database/seed.sql
+```
+
+*(Opsiyonel) 2. Aşamadaki mevcut JSON verilerini (`storage/*.json`) MySQL'e aktarmak isterseniz:*
+```bash
+php bin/import-json.php
+```
+
+---
+
+## 3. Uygulamayı Başlatma
+
+Web sunucusunu yalnızca `public/` dizini dışarı açılacak şekilde başlatın:
 ```bash
 php -S localhost:8080 -t public
 ```
-*(Eğer MAMP kullanıyorsanız: `/Applications/MAMP/bin/php/php8.3.30/bin/php -S localhost:8080 -t public`)*
+Ardından tarayıcıda **`http://localhost:8080`** adresine gidin.
 
-Ardından tarayıcınızda şu adrese gidin:
-`http://localhost:8080`
+* **macOS (MAMP / Yerel PHP):** Proje kökündeki `baslat.command` dosyasına çift tıklayabilirsiniz.
+* **Windows:** Proje kökündeki `baslat.bat` dosyasını çalıştırabilirsiniz.
 
 ---
 
-## Hazır Demo Kullanıcı Hesapları (Şifrelerin Tamamı: `123456`)
+## 4. Örnek Giriş Hesapları (Seed Verisi)
 
-Uygulamanın en üstündeki **"Hızlı Hesap Geçişi"** çubuğundan tek tıkla hesaplar arasında geçiş yapabilir veya yeni üye kaydı oluşturabilirsiniz:
+`database/seed.sql` ile yüklenen test hesapları aşağıdadır. Tüm örnek demo hesaplarının başlangıç parolası **`123456`** değerinin `bcrypt` özeti (`password_hash`) olarak saklanmıştır ve canlı ortamda değiştirilmelidir. Uygulamadaki **"Hızlı Hesap Geçişi"** yalnızca `APP_DEMO_MODE=true` iken aktiftir.
 
 | Üye No | Ad Soyad | E-posta / Kullanıcı Adı | Rol |
 |---|---|---|---|
@@ -47,16 +117,39 @@ Uygulamanın en üstündeki **"Hızlı Hesap Geçişi"** çubuğundan tek tıkla
 
 ---
 
-## 2. Aşamada Tamamlanan Çekirdek İş Kuralları ve Tasarım Desenleri
+## 5. Testleri ve Statik Analizi Çalıştırma
 
-1. **Repository Deseni (`src/Repository/Json*Repository.php`):**
-   - Tüm veriler `storage/` klasörü altındaki JSON dosyalarında (`users.json`, `books.json`, `copies.json`, `loans.json`, `reservations.json`, `fines.json`, `payments.json`, `notifications.json`, `settings.json`, `audit_logs.json`) kalıcı olarak tutulur.
-2. **State Deseni (`src/Service/*State.php`):**
-   - Rezervasyonların `WaitingState` -> `AllocatedState` -> `CompletedState` / `ExpiredState` / `CancelledState` durum geçişlerini yönetir ve geçersiz işlemleri engeller.
-3. **Strategy Deseni (`src/Service/*FinePolicy.php`):**
-   - Gecikme cezalarını kuruş bazında (`CalendarDayFinePolicy` hafta sonu dahil, `WeekdayFinePolicy` hafta sonu hariç) ve üst sınır kuralına göre hesaplar.
-4. **Observer Deseni (`src/Service/EventDispatcher.php`, `ReservationNotificationListener.php`):**
-   - Bir kitap iade edildiğinde rezervasyon sırasındaki ilk uygun üyeye **3 gün süreyle** ayrılır (`ReservationAllocatedEvent`) ve üyeye otomatik olarak **sistem içi bildirim** gönderilir.
-5. **Ödünç Kuralları ve Öneri Motoru (`LoanService`, `RecommendationService`):**
-   - Üye başına **maksimum 5 aktif kitap**, **14 gün ödünç süresi**, **en fazla 1 kez uzatma** kontrolü.
-   - Ortak ödünç geçmişine (co-borrowing) göre **"Bunu okuyanlar şunu da okudu"** öneri listesi.
+Testler `.env` dosyasındaki `TEST_DB_*` ayarlarını kullanarak ayrı test veritabanı (`kutuphane_odunc_test`) üzerinde koşar:
+
+1. **Birim ve MySQL Entegrasyon Testleri (PHPUnit):**
+   ```bash
+   php vendor/bin/phpunit
+   ```
+2. **Yarış Durumu (Concurrency) Eşzamanlılık Testleri (4 Senaryo):**
+   ```bash
+   php bin/concurrency-test.php
+   ```
+3. **Statik Kod Analizi (PHPStan Seviye 5):**
+   ```bash
+   php vendor/bin/phpstan analyse src tests --level=5
+   ```
+
+---
+
+## 6. Proje Klasör ve Dosya Düzeni
+
+| Yol | Açıklama |
+|---|---|
+| `public/index.php` | Tek giriş noktası, oturum başlatma, HTTP güvenlik başlıkları, CSRF doğrulaması ve bağımlılık bağlama |
+| `config/database.php` | `.env` okuyucu ve PDO bağlantı yapılandırması |
+| `src/Database/` | `Connection`, `DatabaseMigrator`, `DatabaseSeeder`, `PdoTransactionManager` |
+| `src/Model/` | 10 domain varlık sınıfı (`User`, `Book`, `Author`, `Category`, `Copy`, `Loan`, `Reservation`, `Fine`, `Payment`, `Notification`) |
+| `src/Repository/` | 12 Repository arayüzü + `MySql*Repository` (PDO) ve `Json*Repository` uygulamaları |
+| `src/Service/` | İş kuralları, State, Strategy, Observer ve `BackupService` sınıfları |
+| `src/Controller/` | HTTP yönlendirme ve görünüm kontrolcüleri |
+| `src/Security/Csrf.php` | CSRF token üretimi ve doğrulaması |
+| `views/` | HTML şablonları (tüm çıktılar `htmlspecialchars` ile kaçışlanır) |
+| `database/` | `schema.sql`, `seed.sql` ve `migrations/001_initial_schema.sql`, `002_add_indexes.sql` |
+| `bin/` | `migrate.php`, `seed.php`, `import-json.php`, `concurrency-test.php` |
+| `tests/` | `LibrarySystemTest.php` ve `MySqlIntegrationTest.php` |
+| `docs/` | `srs.md`, `tasarim.md`, `izlenebilirlik.md`, `test-raporu.md`, `guvenlik.md`, `ai-gunlugu.md`, `surec-raporu.md` |

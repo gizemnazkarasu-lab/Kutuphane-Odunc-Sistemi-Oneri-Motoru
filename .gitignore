@@ -1,3 +1,6 @@
 /vendor/
 /.env
+/.phpunit.result.cache
+/storage/sessions/*
+/storage/backups/*
 .DS_Store

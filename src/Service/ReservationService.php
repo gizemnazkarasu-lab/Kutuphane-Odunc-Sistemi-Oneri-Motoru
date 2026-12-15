@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Database\NoopTransactionManager;
+use App\Database\TransactionManagerInterface;
 use App\Model\Copy;
 use App\Model\Reservation;
 use App\Repository\BookRepositoryInterface;
@@ -22,84 +24,97 @@ final class ReservationService
         private ReservationStateFactory $stateFactory = new ReservationStateFactory(),
         private ?LoanRepositoryInterface $loanRepository = null,
         private ?EventDispatcher $eventDispatcher = null,
-        private int $holdDays = 3
+        private int $holdDays = 3,
+        private TransactionManagerInterface $transactionManager = new NoopTransactionManager(),
+        private ?AuthorizationService $authorizationService = null
     ) {}
 
     public function joinQueue(int $userId, int $bookId, ?DateTimeImmutable $now = null): Reservation
     {
         $now = $now ?? new DateTimeImmutable();
 
-        $book = $this->bookRepository->findById($bookId);
-        if ($book === null) {
-            throw new DomainException('Rezervasyon yapılmak istenen kitap sistemde bulunamadı.');
-        }
+        return $this->transactionManager->transactional(function () use ($userId, $bookId, $now): Reservation {
+            $book = $this->bookRepository->findById($bookId);
+            if ($book === null) {
+                throw new DomainException('Rezervasyon yapılmak istenen kitap sistemde bulunamadı.');
+            }
 
-        // Aynı kitap için aktif rezervasyon kontrolü
-        $existing = $this->reservationRepository->findActiveByUserAndBook($userId, $bookId);
-        if ($existing !== null) {
-            throw new DomainException('Bu kitap için zaten aktif bir rezervasyonunuz (sırada veya ayrılmış) bulunmaktadır.');
-        }
+            $existing = $this->reservationRepository->findActiveByUserAndBook($userId, $bookId);
+            if ($existing !== null) {
+                throw new DomainException('Bu kitap için zaten aktif bir rezervasyonunuz (sırada veya ayrılmış) bulunmaktadır.');
+            }
 
-        // Kullanıcının elinde bu kitabın aktif bir ödüncü var mı kontrol et
-        if ($this->loanRepository !== null) {
-            $userLoans = $this->loanRepository->findByUser($userId);
-            foreach ($userLoans as $loan) {
-                if ($loan->returnedAt !== null) {
-                    continue;
-                }
-                $copy = $this->copyRepository->findById($loan->copyId);
-                if ($copy !== null && $copy->bookId === $bookId) {
-                    throw new DomainException('Bu kitabın bir kopyası zaten şu anda sizde ödünçtedir.');
+            if ($this->loanRepository !== null) {
+                $userLoans = $this->loanRepository->findByUser($userId);
+                foreach ($userLoans as $loan) {
+                    if ($loan->returnedAt !== null) {
+                        continue;
+                    }
+                    $copy = $this->copyRepository->findById($loan->copyId);
+                    if ($copy !== null && $copy->bookId === $bookId) {
+                        throw new DomainException('Bu kitabın bir kopyası zaten şu anda sizde ödünçtedir.');
+                    }
                 }
             }
-        }
 
-        // Müsait kopya varsa doğrudan ödünç alınabilir uyarısı
-        $availableCopies = $this->copyRepository->findAvailableByBookId($bookId);
-        if (count($availableCopies) > 0) {
-            throw new DomainException('Bu kitabın müsait kopyası bulunmaktadır. Bekleme sırasına girmeden doğrudan ödünç alabilirsiniz.');
-        }
+            $availableCopies = $this->copyRepository->findAvailableByBookId($bookId);
+            if (count($availableCopies) > 0) {
+                throw new DomainException('Bu kitabın müsait kopyası bulunmaktadır. Bekleme sırasına girmeden doğrudan ödünç alabilirsiniz.');
+            }
 
-        $reservation = new Reservation(
-            id: 0,
-            userId: $userId,
-            bookId: $bookId,
-            allocatedCopyId: null,
-            createdAt: $now,
-            allocatedAt: null,
-            expiresAt: null,
-            status: Reservation::STATUS_WAITING
-        );
+            $reservation = new Reservation(
+                id: 0,
+                userId: $userId,
+                bookId: $bookId,
+                allocatedCopyId: null,
+                createdAt: $now,
+                allocatedAt: null,
+                expiresAt: null,
+                status: Reservation::STATUS_WAITING
+            );
 
-        $this->reservationRepository->save($reservation);
-        return $reservation;
+            $this->reservationRepository->save($reservation);
+            return $reservation;
+        });
     }
 
-    public function cancel(int $reservationId, int $userId): void
+    public function cancel(int $reservationId, int $actorId): void
     {
-        $reservation = $this->reservationRepository->findById($reservationId);
-        if ($reservation === null) {
-            throw new DomainException('Rezervasyon kaydı bulunamadı.');
-        }
-
-        if ($reservation->userId !== $userId) {
-            throw new DomainException('Yalnızca kendi rezervasyonunuzu iptal edebilirsiniz.');
-        }
-
-        $allocatedCopyId = $reservation->allocatedCopyId;
-
-        $state = $this->stateFactory->fromStatus($reservation->status);
-        $state->cancel($reservation);
-        $reservation->allocatedCopyId = null;
-        $reservation->expiresAt = null;
-        $this->reservationRepository->save($reservation);
-
-        // Eğer üyeye ayrılmış bir kopya iptal edildiyse, kopyayı sıradaki üyeye ayır veya müsait yap
-        if ($allocatedCopyId !== null) {
-            $event = $this->allocateNext($allocatedCopyId);
-            if ($event !== null && $this->eventDispatcher !== null) {
-                $this->eventDispatcher->dispatch($event);
+        if ($this->authorizationService !== null) {
+            $preCheck = $this->reservationRepository->findById($reservationId);
+            if ($preCheck === null) {
+                throw new DomainException('Rezervasyon kaydı bulunamadı.');
             }
+            $this->authorizationService->requireOwnerOrStaff($actorId, $preCheck->userId);
+        }
+
+        $event = $this->transactionManager->transactional(function () use ($reservationId, $actorId): ?ReservationAllocatedEvent {
+            $reservation = $this->reservationRepository->findById($reservationId);
+            if ($reservation === null) {
+                throw new DomainException('Rezervasyon kaydı bulunamadı.');
+            }
+
+            if ($this->authorizationService === null && $reservation->userId !== $actorId) {
+                throw new DomainException('Yalnızca kendi rezervasyonunuzu iptal edebilirsiniz.');
+            }
+
+            $allocatedCopyId = $reservation->allocatedCopyId;
+
+            $state = $this->stateFactory->fromStatus($reservation->status);
+            $state->cancel($reservation);
+            $reservation->allocatedCopyId = null;
+            $reservation->expiresAt = null;
+            $this->reservationRepository->save($reservation);
+
+            if ($allocatedCopyId !== null) {
+                return $this->allocateNext($allocatedCopyId);
+            }
+
+            return null;
+        });
+
+        if ($event !== null && $this->eventDispatcher !== null) {
+            $this->eventDispatcher->dispatch($event);
         }
     }
 
@@ -142,7 +157,6 @@ final class ReservationService
             return null;
         }
 
-        // State deseni ile WaitingState -> AllocatedState geçişi
         $state = $this->stateFactory->fromStatus($nextReservation->status);
         $state->allocate($nextReservation);
 
@@ -175,24 +189,39 @@ final class ReservationService
     public function expireAllocations(?DateTimeImmutable $now = null): array
     {
         $now = $now ?? new DateTimeImmutable();
-        $expiredList = $this->reservationRepository->findExpiredAllocations($now);
+        $candidates = $this->reservationRepository->findExpiredAllocations($now);
         $events = [];
 
-        foreach ($expiredList as $reservation) {
-            $copyId = $reservation->allocatedCopyId;
+        foreach ($candidates as $candidate) {
+            $event = $this->transactionManager->transactional(function () use ($candidate, $now): ?ReservationAllocatedEvent {
+                $reservation = $this->reservationRepository->findById($candidate->id);
+                if (
+                    $reservation === null
+                    || $reservation->status !== Reservation::STATUS_ALLOCATED
+                    || $reservation->expiresAt === null
+                    || $reservation->expiresAt >= $now
+                ) {
+                    return null;
+                }
 
-            $state = $this->stateFactory->fromStatus($reservation->status);
-            $state->expire($reservation);
-            $reservation->allocatedCopyId = null;
-            $this->reservationRepository->save($reservation);
+                $copyId = $reservation->allocatedCopyId;
 
-            if ($copyId !== null) {
-                $event = $this->allocateNext($copyId, $now);
-                if ($event !== null) {
-                    $events[] = $event;
-                    if ($this->eventDispatcher !== null) {
-                        $this->eventDispatcher->dispatch($event);
-                    }
+                $state = $this->stateFactory->fromStatus($reservation->status);
+                $state->expire($reservation);
+                $reservation->allocatedCopyId = null;
+                $this->reservationRepository->save($reservation);
+
+                if ($copyId !== null) {
+                    return $this->allocateNext($copyId, $now);
+                }
+
+                return null;
+            });
+
+            if ($event !== null) {
+                $events[] = $event;
+                if ($this->eventDispatcher !== null) {
+                    $this->eventDispatcher->dispatch($event);
                 }
             }
         }

@@ -6,6 +6,7 @@
         </p>
 
         <form method="POST" action="?r=register">
+            <?= \App\Security\Csrf::field() ?>
             <div style="margin-bottom: 20px;">
                 <label>ad soyad</label>
                 <input type="text" name="name" placeholder="Adınız ve Soyadınız" required>

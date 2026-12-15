@@ -4,15 +4,17 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Database\NoopTransactionManager;
+use App\Database\TransactionManagerInterface;
 use App\Model\Author;
 use App\Model\Book;
 use App\Model\Category;
 use App\Model\Copy;
+use App\Repository\AuditLogRepositoryInterface;
 use App\Repository\AuthorRepositoryInterface;
 use App\Repository\BookRepositoryInterface;
 use App\Repository\CategoryRepositoryInterface;
 use App\Repository\CopyRepositoryInterface;
-use App\Repository\JsonStorage;
 use App\Repository\LoanRepositoryInterface;
 use App\Repository\ReservationRepositoryInterface;
 use DomainException;
@@ -27,7 +29,8 @@ final class BookService
         private ?LoanRepositoryInterface $loanRepository = null,
         private ?ReservationRepositoryInterface $reservationRepository = null,
         private ?AuthorizationService $authorizationService = null,
-        private ?JsonStorage $storage = null
+        private ?AuditLogRepositoryInterface $auditLogRepository = null,
+        private TransactionManagerInterface $transactionManager = new NoopTransactionManager()
     ) {}
 
     /**
@@ -149,53 +152,54 @@ final class BookService
             throw new DomainException('Kitap adı, yazar adı ve ISBN alanları zorunludur.');
         }
 
-        if ($this->bookRepository->findByIsbn($isbn) !== null) {
-            throw new DomainException('Bu ISBN numarası ile kayıtlı bir kitap zaten mevcut.');
-        }
-
-        // Yazar kontrolü veya oluşturma
-        $author = $this->authorRepository->findByName($authorName);
-        if ($author === null) {
-            $author = $this->authorRepository->save(new Author(0, $authorName));
-        }
-
-        $book = new Book(
-            id: 0,
-            title: $title,
-            isbn: $isbn,
-            categoryId: $categoryId > 0 ? $categoryId : 1,
-            coverPath: 'default-book.jpg',
-            authorIds: [$author->id]
-        );
-
-        $savedBook = $this->bookRepository->save($book);
-
-        $copyCount = max(1, min(10, $initialCopies));
-        $allCopies = $this->copyRepository->findAll();
-        $nextNum = count($allCopies) + 1;
-
-        for ($i = 0; $i < $copyCount; $i++) {
-            $code = sprintf('K-%03d', $nextNum + $i);
-            while ($this->copyRepository->findByInventoryCode($code) !== null) {
-                $nextNum++;
-                $code = sprintf('K-%03d', $nextNum + $i);
+        return $this->transactionManager->transactional(function () use ($actorId, $actor, $title, $authorName, $isbn, $categoryId, $initialCopies): Book {
+            if ($this->bookRepository->findByIsbn($isbn) !== null) {
+                throw new DomainException('Bu ISBN numarası ile kayıtlı bir kitap zaten mevcut.');
             }
-            $this->copyRepository->save(new Copy(
+
+            $author = $this->authorRepository->findByName($authorName);
+            if ($author === null) {
+                $author = $this->authorRepository->save(new Author(0, $authorName));
+            }
+
+            $book = new Book(
                 id: 0,
-                bookId: $savedBook->id,
-                inventoryCode: $code,
-                status: Copy::STATUS_AVAILABLE
-            ));
-        }
+                title: $title,
+                isbn: $isbn,
+                categoryId: $categoryId > 0 ? $categoryId : 1,
+                coverPath: 'default-book.jpg',
+                authorIds: [$author->id]
+            );
 
-        $this->storage?->logAudit(
-            $actorId,
-            $actor !== null ? $actor->name : 'Görevli',
-            'BOOK_CREATE',
-            "Yeni kitap eklendi: {$savedBook->title} ({$copyCount} kopya)."
-        );
+            $savedBook = $this->bookRepository->save($book);
 
-        return $savedBook;
+            $copyCount = max(1, min(10, $initialCopies));
+            $allCopies = $this->copyRepository->findAll();
+            $nextNum = count($allCopies) + 1;
+
+            for ($i = 0; $i < $copyCount; $i++) {
+                $code = sprintf('K-%03d', $nextNum + $i);
+                while ($this->copyRepository->findByInventoryCode($code) !== null) {
+                    $nextNum++;
+                    $code = sprintf('K-%03d', $nextNum + $i);
+                }
+                $this->copyRepository->save(new Copy(
+                    id: 0,
+                    bookId: $savedBook->id,
+                    inventoryCode: $code,
+                    status: Copy::STATUS_AVAILABLE
+                ));
+            }
+
+            $this->auditLogRepository?->log(
+                $actorId,
+                $actor !== null ? $actor->name : 'Görevli',
+                'BOOK_CREATE',
+                "Yeni kitap eklendi: {$savedBook->title} ({$copyCount} kopya)."
+            );
+
+            return $savedBook;
+        });
     }
 
     public function addCopy(int $actorId, int $bookId, string $inventoryCode): Copy
@@ -218,7 +222,7 @@ final class BookService
         $copy = new Copy(0, $bookId, $inventoryCode, Copy::STATUS_AVAILABLE);
         $this->copyRepository->save($copy);
 
-        $this->storage?->logAudit(
+        $this->auditLogRepository?->log(
             $actorId,
             $actor !== null ? $actor->name : 'Görevli',
             'COPY_ADD',
@@ -231,26 +235,37 @@ final class BookService
     public function removeBook(int $actorId, int $bookId): void
     {
         $actor = $this->authorizationService?->requireRole($actorId, ['librarian', 'admin']);
-        $book = $this->bookRepository->findById($bookId);
-        if ($book === null) {
-            throw new DomainException('Silinmek istenen kitap kaydı sistemde bulunamadı.');
-        }
 
-        $copies = $this->copyRepository->findByBookId($bookId);
-        foreach ($copies as $copy) {
-            if ($copy->status !== Copy::STATUS_AVAILABLE) {
-                throw new DomainException('Ödünçte veya rezervasyona ayrılmış kopyası bulunan kitap silinemez.');
+        $this->transactionManager->transactional(function () use ($actorId, $actor, $bookId): void {
+            $book = $this->bookRepository->findById($bookId);
+            if ($book === null) {
+                throw new DomainException('Silinmek istenen kitap kaydı sistemde bulunamadı.');
             }
-        }
 
-        $this->copyRepository->deleteByBookId($bookId);
-        $this->bookRepository->delete($bookId);
+            $copies = $this->copyRepository->findByBookId($bookId);
+            foreach ($copies as $copy) {
+                if ($copy->status !== Copy::STATUS_AVAILABLE) {
+                    throw new DomainException('Ödünçte veya rezervasyona ayrılmış kopyası bulunan kitap silinemez.');
+                }
+            }
 
-        $this->storage?->logAudit(
-            $actorId,
-            $actor !== null ? $actor->name : 'Görevli',
-            'BOOK_DELETE',
-            "Kitap katalogdan kaldırıldı: {$book->title} (#{$bookId})."
-        );
+            if ($this->loanRepository !== null && $this->loanRepository->hasAnyByBookId($bookId)) {
+                throw new DomainException('Geçmiş ödünç kayıtlarıyla ilişkili kitap referans bütünlüğü nedeniyle silinemez.');
+            }
+
+            if ($this->reservationRepository !== null && $this->reservationRepository->findByBook($bookId) !== []) {
+                throw new DomainException('Rezervasyon geçmişi bulunan kitap referans bütünlüğü nedeniyle silinemez.');
+            }
+
+            $this->copyRepository->deleteByBookId($bookId);
+            $this->bookRepository->delete($bookId);
+
+            $this->auditLogRepository?->log(
+                $actorId,
+                $actor !== null ? $actor->name : 'Görevli',
+                'BOOK_DELETE',
+                "Kitap katalogdan kaldırıldı: {$book->title} (#{$bookId})."
+            );
+        });
     }
 }

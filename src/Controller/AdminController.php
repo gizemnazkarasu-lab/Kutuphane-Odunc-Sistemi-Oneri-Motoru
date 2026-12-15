@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Model\User;
-use App\Repository\JsonStorage;
+use App\Repository\AuditLogRepositoryInterface;
+use App\Repository\SettingsRepositoryInterface;
 use App\Repository\UserRepositoryInterface;
 use App\Service\AdminService;
+use App\Service\BackupService;
+use Closure;
 use DomainException;
 
 final class AdminController extends BaseController
@@ -18,7 +21,10 @@ final class AdminController extends BaseController
         int $unreadNotificationCount,
         private AdminService $adminService,
         private UserRepositoryInterface $userRepository,
-        private JsonStorage $storage
+        private SettingsRepositoryInterface $settingsRepository,
+        private AuditLogRepositoryInterface $auditLogRepository,
+        private BackupService $backupService,
+        private Closure $resetDemoHandler
     ) {
         parent::__construct($viewsDir, $currentUser, $unreadNotificationCount);
     }
@@ -27,25 +33,15 @@ final class AdminController extends BaseController
     {
         $this->requireRoles(['librarian', 'admin']);
         $users = $this->userRepository->findAll();
-        $settings = $this->storage->readSettings();
-        $auditLogs = array_reverse($this->storage->read('audit_logs'));
-
-        $backupDir = $this->storage->getStorageDir() . '/backups';
-        $backups = [];
-        if (is_dir($backupDir)) {
-            foreach (scandir($backupDir) ?: [] as $f) {
-                if (str_ends_with($f, '.json')) {
-                    $backups[] = $f;
-                }
-            }
-            rsort($backups);
-        }
+        $settings = $this->settingsRepository->getAll();
+        $auditLogs = $this->auditLogRepository->findRecent(25);
+        $backups = $this->backupService->listBackups();
 
         $this->render('admin', [
             'pageTitle' => 'Sistem Yöneticisi Paneli',
             'users' => $users,
             'settings' => $settings,
-            'auditLogs' => array_slice($auditLogs, 0, 25),
+            'auditLogs' => $auditLogs,
             'backups' => $backups,
         ]);
     }
@@ -121,8 +117,11 @@ final class AdminController extends BaseController
 
     public function resetDemo(): void
     {
-        $this->storage->seedDefaults(true);
+        if (!self::$demoMode) {
+            $this->requireRoles(['admin']);
+        }
+        ($this->resetDemoHandler)();
         $this->setActiveUserSession(1);
-        $this->redirect('catalog', 'Tüm JSON verileri ilk sunum/demo başlangıç durumuna başarıyla sıfırlandı!');
+        $this->redirect('catalog', 'Tüm veritabanı verileri ilk sunum/demo başlangıç durumuna başarıyla sıfırlandı!');
     }
 }

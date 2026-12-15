@@ -9,7 +9,7 @@
         "id": 2,
         "bookId": 1,
         "inventoryCode": "K-002",
-        "status": "available"
+        "status": "loaned"
     },
     {
         "id": 3,
@@ -51,7 +51,7 @@
         "id": 9,
         "bookId": 6,
         "inventoryCode": "K-009",
-        "status": "available"
+        "status": "loaned"
     },
     {
         "id": 10,

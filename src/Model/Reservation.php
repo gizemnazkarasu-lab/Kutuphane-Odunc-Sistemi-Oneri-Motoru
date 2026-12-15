@@ -34,7 +34,7 @@ final class Reservation
             id: (int) $data['id'],
             userId: (int) $data['userId'],
             bookId: (int) $data['bookId'],
-            allocatedCopyId: isset($data['allocatedCopyId']) && $data['allocatedCopyId'] !== null ? (int) $data['allocatedCopyId'] : null,
+            allocatedCopyId: isset($data['allocatedCopyId']) ? (int) $data['allocatedCopyId'] : null,
             createdAt: new DateTimeImmutable((string) $data['createdAt']),
             allocatedAt: !empty($data['allocatedAt']) ? new DateTimeImmutable((string) $data['allocatedAt']) : null,
             expiresAt: !empty($data['expiresAt']) ? new DateTimeImmutable((string) $data['expiresAt']) : null,

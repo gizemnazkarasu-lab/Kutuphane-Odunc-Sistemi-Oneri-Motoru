@@ -42,6 +42,7 @@
                         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                             <?php if ($item['canRenew']): ?>
                                 <form method="POST" action="?r=loans/renew" style="display:inline;">
+                                    <?= \App\Security\Csrf::field() ?>
                                     <input type="hidden" name="loan_id" value="<?= (int) $loan->id ?>">
                                     <input type="hidden" name="return_route" value="my-loans">
                                     <button type="submit" class="btn">Süreyi Uzat (+14 Gün)</button>
@@ -60,6 +61,7 @@
                             <?php endif; ?>
 
                             <form method="POST" action="?r=loans/return" style="display:inline;">
+                                <?= \App\Security\Csrf::field() ?>
                                 <input type="hidden" name="loan_id" value="<?= (int) $loan->id ?>">
                                 <input type="hidden" name="return_route" value="my-loans">
                                 <button type="submit" class="btn btn-primary">İade Et</button>
